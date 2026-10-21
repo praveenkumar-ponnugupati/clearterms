@@ -5,3 +5,44 @@ ClearTerms checks agreement text in your browser using phrase matching. It does 
 ## Use on Windows
 
 Open `index.html` in a browser. Paste agreement text or load files (PDF, DOCX, TXT, RTF, saved web pages as HTML, or photos as JPG, PNG, WEBP or HEIC), then select **Analyze agreement**. Files are read on this computer; scanned pages and photos are read with OCR, so check the extracted text against the original. Older `.doc` files must be saved as DOCX or PDF first. Use **Save agreement** to store a copy in this browser. The review is a quick aid and can miss important terms; compare the results with the full agreement.
+## AI review
+
+When the page is opened from the ClearTerms server (http://localhost:3210) and an API key is set, a **Use AI review** checkbox appears. It is off until the user ticks it. With it ticked, **Analyze agreement** sends the text to the AI service for a plain-English review, and an **Ask about this agreement** box answers questions from the text. If the AI is not set up, the daily limit is reached, or the AI fails, the page falls back to the basic phrase scan and says so. Opening `index.html` directly as a file always uses the basic scan.
+
+- `llm-adapter.js`: one adapter for any AI service that uses the OpenAI Chat Completions format (Gemini, OpenAI, Ollama, OpenRouter). Each service is a preset: address, model and key.
+- `contract-analysis.js`: the instructions, the JSON format for each clause, and a check that every quoted clause really appears in the agreement (made-up quotes are dropped).
+- `ai-service.js`: the request handling shared by the server (and later hosted functions): which key to use, daily limits, retries and error messages.
+- `server.js`: serves the page and the `/api/analyze` and `/api/chat` endpoints.
+
+### Using your own API key (multiple users)
+
+Each request can bring its own key, so every user can use their own AI account:
+
+| Header | Meaning |
+|---|---|
+| `X-AI-Provider` | `gemini`, `openai` or `openrouter` (`ollama` only when `ALLOW_LOCAL_MODELS=true` on your own computer) |
+| `X-AI-Key` | The user's API key. Used for that one request, never stored, and removed from any logged error text. |
+| `X-AI-Model` | Optional model name; defaults to the provider's preset |
+
+Without these headers the server uses the site's own key from `.env` (if set), with strict daily limits. Requests with a user's key only have a generous anti-abuse limit, since users pay their own provider. The service address always comes from the built-in preset, so the server cannot be used to send requests to other hosts. `GET /health` lists the providers the server accepts.
+
+### Accounts and sign-in (Supabase)
+
+Optional Google sign-in through Supabase Auth. Follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md), then run `npm install` and `npm start`.
+
+- `auth.js` checks the user's sign-in token on every API request. Guests can still use the app.
+- `supabase/schema.sql` creates the `profiles`, `agreements` and `ai_usage` tables with Row Level Security, so each user can only reach their own data.
+- Signed-in users get daily AI limits per account (stored in the database) instead of per network address.
+- `GET /config` gives the page the public sign-in settings, `GET /api/me` returns the signed-in user, and `DELETE /api/account` deletes the account and all its data.
+- Set `REQUIRE_SIGNIN_FOR_SITE_AI=true` to let only signed-in users use the site's own AI key.
+
+Note: a ChatGPT, Claude or Gemini app subscription is not an API key. API keys come from each provider's developer site.
+
+Setup (needs Node.js 22 or newer):
+
+1. Get a free Gemini key at https://aistudio.google.com/apikey (no billing needed).
+2. Copy `.env.example` to `.env` and put the key after `GEMINI_API_KEY=`. `.env` is ignored by git.
+3. Check the connection: `node --env-file=.env try-ai.js --models`
+4. Start the server: `node --env-file-if-exists=.env server.js`, then open http://localhost:3210
+
+On Gemini's free tier, Google may use the text you send to improve its models, so only send public or made-up agreements while testing.
