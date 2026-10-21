@@ -1,0 +1,15 @@
+{
+  "name": "clearterms",
+  "version": "0.2.0",
+  "private": true,
+  "description": "ClearTerms: plain-English review of consumer agreements",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "models": "node --env-file-if-exists=.env try-ai.js --models"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.117.2"
+  }
+}
