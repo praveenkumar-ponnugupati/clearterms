@@ -12,6 +12,6 @@
     "models": "node --env-file-if-exists=.env try-ai.js --models"
   },
   "dependencies": {
-    "firebase-admin": "14.5.0"
+    "firebase-admin": "13.10.0"
   }
 }
