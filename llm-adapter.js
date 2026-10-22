@@ -100,7 +100,9 @@
       // Some providers (Gemini) wrap the error object in an array.
       const error = (Array.isArray(body) ? body[0] : body || {}).error;
       const detail = (error && (error.message || JSON.stringify(error))) || `HTTP ${res.status}`;
-      const kind = res.status === 401 || res.status === 403 ? 'auth' : res.status === 429 ? 'rate_limit' : res.status >= 400 && res.status < 500 ? 'bad_request' : 'provider';
+      // Gemini answers a bad key with HTTP 400 ("API key not valid. Please pass a valid API key.").
+      const badKey = res.status === 400 && /api[ _-]?key/i.test(detail);
+      const kind = res.status === 401 || res.status === 403 || badKey ? 'auth' : res.status === 429 ? 'rate_limit' : res.status >= 400 && res.status < 500 ? 'bad_request' : 'provider';
       const message = kind === 'auth' ? 'The AI key was not accepted.'
         : kind === 'rate_limit' ? 'The AI service is busy or its usage limit was reached.'
         : kind === 'bad_request' ? 'The AI service rejected the request.'

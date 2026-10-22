@@ -26,12 +26,15 @@ Each request can bring its own key, so every user can use their own AI account:
 | `X-AI-Key` | The user's API key. Used for that one request, never stored, and removed from any logged error text. |
 | `X-AI-Model` | Optional model name; defaults to the provider's preset |
 
+In the page, **AI settings** (top right) lets a user pick the service and paste their key. The key stays in their browser (only for this session unless they tick "Remember my key") and is sent with these headers. If the free AI review is used up, needs sign-in, or a key is rejected, the page says so and offers the next step (sign in, add a key, or check the key).
+
 Without these headers the server uses the site's own key from `.env` (if set), with strict daily limits. Requests with a user's key only have a generous anti-abuse limit, since users pay their own provider. The service address always comes from the built-in preset, so the server cannot be used to send requests to other hosts. `GET /health` lists the providers the server accepts.
 
 ### Accounts and sign-in (Google Cloud / Firebase)
 
 Optional Google sign-in through Firebase Authentication, with saved data in Firestore (both free on the Spark plan, no billing account). Follow [GOOGLE_CLOUD_SETUP.md](GOOGLE_CLOUD_SETUP.md), then run `npm install` and `npm start`.
 
+- The page shows **Sign in with Google** when sign-in is set up. The account menu shows today's free AI use, **Sign out** and **Delete account**. Sign-in uses a Google pop-up (or a redirect if pop-ups are blocked; the agreement being worked on is kept). The Firebase browser library (12.19.0, compat build) loads from Google's CDN, so it also works when the page is hosted as static files on Vercel.
 - `auth.js` checks the user's Firebase ID token on every API request. Guests can still use the app.
 - `firestore.rules` lets each user reach only their own profile (`users/{uid}`) and saved agreements (`users/{uid}/agreements`); daily AI counts (`usage`) are written only by the server.
 - Signed-in users get daily AI limits per account (stored in Firestore) instead of per network address.
