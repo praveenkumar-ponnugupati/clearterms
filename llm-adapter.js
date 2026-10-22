@@ -13,7 +13,7 @@
       label: 'Google Gemini',
       baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai',
       model: 'gemini-3.5-flash',
-      // Tried in order when the default model is overloaded or unavailable (common on the free tier).
+      // Tried in order when the default model is overloaded, unavailable or out of free quota.
       fallbackModels: ['gemini-3.5-flash-lite'],
       jsonMode: 'schema',
       keyHelp: 'https://aistudio.google.com/apikey'
@@ -43,13 +43,14 @@
   };
 
   class LLMError extends Error {
-    constructor(message, { status = 0, kind = 'unknown', detail = '', retryAfterMs = 0 } = {}) {
+    constructor(message, { status = 0, kind = 'unknown', detail = '', retryAfterMs = 0, quotaExhausted = false } = {}) {
       super(message);
       this.name = 'LLMError';
       this.status = status; // HTTP status from the provider, 0 if no response
       this.kind = kind;     // 'auth' | 'rate_limit' | 'bad_request' | 'timeout' | 'network' | 'provider' | 'empty'
       this.detail = detail; // provider's own error text, for logs only (keys redacted)
       this.retryAfterMs = retryAfterMs;
+      this.quotaExhausted = quotaExhausted; // a usage quota ran out (for example the free tier's daily limit): retrying soon will not help
     }
   }
 
@@ -108,7 +109,8 @@
         : kind === 'bad_request' ? 'The AI service rejected the request.'
         : 'The AI service could not answer just now.';
       const retryAfter = Number((res.headers && res.headers.get && res.headers.get('retry-after')) || 0);
-      throw new LLMError(message, { status: res.status, kind, detail: redact(detail, config.apiKey), retryAfterMs: retryAfter > 0 ? Math.min(retryAfter, 30) * 1000 : 0 });
+      const quotaExhausted = kind === 'rate_limit' && /quota/i.test(detail);
+      throw new LLMError(message, { status: res.status, kind, detail: redact(detail, config.apiKey), retryAfterMs: retryAfter > 0 ? Math.min(retryAfter, 30) * 1000 : 0, quotaExhausted });
     }
     return body;
   }
@@ -121,7 +123,7 @@
     for (let attempt = 0; ; attempt++) {
       try { return await fn(); }
       catch (err) {
-        if (!(err instanceof LLMError) || !RETRYABLE.has(err.kind) || attempt >= retries) throw err;
+        if (!(err instanceof LLMError) || !RETRYABLE.has(err.kind) || err.quotaExhausted || attempt >= retries) throw err;
         await sleep(err.retryAfterMs || Math.min(baseDelayMs * 2 ** attempt, 20000));
       }
     }
@@ -147,7 +149,8 @@
         body = await withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl), i === 0 ? retries : Math.min(retries, 1), retryDelayMs);
         break;
       } catch (err) {
-        const unavailable = err instanceof LLMError && (err.kind === 'provider' || err.status === 404);
+        // Move on when this model is overloaded, missing, or out of quota (each model has its own free quota).
+        const unavailable = err instanceof LLMError && (err.kind === 'provider' || err.status === 404 || err.quotaExhausted);
         if (!unavailable || i === models.length - 1) throw err;
       }
     }
