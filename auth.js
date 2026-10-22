@@ -1,59 +1,106 @@
-// Sign-in support through Supabase Auth (Google sign-in is configured in the Supabase dashboard).
-// The browser signs in with the publishable key and sends its access token as "Authorization: Bearer ...".
-// This module checks that token, and uses the secret key (server only) for per-account AI limits
-// and account deletion. Without SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY, sign-in is simply off.
-const { createClient } = require('@supabase/supabase-js');
+// Sign-in support through Firebase Authentication (Google sign-in) and Firestore, on Google Cloud.
+// The browser signs in with the Firebase web config (safe to share) and sends its ID token as
+// "Authorization: Bearer ...". This module checks that token, and with server credentials
+// (Application Default Credentials or a service account) keeps per-account AI limits in Firestore
+// and deletes accounts. Without FIREBASE_PROJECT_ID and FIREBASE_WEB_API_KEY, sign-in is simply off.
+// Setup: GOOGLE_CLOUD_SETUP.md. Data rules: firestore.rules.
+const { createHash } = require('node:crypto');
+const { initializeApp, applicationDefault, cert } = require('firebase-admin/app');
+const { getAuth } = require('firebase-admin/auth');
+const { getFirestore } = require('firebase-admin/firestore');
 
 const fail = (status, error) => Object.assign(new Error(error), { status });
-const SERVER_OPTIONS = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
+
+function parseServiceAccount(value) {
+  const text = value.trim().startsWith('{') ? value : Buffer.from(value, 'base64').toString('utf8');
+  try { return JSON.parse(text); }
+  catch { throw new Error('FIREBASE_SERVICE_ACCOUNT is not valid JSON.'); }
+}
 
 function createAuth(env = process.env) {
-  const url = (env.SUPABASE_URL || '').replace(/\/+$/, '');
-  const publishableKey = env.SUPABASE_PUBLISHABLE_KEY || '';
-  const secretKey = env.SUPABASE_SECRET_KEY || '';
-  if (!url || !publishableKey) {
+  const projectId = env.FIREBASE_PROJECT_ID || '';
+  const webApiKey = env.FIREBASE_WEB_API_KEY || '';
+  if (!projectId || !webApiKey) {
     return {
       enabled: false,
       publicConfig: () => ({ authEnabled: false }),
       userFromRequest: async () => null,
       quotaStore: null,
-      deleteUser: async () => { throw fail(503, 'Accounts are not set up on this server.'); }
+      deleteUser: async () => { throw fail(503, 'Accounts are not set up on this server.'); },
+      checkServerAccess: async () => false
     };
   }
 
-  const publicClient = createClient(url, publishableKey, SERVER_OPTIONS);
-  const admin = secretKey ? createClient(url, secretKey, SERVER_OPTIONS) : null;
+  // Hosted: the service account key comes from FIREBASE_SERVICE_ACCOUNT (JSON, or base64 of the JSON).
+  // Locally: Application Default Credentials (gcloud auth application-default login).
+  const credential = env.FIREBASE_SERVICE_ACCOUNT ? cert(parseServiceAccount(env.FIREBASE_SERVICE_ACCOUNT)) : applicationDefault();
+  const app = initializeApp({ projectId, credential }, `clearterms-${projectId}`);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const webConfig = { apiKey: webApiKey, authDomain: env.FIREBASE_AUTH_DOMAIN || `${projectId}.firebaseapp.com`, projectId };
+  if (env.FIREBASE_APP_ID) webConfig.appId = env.FIREBASE_APP_ID;
+
+  // Server credentials are needed only for limits in Firestore and account deletion.
+  // Checked once; without them, limits are counted in memory and deletion is unavailable.
+  let serverAccess = null;
+  function checkServerAccess() {
+    serverAccess ??= credential.getAccessToken().then(() => true, () => false);
+    return serverAccess;
+  }
 
   // Returns { id, email } for a valid token, null when no token was sent, and throws 401 for a bad one.
-  // getClaims verifies the signature against the project's published signing keys (JWKS),
-  // or asks Supabase Auth directly for projects that still use a shared secret.
+  // verifyIdToken checks the signature against Google's published keys, the project, and expiry.
   async function userFromRequest(headers) {
     const match = /^Bearer\s+(\S+)$/i.exec(headers.authorization || '');
     if (!match) return null;
-    let result;
-    try { result = await publicClient.auth.getClaims(match[1]); }
-    catch { throw fail(401, 'Your sign-in could not be checked. Please sign in again.'); }
-    const claims = result && result.data && result.data.claims;
-    if (result.error || !claims || claims.role !== 'authenticated' || !claims.sub) {
-      throw fail(401, 'Your sign-in is no longer valid. Please sign in again.');
-    }
-    return { id: claims.sub, email: claims.email || null };
+    let claims;
+    try { claims = await auth.verifyIdToken(match[1]); }
+    catch { throw fail(401, 'Your sign-in is no longer valid. Please sign in again.'); }
+    if (!claims || !claims.uid) throw fail(401, 'Your sign-in is no longer valid. Please sign in again.');
+    return { id: claims.uid, email: claims.email || null };
   }
 
-  // Daily limits stored in the database (see take_ai_quota in supabase/schema.sql).
-  const quotaStore = admin && {
-    async take(userId, kind, source, limit) {
-      const { data, error } = await admin.rpc('take_ai_quota', { p_user: userId, p_kind: kind, p_source: source, p_limit: limit });
-      if (error) throw new Error(`take_ai_quota failed: ${error.message}`);
-      return data === true;
+  // Daily limits in Firestore, one document per person, day, kind and source, plus one for the site-wide
+  // total. Only the server changes them (firestore.rules lets users read their own counts, never write).
+  // Guests are stored by a salted hash of their address, never the address itself.
+  // Each count runs in a transaction, so two requests at once cannot both slip past the limit.
+  const salt = env.QUOTA_SALT || projectId;
+  async function count(docId, fields, limit) {
+    if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+    if (limit < 1) return false;
+    const day = new Date().toISOString().slice(0, 10);
+    const ref = db.collection('usage').doc(`${docId}_${day}`);
+    return db.runTransaction(async tx => {
+      const snap = await tx.get(ref);
+      const used = snap.exists ? snap.get('count') : 0;
+      if (used >= limit) return false;
+      tx.set(ref, { ...fields, day, count: used + 1 });
+      return true;
+    });
+  }
+  const quotaStore = {
+    take(subject, kind, source, limit) {
+      if (subject.uid) return count(`${subject.uid}_${kind}_${source}`, { uid: subject.uid, kind, source }, limit);
+      const guest = createHash('sha256').update(`${salt}:${subject.guest}`).digest('hex').slice(0, 32);
+      return count(`guest-${guest}_${kind}_${source}`, { uid: null, kind, source }, limit);
+    },
+    takeTotal(limit) {
+      return count('site-total', { uid: null, kind: 'total', source: 'server' }, limit);
     }
   };
 
-  // Deleting the auth user also deletes their profile, agreements and usage (ON DELETE CASCADE).
+  // Deletes the user's saved data first, then the sign-in account itself.
   async function deleteUser(userId) {
-    if (!admin) throw fail(503, 'Account deletion is not set up on this server (missing SUPABASE_SECRET_KEY).');
-    const { error } = await admin.auth.admin.deleteUser(userId);
-    if (error) {
+    if (!(await checkServerAccess())) throw fail(503, 'Account deletion is not set up on this server (no Google Cloud credentials).');
+    try {
+      await db.recursiveDelete(db.collection('users').doc(userId));
+      const usage = await db.collection('usage').where('uid', '==', userId).get();
+      const writer = db.bulkWriter();
+      usage.forEach(doc => writer.delete(doc.ref));
+      await writer.close();
+      await auth.deleteUser(userId);
+    } catch (error) {
+      if (error.code === 'auth/user-not-found') return;
       console.error(`Account deletion failed: ${error.message}`);
       throw fail(502, 'Could not delete the account. Please try again.');
     }
@@ -61,11 +108,12 @@ function createAuth(env = process.env) {
 
   return {
     enabled: true,
-    // Safe to send to the browser: the publishable key is meant to be public (RLS protects the data).
-    publicConfig: () => ({ authEnabled: true, supabaseUrl: url, supabasePublishableKey: publishableKey, accountDeletion: Boolean(admin) }),
+    // Safe to send to the browser: the Firebase web config is meant to be public (firestore.rules protects the data).
+    publicConfig: async () => ({ authEnabled: true, firebase: webConfig, accountDeletion: await checkServerAccess() }),
     userFromRequest,
     quotaStore,
-    deleteUser
+    deleteUser,
+    checkServerAccess
   };
 }
 

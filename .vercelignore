@@ -1,0 +1,11 @@
+# Only the page, its scripts and the API code are uploaded to Vercel.
+.env
+.env.*
+!.env.example
+venv/
+node_modules/
+test-agreements/
+.claude/
+try-ai.js
+start.ps1
+*.md

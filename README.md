@@ -12,7 +12,9 @@ When the page is opened from the ClearTerms server (http://localhost:3210) and a
 - `llm-adapter.js`: one adapter for any AI service that uses the OpenAI Chat Completions format (Gemini, OpenAI, Ollama, OpenRouter). Each service is a preset: address, model and key.
 - `contract-analysis.js`: the instructions, the JSON format for each clause, and a check that every quoted clause really appears in the agreement (made-up quotes are dropped).
 - `ai-service.js`: the request handling shared by the server (and later hosted functions): which key to use, daily limits, retries and error messages.
-- `server.js`: serves the page and the `/api/analyze` and `/api/chat` endpoints.
+- `app.js`: the API (`/api/analyze`, `/api/chat`, `/api/me`, `/api/account`, `/health`, `/config`), shared by both ways of running it:
+  - `server.js`: local server, `npm start`
+  - `api/index.js` + `vercel.json`: the public site on Vercel (see [DEPLOY.md](DEPLOY.md))
 
 ### Using your own API key (multiple users)
 
@@ -26,14 +28,14 @@ Each request can bring its own key, so every user can use their own AI account:
 
 Without these headers the server uses the site's own key from `.env` (if set), with strict daily limits. Requests with a user's key only have a generous anti-abuse limit, since users pay their own provider. The service address always comes from the built-in preset, so the server cannot be used to send requests to other hosts. `GET /health` lists the providers the server accepts.
 
-### Accounts and sign-in (Supabase)
+### Accounts and sign-in (Google Cloud / Firebase)
 
-Optional Google sign-in through Supabase Auth. Follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md), then run `npm install` and `npm start`.
+Optional Google sign-in through Firebase Authentication, with saved data in Firestore (both free on the Spark plan, no billing account). Follow [GOOGLE_CLOUD_SETUP.md](GOOGLE_CLOUD_SETUP.md), then run `npm install` and `npm start`.
 
-- `auth.js` checks the user's sign-in token on every API request. Guests can still use the app.
-- `supabase/schema.sql` creates the `profiles`, `agreements` and `ai_usage` tables with Row Level Security, so each user can only reach their own data.
-- Signed-in users get daily AI limits per account (stored in the database) instead of per network address.
-- `GET /config` gives the page the public sign-in settings, `GET /api/me` returns the signed-in user, and `DELETE /api/account` deletes the account and all its data.
+- `auth.js` checks the user's Firebase ID token on every API request. Guests can still use the app.
+- `firestore.rules` lets each user reach only their own profile (`users/{uid}`) and saved agreements (`users/{uid}/agreements`); daily AI counts (`usage`) are written only by the server.
+- Signed-in users get daily AI limits per account (stored in Firestore) instead of per network address.
+- `GET /config` gives the page the public Firebase web config, `GET /api/me` returns the signed-in user, and `DELETE /api/account` deletes the account and all its data.
 - Set `REQUIRE_SIGNIN_FOR_SITE_AI=true` to let only signed-in users use the site's own AI key.
 
 Note: a ChatGPT, Claude or Gemini app subscription is not an API key. API keys come from each provider's developer site.

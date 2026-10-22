@@ -12,7 +12,9 @@
     gemini: {
       label: 'Google Gemini',
       baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai',
-      model: 'gemini-3.8-flash',
+      model: 'gemini-3.5-flash',
+      // Tried in order when the default model is overloaded or unavailable (common on the free tier).
+      fallbackModels: ['gemini-3.5-flash-lite'],
       jsonMode: 'schema',
       keyHelp: 'https://aistudio.google.com/apikey'
     },
@@ -95,7 +97,9 @@
     }
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const detail = (body && body.error && (body.error.message || JSON.stringify(body.error))) || `HTTP ${res.status}`;
+      // Some providers (Gemini) wrap the error object in an array.
+      const error = (Array.isArray(body) ? body[0] : body || {}).error;
+      const detail = (error && (error.message || JSON.stringify(error))) || `HTTP ${res.status}`;
       const kind = res.status === 401 || res.status === 403 ? 'auth' : res.status === 429 ? 'rate_limit' : res.status >= 400 && res.status < 500 ? 'bad_request' : 'provider';
       const message = kind === 'auth' ? 'The AI key was not accepted.'
         : kind === 'rate_limit' ? 'The AI service is busy or its usage limit was reached.'
@@ -129,13 +133,28 @@
     const payload = { model: config.model, messages, max_tokens: maxTokens };
     const format = responseFormat(config.jsonMode, schema);
     if (format) payload.response_format = format;
-    const body = await withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl), retries, retryDelayMs);
+    // Backup models apply only to the preset's default model (or when the caller lists them),
+    // so a model the user picked on purpose is never swapped silently.
+    const preset = PRESETS[config.provider] || {};
+    const fallbacks = options.fallbackModels || (config.model === preset.model ? preset.fallbackModels || [] : []);
+    const models = [config.model, ...fallbacks.filter(m => m !== config.model)];
+    let body;
+    for (let i = 0; i < models.length; i++) {
+      payload.model = models[i];
+      try {
+        body = await withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl), i === 0 ? retries : Math.min(retries, 1), retryDelayMs);
+        break;
+      } catch (err) {
+        const unavailable = err instanceof LLMError && (err.kind === 'provider' || err.status === 404);
+        if (!unavailable || i === models.length - 1) throw err;
+      }
+    }
     const choice = (body.choices && body.choices[0]) || {};
     const content = choice.message && choice.message.content;
     const text = typeof content === 'string' ? content
       : Array.isArray(content) ? content.map(part => part.text || '').join('') : '';
     if (!text.trim()) throw new LLMError('The AI returned an empty answer.', { kind: 'empty', detail: choice.finish_reason || '' });
-    return { text, usage: body.usage || null, model: body.model || config.model, finishReason: choice.finish_reason || null };
+    return { text, usage: body.usage || null, model: body.model || payload.model, finishReason: choice.finish_reason || null };
   }
 
   // List model IDs the key can use, to check a preset's default is still available.
