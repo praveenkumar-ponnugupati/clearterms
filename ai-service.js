@@ -14,8 +14,8 @@ const CHAT_INSTRUCTIONS = 'You help everyday people understand an agreement. Use
 // code: a stable reason the page can act on (for example, open the key settings), alongside the message.
 const fail = (status, error, code) => Object.assign(new Error(error), { status, code });
 
-// options.quotaStore: optional { take(userId, kind, source, limit) -> Promise<boolean> } for signed-in users
-// (database-backed, see auth.js); guests are counted in memory by client address.
+// options.quotaStore: optional shared counter (Firestore, see auth.js):
+//   { take({ uid } | { guest }, kind, source, limit) -> Promise<boolean>, takeTotal(limit) -> Promise<boolean> }
 function createAIService(env = process.env, { quotaStore = null } = {}) {
   const serverProvider = env.AI_PROVIDER || 'gemini';
   const serverAI = {
@@ -30,7 +30,7 @@ function createAIService(env = process.env, { quotaStore = null } = {}) {
     server: { analyze: Number(env.ANALYZE_LIMIT_PER_CLIENT || 20), chat: Number(env.CHAT_LIMIT_PER_CLIENT || 60), total: Number(env.AI_LIMIT_TOTAL || 200) },
     user: { analyze: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300), chat: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300) }
   };
-  // In-memory, per process: resets at midnight UTC or on restart. Enough for one server; serverless needs shared storage.
+  // In-memory fallback, per process: resets at midnight UTC or on restart.
   const usage = { day: '', serverTotal: 0, clients: new Map() };
 
   function serverConfig() {
@@ -63,26 +63,25 @@ function createAIService(env = process.env, { quotaStore = null } = {}) {
     return { config: { provider: provider || 'gemini', apiKey: userKey, model: model || preset.model }, source: 'user' };
   }
 
-  // Signed-in users are counted per account (in the database when available); guests per client address.
-  // The site-wide total for the site key is always counted in memory.
+  // Signed-in users are counted per account, guests per client address. With a shared store (Firestore,
+  // see auth.js) the counts hold across restarts and serverless instances; otherwise they are kept in memory.
   async function takeQuota(clientId, user, kind, source) {
+    const limit = limits[source][kind];
+    if (quotaStore) {
+      try {
+        if (!(await quotaStore.take(user ? { uid: user.id } : { guest: clientId }, kind, source, limit))) return false;
+        return source !== 'server' || await quotaStore.takeTotal(limits.server.total);
+      } catch (err) { console.error(`${err.message}; counting in memory instead.`); }
+    }
     const day = new Date().toISOString().slice(0, 10);
     if (usage.day !== day) Object.assign(usage, { day, serverTotal: 0, clients: new Map() });
     if (source === 'server' && usage.serverTotal >= limits.server.total) return false;
-    const limit = limits[source][kind];
-    let allowed;
-    if (user && quotaStore) {
-      try { allowed = await quotaStore.take(user.id, kind, source, limit); }
-      catch (err) { console.error(`${err.message}; counting in memory instead.`); }
-    }
-    if (allowed === undefined) {
-      const key = `${user ? `user:${user.id}` : clientId}|${kind}|${source}`;
-      const used = usage.clients.get(key) || 0;
-      allowed = used < limit;
-      if (allowed) usage.clients.set(key, used + 1);
-    }
-    if (allowed && source === 'server') usage.serverTotal++;
-    return allowed;
+    const key = `${user ? `user:${user.id}` : clientId}|${kind}|${source}`;
+    const used = usage.clients.get(key) || 0;
+    if (used >= limit) return false;
+    usage.clients.set(key, used + 1);
+    if (source === 'server') usage.serverTotal++;
+    return true;
   }
 
   function errorResult(error, source, provider) {
