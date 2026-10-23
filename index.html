@@ -2,46 +2,477 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClearTerms — Simple agreement review</title>
+<title>ClearTerms — Understand any agreement before you sign</title>
+<meta name="description" content="ClearTerms reads contracts, terms of service, waivers and credit card offers and explains the costs, deadlines and rights in plain English, with the exact wording for every point.">
+<meta name="theme-color" content="#0f6b55">
 <style>
-:root{--ink:#172326;--muted:#667477;--line:#e2e9e7;--paper:#fff;--bg:#f3f7f5;--green:#145f50;--mint:#e5f2ed;--amber:#9a5a00;--amberbg:#fff4df;--red:#a33c32;--redbg:#fcebe8;--blue:#315b92;--bluebg:#edf3fc;--shadow:0 12px 32px #213b3010}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,textarea,input{font:inherit}.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(26px,calc((100vw - 1200px)/2))}.brand{font-weight:760;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}.mark{width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}.topnote{font-size:12px;color:var(--muted)}main{max-width:1200px;margin:36px auto;padding:0 24px}.eyebrow{color:var(--green);font-size:12px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}.heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:8px 0 24px}h1{font-size:34px;line-height:1.12;letter-spacing:-1.2px;margin:0 0 9px}.sub{margin:0;color:var(--muted);max-width:680px}.privacy{color:var(--green);font-size:12px;font-weight:650;white-space:nowrap;background:var(--mint);border-radius:99px;padding:8px 12px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:20px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.inputcard{padding:20px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.cardhead h2,.sectionhead h2{font-size:16px;margin:0;letter-spacing:-.2px}.quiet{color:var(--muted);font-size:12px}textarea{width:100%;height:340px;resize:vertical;border:1px solid #d7e1dd;border-radius:11px;background:#fbfdfc;padding:14px;color:#354346;line-height:1.55;font-size:13px;outline:none}textarea:focus{border-color:#5c9b88;box-shadow:0 0 0 3px #3f90751c}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#fff}.primary:hover{background:#0e4e41}.secondary{background:#f1f5f3;color:#35534a}.secondary:hover{background:#e7efeb}.actions{display:flex;gap:8px}.filelabel{cursor:pointer}.helper{font-size:11px;color:var(--muted);margin-top:12px}.summary{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#fff,#f5faf7)}.summary b{font-size:14px}.badge{font-size:11px;font-weight:750;padding:5px 9px;border-radius:99px;background:var(--amberbg);color:var(--amber)}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stat{padding:14px 15px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:4px;letter-spacing:-.5px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 11px}.count{font-size:11px;color:var(--muted)}.findings{display:grid;gap:10px}.finding{overflow:hidden}.findingtop{display:flex;gap:11px;align-items:flex-start;padding:14px 15px;cursor:pointer}.sev{flex:none;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:4px 7px;border-radius:5px}.sev.review{color:var(--amber);background:var(--amberbg)}.sev.note{color:var(--blue);background:var(--bluebg)}.sev.info{color:var(--green);background:var(--mint)}.ftitle{font-weight:720;font-size:13px;line-height:1.35}.fdesc{font-size:12px;color:#536265;margin-top:4px}.chev{margin-left:auto;color:#78908a;transition:.15s}.finding.open .chev{transform:rotate(180deg)}.detail{display:none;border-top:1px solid var(--line);padding:13px 15px 15px 70px;font-size:12px}.finding.open .detail{display:block}.detail b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 5px}.quote{border-left:2px solid #91b6a9;padding:2px 0 2px 10px;color:#40504e;margin:0 0 12px}.question{background:#f5f8f6;border-radius:8px;padding:10px;color:#354846}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.foot{margin:20px 3px;color:var(--muted);font-size:11px}.foot strong{color:#465a57}.notice{border:1px solid #ead9b7;border-radius:12px;background:#fffbf1;padding:13px 15px;margin-top:14px;font-size:11px;color:#71552c}.notice b{display:block;color:#684600;margin-bottom:3px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#173a32;color:white;border-radius:9px;padding:10px 15px;font-size:13px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:850px){main{margin:24px auto}.layout{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.privacy{white-space:normal}.inputcard textarea{height:260px}}@media(max-width:460px){.top{padding:0 16px}.topnote{display:none}main{padding:0 14px}h1{font-size:28px}.row{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button,.actions label{flex:1;text-align:center}.stat{padding:11px 9px}.stat strong{font-size:16px}.detail{padding-left:15px}}
-</style>
-<style>.sev.high{color:#fff;background:#a33c32;text-transform:uppercase}.riskkey{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 10px;font-size:11px;color:#596765}.riskkey span{padding:4px 8px;border-radius:6px;background:#fff;border:1px solid var(--line)}.riskkey .red{color:#a33c32;font-weight:750;background:#fcebe8}.riskkey .yellow{color:#805000;font-weight:750;background:#fff4df}</style>
-<style>.source-meta{font-size:10px;color:#71807d;margin:0 0 7px}</style>
-<style>
-.review-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-group{padding:15px 16px}.review-group h3{font:700 16px/1.3 Georgia,serif;margin:0 0 8px}.review-group.priority{grid-column:1/-1;border-color:#e8a09a;background:#fffafa}.review-group.priority h3{color:#8e2c28}.group-items{display:grid;gap:7px}.finding.simple{box-shadow:none;border:0;border-radius:8px;background:#f5f7f8}.finding.simple .findingtop{padding:9px 10px;gap:8px}.finding.simple .detail{background:#fff;padding:10px 12px}.category-list{margin:0;padding-left:20px}.category-list li{padding:3px 0}.review-group.priority .category-list li::marker{color:#bd382f}.deadlines{margin-top:12px;padding:14px 16px}.deadlines h3{font:700 16px Georgia,serif;margin:0 0 7px}
-@media(max-width:650px){.review-groups{grid-template-columns:1fr}.review-group.priority{grid-column:auto}}
-.agent{margin-top:16px;padding:17px}.agent-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.agent-head h2{margin:0;font-size:18px}.agent-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.agent-status{font-size:12px;color:var(--muted);margin:12px 0 8px}.agent-status.error{color:#a33c32}.chat-log{display:grid;gap:8px;max-height:320px;overflow:auto;padding:10px;background:#f5f8f6;border-radius:10px}.chat-welcome{font-size:12px;color:var(--muted)}.chat-message{max-width:92%;padding:10px 12px;border-radius:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.chat-message.user{justify-self:end;background:#e4f2eb}.chat-message.assistant{justify-self:start;background:#fff;border:1px solid var(--line)}.chat-message.pending{color:var(--muted);font-style:italic}.ai-consent{display:flex;align-items:flex-start;gap:8px;margin:12px 0;color:#435451;font-size:12px}.ai-consent input{margin-top:3px;flex:none}.chat-form{display:flex;align-items:flex-end;gap:8px}.chat-form textarea{height:auto;min-height:54px;max-height:150px;resize:vertical;font-size:13px}.chat-form button{flex:none}.agent-foot{font-size:11px;color:var(--muted);margin-top:9px}.btn:disabled{opacity:.5;cursor:not-allowed}.why{font-size:12px;color:#435451;margin:0 0 7px}
-</style>
-<style>
-.app-main{max-width:1400px;margin:22px auto;padding:0 24px}.top{padding:0 28px}.brand{font-family:Georgia,serif;font-size:20px;line-height:1.05}.brand .topnote{font:11px/1.4 system-ui,sans-serif;font-weight:400;letter-spacing:0;color:#687896;margin-top:3px}.mark{background:#38a05d;border-radius:11px;width:34px;height:34px}.layout{grid-template-columns:minmax(360px,.78fr) minmax(0,1.12fr);gap:22px}.inputcard{padding:18px}.inputcard h1{font:700 21px Georgia,serif;letter-spacing:0;margin:0 0 12px}.field-label{font-size:12px;color:#617080;display:block;margin-bottom:5px}.field-label span{color:#87929b}.name-input{width:100%;height:40px;border:1px solid #dce4eb;border-radius:12px;padding:0 12px;margin-bottom:12px;outline:none}.name-input:focus{border-color:#60a878;box-shadow:0 0 0 3px #3f90751c}.inputcard .cardhead{margin:4px 0 8px}.inputcard textarea{height:290px;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#fff}.row{justify-content:flex-start;flex-wrap:wrap}.actions{flex-wrap:wrap}.row .primary{background:#111827}.save-btn{margin-top:8px}.saved-area{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}.saved-area h2{font:700 16px Georgia,serif;margin:0 0 9px}.saved-list{display:grid;gap:7px}.saved-item{display:flex;align-items:center;gap:6px}.saved-load{border:0;background:transparent;color:#3c5e8d;text-align:left;padding:6px 0;cursor:pointer;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-delete{border:0;background:transparent;color:#8b5e5e;cursor:pointer;padding:5px 8px}.results-column{display:grid;gap:13px}.short-version{background:#38a05d;color:white;padding:20px 22px;border-radius:17px;box-shadow:var(--shadow)}.short-version h2{font:700 21px Georgia,serif;margin:0 0 7px}.short-version p{font-size:14px;line-height:1.45;margin:0}.priority-box{border:1px solid #ff7777;border-radius:17px;background:#fff;padding:16px 18px}.priority-box h2{font:700 17px Georgia,serif;margin:0 0 10px}.priority-list{display:grid;gap:7px}.priority-item{border:0;border-left:3px solid #ed1111;background:#fce7e8;border-radius:11px;padding:9px 12px;font-size:12px;width:100%;text-align:left;color:inherit;cursor:pointer;font:inherit}.priority-item:hover{background:#fbdcde}.priority-item:focus-visible{outline:3px solid #396b57;outline-offset:2px}.section-item.jump-highlight{background:#fff4cf;border-radius:8px;box-shadow:0 0 0 3px #f1c75b}.priority-item:before{content:'⚠';margin-right:8px;color:#a36500}.sectionhead{margin:5px 2px 0}.sectionhead h2,.actionline h2{font:700 18px Georgia,serif;margin:0}.actionline{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 0}.section-tools{display:flex;align-items:center;gap:8px}.copy-btn{font-size:11px;padding:7px 10px}.findings{gap:8px}.review-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.review-group{padding:13px 14px}.review-group h3{font:700 16px Georgia,serif;margin:0 0 8px}.review-group ul{margin:0;padding-left:19px}.review-group li{padding:3px 0;font-size:12px}.section-item b,.section-item span{display:block}.section-item span,.section-note{color:#5c6b6d;font-size:12px}.section-item details{margin-top:5px}.section-item summary{cursor:pointer;color:var(--green);font-size:11px;font-weight:650}.section-item .quote{margin-top:7px}@media(max-width:650px){.review-groups{grid-template-columns:1fr}}.notice{margin-top:2px}.privacy{white-space:nowrap}.foot{margin-top:14px}
-@media(max-width:850px){.app-main{margin:16px auto;padding:0 14px}.layout{grid-template-columns:1fr}.inputcard textarea{height:230px}.privacy{white-space:normal}}
-@media(max-width:460px){.top{padding:0 14px}.top .privacy{display:none}.actions{width:100%}.actions button,.actions label{flex:1;text-align:center}.row .primary{width:100%}}
-</style>
-<style>
-[hidden]{display:none!important}.top-right{display:flex;align-items:center;gap:8px;min-width:0}.top-btn{width:auto;padding:8px 12px;font-size:12px;white-space:nowrap}.account{position:relative}.account-btn{display:flex;align-items:center;gap:8px;max-width:220px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;font:650 12px system-ui,sans-serif;color:var(--ink)}.account-btn:hover{background:#f6f9f8}.account-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avatar{width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}.account-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:270px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;font-size:12px}.account-email{font-weight:650;overflow-wrap:anywhere;margin:2px 0 10px}.usage{color:#435451;padding:8px 0;margin-bottom:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.account-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 6px;border-radius:7px;cursor:pointer;font:650 13px system-ui,sans-serif;color:var(--ink)}.account-menu button:hover{background:#f1f5f3}.account-menu .danger{color:var(--red)}.btn.danger{background:var(--red);color:#fff}.btn.danger:hover{background:#8c3129}.ai-action-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ai-action .btn{width:auto;padding:8px 12px;font-size:12px}.dialog{border:0;border-radius:16px;box-shadow:0 24px 60px #0f2a2233;padding:22px;width:min(460px,calc(100vw - 32px));color:var(--ink)}.dialog::backdrop{background:#10221d66}.dialog h2{font:700 20px/1.2 Georgia,serif;margin:0 0 8px}.dialog p{font-size:13px;color:#435451;margin:0 0 12px}.dialog select.name-input{background:#fff}.key-help{display:inline-block;font-size:12px;color:var(--blue);margin:-6px 0 12px}.check-row{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#435451}.check-row input{margin-top:3px;flex:none}.dialog-error{color:var(--red);font-size:12px;margin-top:8px;min-height:1px}.dialog-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}.dialog-actions .spacer{flex:1}
-@media(max-width:460px){.top-right{gap:6px}.top-btn{padding:7px 9px}.long-label,.account-name{display:none}.account-btn{padding:3px}}
+:root{--ink:#0e1a17;--ink-2:#34423f;--muted:#64716d;--faint:#8a9591;--line:#e3e8e6;--line-2:#d3dad7;--bg:#fff;--bg-2:#f5f7f6;--brand:#0f6b55;--brand-600:#0a5544;--brand-50:#edf6f2;--brand-100:#d3ebe1;--red:#b42318;--red-50:#fef4f3;--red-100:#fde1de;--amber:#93560a;--amber-50:#fff8ec;--amber-100:#fbe7c4;--blue:#2c5c9c;--blue-50:#eff5fd;--r-sm:8px;--r:12px;--r-lg:18px;--r-xl:24px;--shadow-sm:0 1px 2px #0e1a170d;--shadow:0 1px 2px #0e1a170a,0 8px 24px #0e1a170f;--shadow-lg:0 2px 6px #0e1a170d,0 24px 60px #0e1a171f;--ease:cubic-bezier(.2,.8,.2,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,textarea,input,select{font:inherit;color:inherit}a{color:var(--brand)}
+:focus-visible{outline:3px solid #0f6b5559;outline-offset:2px}
+h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Header: translucent material, content scrolls underneath */
+.top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:20px;padding:0 max(24px,calc((100vw - 1200px)/2));background:#ffffffc7;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid #0e1a1712}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;flex:none}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#16846a,#0a5544);color:#fff;display:grid;place-items:center;box-shadow:inset 0 1px 0 #ffffff40,0 1px 2px #0a554440}
+.mark svg{width:16px;height:16px}
+.nav{display:flex;gap:2px;flex:1;min-width:0}
+.nav a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500;padding:7px 12px;border-radius:8px;transition:background .15s,color .15s}
+.nav a:hover{background:#0e1a170a;color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);background:#0e1a170d;font-weight:600}
+body[data-view=home] .nav-app,body:not([data-view=home]) .nav-home{display:none}
+.top-right{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}
+.privacy{color:var(--brand);font-size:12px;font-weight:600;white-space:nowrap;background:var(--brand-50);border:1px solid var(--brand-100);border-radius:99px;padding:6px 11px}
+body[data-view=home] .privacy,body[data-view=home] #settingsBtn{display:none}
+body:not([data-view=home]) #openAppBtn,body:not([data-view=home]) .top-sep,#signInBtn[hidden]+.account[hidden]+.top-sep{display:none}
+#signInBtn{color:var(--ink);font-weight:500;gap:8px;padding:0 10px}#signInBtn .g-mark{width:15px;height:15px}
+.top-sep{width:1px;height:20px;background:var(--line-2);margin:0 4px}
+#openAppBtn{padding:0 12px 0 14px;gap:5px}#openAppBtn .arrow{width:14px;height:14px;transition:transform .2s var(--ease)}#openAppBtn:hover .arrow{transform:translateX(2px)}
+
+/* Buttons: feedback on press, not release */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:10px;font-size:14px;font-weight:600;letter-spacing:-.005em;line-height:1;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s,transform .1s var(--ease);user-select:none}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--brand);color:#fff;box-shadow:inset 0 1px 0 #ffffff26,0 1px 2px #0a554433}
+.primary:hover{background:var(--brand-600)}
+.secondary{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:var(--shadow-sm)}
+.secondary:hover{background:var(--bg-2)}
+.ghost{background:transparent;color:var(--ink-2)}.ghost:hover{background:#0e1a170a}
+.btn.danger{background:var(--red);color:#fff}.btn.danger:hover{background:#912018}
+.btn.lg{height:50px;padding:0 24px;font-size:16px;border-radius:13px}
+.btn.sm,.top-btn{height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* Account */
+.account{position:relative}
+.account-btn{display:flex;align-items:center;gap:8px;max-width:220px;height:36px;border:1px solid var(--line-2);background:#fff;border-radius:99px;padding:3px 12px 3px 3px;cursor:pointer;font-size:13px;font-weight:600}
+.account-btn:hover{background:var(--bg-2)}
+.account-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.account-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:280px;background:#fffffff2;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:8px;font-size:13px;transform-origin:top right;animation:pop .18s var(--ease)}
+.account-menu .quiet{padding:6px 8px 0}
+.account-email{font-weight:600;overflow-wrap:anywhere;padding:0 8px 8px}
+.usage{color:var(--ink-2);padding:8px;margin:0 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px}
+.account-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500}
+.account-menu button:hover{background:#0e1a170a}
+.account-menu .danger{color:var(--red)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+/* ---------- Home ---------- */
+.hero{position:relative;overflow:hidden;padding:88px 0 72px;background:radial-gradient(1000px 520px at 85% -10%,#d8efe5 0,#d8efe500 60%),radial-gradient(800px 480px at -10% 10%,#eef5fb 0,#eef5fb00 60%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--brand);font-size:13px;font-weight:600;background:#fff;border:1px solid var(--brand-100);border-radius:99px;padding:5px 12px 5px 6px;box-shadow:var(--shadow-sm)}
+.eyebrow b{background:var(--brand);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;letter-spacing:.01em}
+.display{font-size:clamp(2.5rem,5.4vw,4.1rem);line-height:1.03;letter-spacing:-.035em;font-weight:750;margin:22px 0 18px}
+.display em{font-style:normal;background:linear-gradient(100deg,#0f6b55,#2f8f6e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.55;color:var(--ink-2);max-width:560px;margin:0}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 18px}
+.hero-note{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+.hero-note svg{width:15px;height:15px;color:var(--brand)}
+
+.preview{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden}
+.preview-bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.preview-bar i{width:10px;height:10px;border-radius:50%;background:#dfe4e2}
+.preview-bar span{margin-left:10px;font-size:12px;color:var(--muted);font-weight:500}
+.preview-body{padding:18px;display:grid;gap:12px}
+.pv-summary{background:linear-gradient(140deg,#0f6b55,#14825f);color:#fff;border-radius:14px;padding:16px 18px}
+.pv-summary small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:5px}
+.pv-summary p{margin:0;font-size:14px;line-height:1.45;font-weight:500}
+.pv-list{display:grid;gap:7px}
+.pv-item{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--red-50);border:1px solid var(--red-100);font-size:13px;font-weight:600}
+.pv-item.amber{background:var(--amber-50);border-color:var(--amber-100)}
+.pv-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}.amber .pv-dot{background:#d48a1a}
+.pv-quote{font-size:12px;color:var(--ink-2);border-left:2px solid var(--brand-100);padding:2px 0 2px 10px;margin:2px 0 0}
+.pv-chat{display:grid;gap:6px;padding:12px;background:var(--bg-2);border-radius:12px}
+.pv-msg{font-size:12px;padding:8px 10px;border-radius:10px;max-width:85%}
+.pv-msg.q{justify-self:end;background:var(--brand);color:#fff}.pv-msg.a{background:#fff;border:1px solid var(--line)}
+
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:26px 22px;border-left:1px solid var(--line)}.fact:first-child{border-left:0}
+.fact strong{display:block;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.fact span{font-size:13px;color:var(--muted)}
+
+.section{padding:96px 0}
+.section.alt{background:var(--bg-2)}
+.section-head{max-width:680px;margin:0 auto 48px;text-align:center}
+.kicker{color:var(--brand);font-size:13px;font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+.h2{font-size:clamp(1.85rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.03em;font-weight:720;margin:10px 0 14px}
+.section-head p{color:var(--ink-2);font-size:17px;margin:0}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow-sm)}
+.step-num{width:32px;height:32px;border-radius:10px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:18px}
+.step h3,.feature h3,.plan h3,.use h3{font-size:17px;letter-spacing:-.015em;font-weight:650;margin:0 0 6px}
+.step p,.feature p,.use p{margin:0;color:var(--ink-2);font-size:14px}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden}
+.feature{background:#fff;padding:30px 28px}
+.ficon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--brand-50);color:var(--brand);margin-bottom:18px}
+.ficon svg{width:20px;height:20px}
+
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.use{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 22px 20px}
+.use .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.split .h2{text-align:left}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.checks li svg{width:20px;height:20px;color:var(--brand);margin-top:2px}
+.checks b{display:block;font-weight:650;letter-spacing:-.01em}
+.checks span{color:var(--ink-2);font-size:14px}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:28px}
+.plan.featured{border:1.5px solid var(--brand);box-shadow:0 0 0 4px var(--brand-50),var(--shadow)}
+.plan .price{font-size:34px;font-weight:750;letter-spacing:-.03em;margin:10px 0 2px}
+.plan .per{color:var(--muted);font-size:13px;margin-bottom:18px}
+.plan ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px;font-size:14px;color:var(--ink-2)}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:9px}
+.plan li svg{width:16px;height:16px;color:var(--brand);margin-top:3px}
+.plan .btn{margin-top:auto}
+.badge-pill{display:inline-block;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-50);border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+
+.faq{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';width:10px;height:10px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--ease);flex:none}
+.faq details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+.faq p{margin:0 0 20px;color:var(--ink-2);font-size:15px;max-width:680px}
+
+.cta{padding:0 0 96px}
+.cta-box{border-radius:28px;padding:56px;background:radial-gradient(600px 300px at 90% 0,#1f8f6c 0,#1f8f6c00 70%),linear-gradient(140deg,#0b4d3e,#0f6b55);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta-box h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.03em;line-height:1.1;font-weight:720}
+.cta-box p{margin:10px 0 0;color:#ffffffc7;font-size:16px}
+.cta-box .btn.light{background:#fff;color:var(--brand-600)}.cta-box .btn.light:hover{background:#f0f7f4}
+.cta-box .btn.outline{background:transparent;color:#fff;border-color:#ffffff59}.cta-box .btn.outline:hover{background:#ffffff14}
+
+.site-foot{border-top:1px solid var(--line);background:var(--bg-2);padding:48px 0 32px;font-size:13px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:1.6fr repeat(2,1fr);gap:32px}
+.foot-grid h4{margin:0 0 10px;color:var(--ink);font-size:13px;font-weight:650}
+.foot-grid a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}.foot-grid a:hover{color:var(--ink)}.foot-grid a.brand{display:flex;color:var(--ink)}
+.foot-legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- Workspace ---------- */
+.page{background:var(--bg-2);min-height:calc(100vh - 64px)}
+.app-main{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 2px 22px}
+.page-head h1{font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:720}
+.page-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(360px,.82fr) minmax(0,1.18fr);gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.inputcard{padding:20px}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.field-label span{color:var(--faint);font-weight:400}
+.name-input{width:100%;height:42px;border:1px solid var(--line-2);border-radius:10px;padding:0 12px;margin-bottom:16px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.name-input:focus,textarea:focus{border-color:#3f9a7d;box-shadow:0 0 0 4px #0f6b551f}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cardhead h2{font-size:13px;font-weight:600;color:var(--ink-2)}
+.quiet{color:var(--muted);font-size:12px}
+textarea{width:100%;resize:vertical;border:1px solid var(--line-2);border-radius:12px;background:#fff;padding:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+#agreement{height:320px;font:12.5px/1.6 var(--mono);color:var(--ink-2);background:#fcfdfc}
+.dropzone{position:relative}
+.source-tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;margin-bottom:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:11px}
+.source-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.source-tabs button svg{width:15px;height:15px}
+.source-tabs button:hover{color:var(--ink)}
+.source-tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0e1a171a,0 0 0 1px #0e1a170d}
+.link-panel{margin-bottom:16px}
+.link-row{display:flex;gap:8px}
+.link-row .name-input{margin:0;flex:1;min-width:0}
+.link-row .btn{height:42px;border-radius:10px}
+.link-panel .helper{margin-top:8px}
+.ai-consent{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--brand-50);border:1px solid var(--brand-100);color:var(--ink-2);font-size:13px;cursor:pointer}
+.ai-consent input{margin-top:3px;flex:none;accent-color:var(--brand);width:16px;height:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools .btn{height:36px;padding:0 12px;font-size:13px}
+.filelabel{cursor:pointer}
+.primary-row{display:flex;gap:8px;margin-top:14px}
+.primary-row #reviewBtn{flex:1;height:46px;font-size:15px;border-radius:12px}
+.primary-row #saveAgreement{height:46px;border-radius:12px}
+.helper{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.lib-link{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+.lib-link a{font-weight:600;text-decoration:none}
+
+.results-column{display:grid;gap:14px;min-width:0}
+.short-version{background:radial-gradient(500px 200px at 100% 0,#22946f 0,#22946f00 70%),linear-gradient(140deg,#0c5948,#0f6b55);color:#fff;padding:22px 24px;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.short-version h2{color:#ffffffbf;font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;margin:0 0 8px}
+.short-version p{font-size:17px;line-height:1.45;margin:0;font-weight:500;letter-spacing:-.01em}
+.priority-box{background:#fff;border:1px solid var(--red-100);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm)}
+.priority-box h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;letter-spacing:-.01em;margin:0 0 12px;color:#7a1a12}
+.priority-list{display:grid;gap:8px}
+.priority-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--red-100);background:var(--red-50);border-radius:11px;padding:11px 14px;cursor:pointer;font-size:14px;transition:background .15s,transform .1s var(--ease)}
+.priority-item:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.priority-item:after{content:'›';margin-left:auto;color:#c4766e;font-size:18px;line-height:1}
+.priority-item:hover{background:#fdeae7}.priority-item:active{transform:scale(.99)}
+.priority-item b{font-weight:600}
+.notice{border:1px solid var(--amber-100);border-radius:var(--r);background:var(--amber-50);padding:12px 14px;font-size:13px;color:#6b4508}
+.notice b{display:block;color:#5c3a05;margin-bottom:2px}
+.ai-action-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ai-action .btn{height:34px;font-size:13px}
+.actionline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 2px 0}
+.actionline h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.section-tools{display:flex;align-items:center;gap:10px}
+.copy-btn{height:32px;padding:0 11px;font-size:12px}
+.count{font-size:12px;color:var(--muted)}
+.sectionhead{margin:-6px 2px 0}
+.findings{display:grid;gap:10px}
+.empty{padding:40px 24px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{color:var(--ink-2)}
+.review-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.review-group{padding:18px}
+.review-group h3{font-size:15px;font-weight:650;letter-spacing:-.01em;margin:0 0 10px}
+.review-group ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.review-group li{font-size:13px;color:var(--ink-2);padding:8px 10px;margin:0 -10px;border-radius:10px;transition:background .3s}
+.review-group li:not(.section-item){padding-left:24px;position:relative}
+.review-group li:not(.section-item):before{content:'';position:absolute;left:11px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+.section-item b{display:block;color:var(--ink);font-weight:600;font-size:13.5px;margin-bottom:2px}
+.section-item span{display:block;color:var(--ink-2)}
+.section-item details{margin-top:6px}
+.section-item summary{cursor:pointer;color:var(--brand);font-size:12px;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:4px}
+.section-item summary::-webkit-details-marker{display:none}
+.section-item summary:before{content:'›';display:inline-block;transition:transform .2s var(--ease)}
+.section-item details[open] summary:before{transform:rotate(90deg)}
+.section-item.jump-highlight{background:#fff6d6;box-shadow:0 0 0 2px #f0c64a}
+.quote{border-left:2px solid var(--brand-100);padding:2px 0 2px 12px;color:var(--ink-2);margin:8px 0 10px;font-size:13px}
+.question{background:var(--bg-2);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:13px}
+.why{font-size:13px;color:var(--ink-2);margin:8px 0}
+.source-meta{font-size:11px;color:var(--faint);margin:8px 0 0;letter-spacing:.01em}
+.sev{flex:none;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;border-radius:6px}
+.sev.high{color:#fff;background:var(--red)}.sev.review{color:var(--amber);background:var(--amber-50)}.sev.info{color:var(--brand);background:var(--brand-50)}
+.finding .detail{display:none}.finding.open .detail{display:block}
+.foot{margin:6px 2px 0;color:var(--faint);font-size:12px}
+
+.agent{padding:20px}
+.agent-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.agent-head h2{font-size:17px;font-weight:650;letter-spacing:-.015em}
+.agent-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.saved-chip{font-size:11px;font-weight:600;color:var(--brand);background:var(--brand-50);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.chat-log{display:grid;gap:8px;max-height:380px;overflow:auto;padding:12px;margin-top:14px;background:var(--bg-2);border-radius:14px;overscroll-behavior:contain}
+.chat-welcome{font-size:13px;color:var(--muted);padding:2px}
+.chat-message{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:rise .22s var(--ease)}
+.chat-message.user{justify-self:end;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
+.chat-message.assistant{justify-self:start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.chat-message.pending{color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.agent-status{font-size:12px;color:var(--muted);margin:10px 0 8px;min-height:1px}
+.agent-status.error{color:var(--red)}
+.chat-form{display:flex;align-items:flex-end;gap:8px}
+.chat-form textarea{min-height:48px;max-height:160px;height:48px;font-size:14px;border-radius:12px}
+.chat-form button{height:48px;border-radius:12px}
+.agent-foot{font-size:12px;color:var(--faint);margin-top:10px}
+
+/* ---------- Library ---------- */
+.lib-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{position:relative}
+.search input{height:40px;width:280px;max-width:100%;border:1px solid var(--line-2);border-radius:10px;padding:0 12px 0 36px;background:#fff;outline:none}
+.search input:focus{border-color:#3f9a7d;box-shadow:0 0 0 4px #0f6b551f}
+.search svg{position:absolute;left:12px;top:12px;width:16px;height:16px;color:var(--faint)}
+.lib-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;margin-bottom:18px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.lib-banner b{color:var(--ink)}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.lib-card{display:flex;flex-direction:column;gap:10px;padding:18px;transition:box-shadow .2s,border-color .2s}
+.lib-card:hover{box-shadow:var(--shadow);border-color:var(--line-2)}
+.lib-card h3{font-size:16px;font-weight:650;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.where{font-size:11px;font-weight:650;border-radius:99px;padding:2px 8px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+.where.cloud{background:var(--brand-50);color:var(--brand);border-color:var(--brand-100)}
+.lib-summary{font-size:13px;color:var(--ink-2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.lib-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.lib-actions .btn{height:34px;font-size:13px}
+.lib-actions .open{flex:1}
+.lib-empty{padding:64px 24px;text-align:center}
+.lib-empty h3{font-size:18px;margin-bottom:6px}
+.lib-empty p{color:var(--muted);margin:0 0 20px}
+
+/* ---------- Toast & dialogs ---------- */
+.toast{position:fixed;bottom:24px;left:50%;z-index:60;transform:translate(-50%,16px) scale(.98);opacity:0;background:#0e1a17eb;color:#fff;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);transition:opacity .2s,transform .35s var(--ease);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dialog{border:0;border-radius:20px;box-shadow:var(--shadow-lg);padding:24px;width:min(480px,calc(100vw - 32px));color:var(--ink)}
+.dialog[open]{animation:pop .2s var(--ease)}
+.dialog::backdrop{background:#0e1a1747;backdrop-filter:blur(3px)}
+.dialog h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+.dialog p{font-size:14px;color:var(--ink-2);margin:0 0 14px}
+.key-help{display:inline-block;font-size:13px;margin:-8px 0 14px}
+.check-row{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+.check-row input{margin-top:3px;flex:none;accent-color:var(--brand)}
+.dialog-error{color:var(--red);font-size:13px;margin-top:8px;min-height:1px}
+.dialog-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.dialog-actions .spacer{flex:1}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1020px){.hero-grid,.split{grid-template-columns:1fr}.hero{padding:64px 0 56px}.features,.uses{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}.layout{grid-template-columns:1fr}.facts .wrap{grid-template-columns:repeat(2,1fr)}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:860px){.nav{display:none}.privacy{display:none}}
+@media(max-width:700px){.wrap{padding:0 16px}.top{padding:0 16px;gap:10px}.section{padding:64px 0}.steps,.features,.uses,.review-groups{grid-template-columns:1fr}.cta-box{padding:32px 24px}.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}.app-main{padding:20px 16px 40px}.lib-grid{grid-template-columns:1fr}.search input{width:100%}.lib-tools,.search{width:100%}}
+@media(max-width:520px){#openAppBtn,.top-sep{display:none}}
+@media(max-width:460px){.top-right{gap:6px}.long-label,.account-name{display:none}.account-btn{padding:3px}.facts .wrap{grid-template-columns:1fr}.fact{border-left:0!important;border-top:1px solid var(--line)}.fact:first-child{border-top:0}.hero-cta .btn{flex:1}.primary-row{flex-direction:column}#agreement{height:240px}}
+
+/* ---------- Accessibility preferences ---------- */
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.btn:active:not(:disabled){transform:none}}
+@media(prefers-reduced-transparency:reduce){.top{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}.account-menu{background:#fff;backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--line:#9aa5a1;--line-2:#7d8a86;--muted:#3d4b48}}
 </style>
 </head>
-<body>
-<header class="top"><div class="brand"><span class="mark">✓</span><div><div>ClearTerms</div><div class="topnote">Know what you’re accepting — not legal advice</div></div></div><div class="top-right"><div class="privacy" id="privacyPill">● &nbsp;Your text stays in this browser</div><button class="btn secondary top-btn" id="settingsBtn" type="button" hidden>AI settings</button><button class="btn primary top-btn" id="signInBtn" type="button" hidden>Sign in<span class="long-label"> with Google</span></button><div class="account" id="accountBox" hidden><button class="account-btn" id="accountBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="accountAvatar" aria-hidden="true"></span><span class="account-name" id="accountName"></span></button><div class="account-menu" id="accountMenu" hidden><div class="quiet">Signed in as</div><div class="account-email" id="accountEmail"></div><div class="usage" id="accountUsage" hidden></div><button type="button" id="signOutBtn">Sign out</button><button type="button" class="danger" id="deleteAccountBtn">Delete account…</button></div></div></div></header>
-<main class="app-main"><div class="layout">
-<section class="card inputcard"><h1>Check an agreement</h1><label class="field-label" for="agreementName">Agreement name <span>(optional)</span></label><input id="agreementName" class="name-input" type="text" maxlength="100" placeholder="e.g., Gym waiver">
-<div class="cardhead"><h2>Paste the agreement</h2><span class="quiet" id="wordCount">0 words</span></div><textarea id="agreement" aria-label="Agreement text" placeholder="Paste agreement text here, or load the Capital One sample to explore the prototype…"></textarea>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l.9-4.1A8 8 0 1120 12z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 012-2h4l2 2.5h7a2 2 0 012 2v7.5a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="top">
+<a class="brand" href="#/" data-go=""><span class="mark"><svg><use href="#i-check"/></svg></span>ClearTerms</a>
+<nav class="nav" aria-label="Main">
+<a class="nav-home" href="#/" data-scroll="how">How it works</a><a class="nav-home" href="#/" data-scroll="features">Features</a><a class="nav-home" href="#/" data-scroll="security">Privacy</a><a class="nav-home" href="#/" data-scroll="plans">Plans</a><a class="nav-home" href="#/" data-scroll="faq">FAQ</a>
+<a class="nav-app" href="#/app" data-go="app" data-nav="app">Review</a><a class="nav-app" href="#/library" data-go="library" data-nav="library">Library</a>
+</nav>
+<div class="top-right"><div class="privacy" id="privacyPill">● &nbsp;Your text stays in this browser</div><button class="btn ghost top-btn" id="settingsBtn" type="button" hidden>AI settings</button><button class="btn ghost top-btn" id="signInBtn" type="button" aria-label="Sign in with Google" hidden><svg class="g-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in</button><div class="account" id="accountBox" hidden><button class="account-btn" id="accountBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="accountAvatar" aria-hidden="true"></span><span class="account-name" id="accountName"></span></button><div class="account-menu" id="accountMenu" hidden><div class="quiet">Signed in as</div><div class="account-email" id="accountEmail"></div><div class="usage" id="accountUsage" hidden></div><button type="button" data-go="library">Your library</button><button type="button" id="signOutBtn">Sign out</button><button type="button" class="danger" id="deleteAccountBtn">Delete account…</button></div></div><span class="top-sep" aria-hidden="true"></span><a class="btn primary top-btn" id="openAppBtn" href="#/app" data-go="app">Get started<svg class="arrow"><use href="#i-arrow"/></svg></a></div>
+</header>
+
+<!-- ============ Home ============ -->
+<div id="homeView">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow"><b>Free</b>Plain-English agreement review</span>
+<h1 class="display">Know what you’re agreeing to — <em>before you sign.</em></h1>
+<p class="lead">ClearTerms reads contracts, terms of service, waivers and credit card offers, then shows the costs, deadlines and rights you’d give up in plain English, with the exact words behind every point.</p>
+<div class="hero-cta"><a class="btn primary lg" href="#/app" data-go="app">Review an agreement <svg><use href="#i-arrow"/></svg></a><button class="btn secondary lg" type="button" data-sample>Try a sample</button></div>
+<div class="hero-note"><span><svg><use href="#i-check"/></svg>No sign-up for the basic scan</span><span><svg><use href="#i-check"/></svg>Works with PDFs, Word, photos and links</span></div>
+</div>
+<div class="preview" aria-hidden="true">
+<div class="preview-bar"><i></i><i></i><i></i><span>Credit card application terms</span></div>
+<div class="preview-body">
+<div class="pv-summary"><small>The short version</small><p>Borrowing can cost more than expected as interest and fees add up.</p></div>
+<div class="pv-list"><div class="pv-item"><span class="pv-dot"></span>Cash advances can become expensive quickly</div><div class="pv-item"><span class="pv-dot"></span>Paying only the minimum can keep you in debt</div><div class="pv-item amber"><span class="pv-dot"></span>The 0% deal ends after 12 months</div></div>
+<p class="pv-quote">“APR for Cash Advances: 28.74%. This APR will vary with the market…”</p>
+<div class="pv-chat"><div class="pv-msg q">What happens if I pay late?</div><div class="pv-msg a">You could be charged a late fee of up to $40, and it’s added to your minimum payment.</div></div>
+</div></div>
+</div></section>
+
+<section class="facts"><div class="wrap">
+<div class="fact"><strong>Plain English first</strong><span>A short summary and the top risks</span></div>
+<div class="fact"><strong>Quotes you can check</strong><span>Every point shows the exact wording</span></div>
+<div class="fact"><strong>Private by default</strong><span>The basic scan runs in your browser</span></div>
+<div class="fact"><strong>Your library</strong><span>Save agreements, reviews and chats</span></div>
+</div></section>
+
+<section class="section" id="how"><div class="wrap">
+<div class="section-head"><div class="kicker">How it works</div><h2 class="h2">From fine print to a clear answer in a minute</h2><p>No legal background needed. Bring the agreement and ClearTerms does the reading.</p></div>
+<div class="steps">
+<div class="step"><div class="step-num">1</div><h3>Add the agreement</h3><p>Paste the text, upload a PDF, Word file or saved web page, or take a photo of a paper form. Text is extracted on your device.</p></div>
+<div class="step"><div class="step-num">2</div><h3>Get the short version</h3><p>See a one-line summary, the points that need attention first, and everything else grouped by topic, from costs to cancelling.</p></div>
+<div class="step"><div class="step-num">3</div><h3>Ask and decide</h3><p>Ask follow-up questions, copy the questions to raise with the other side, and save the review to come back to later.</p></div>
+</div></div></section>
+
+<section class="section alt" id="features"><div class="wrap">
+<div class="section-head"><div class="kicker">Features</div><h2 class="h2">Everything you need to read the fine print</h2><p>Built for people who sign agreements, not just the lawyers who write them.</p></div>
+<div class="features">
+<div class="feature"><div class="ficon"><svg><use href="#i-flag"/></svg></div><h3>Risks ranked for you</h3><p>The most serious terms come first: fees, automatic renewals, rights you give up and costs you could owe.</p></div>
+<div class="feature"><div class="ficon"><svg><use href="#i-quote"/></svg></div><h3>The exact words, every time</h3><p>Each point links to the wording it came from. AI quotes are checked against your text, and any that don’t match are left out.</p></div>
+<div class="feature"><div class="ficon"><svg><use href="#i-list"/></svg></div><h3>Organized by topic</h3><p>What you must do, what it costs, renewals, how to stop, deadlines, your data, and what to watch out for.</p></div>
+<div class="feature"><div class="ficon"><svg><use href="#i-chat"/></svg></div><h3>Ask about the agreement</h3><p>“How do I cancel?” “What happens if I pay late?” Answers come only from the text you shared.</p></div>
+<div class="feature"><div class="ficon"><svg><use href="#i-file"/></svg></div><h3>Reads any format</h3><p>PDF, Word, RTF, text, saved web pages and photos, including scanned pages, with up to 15 files at once.</p></div>
+<div class="feature"><div class="ficon"><svg><use href="#i-folder"/></svg></div><h3>A library of your agreements</h3><p>Save an agreement with its review and your questions. Sign in to keep them in your account across devices.</p></div>
+</div></div></section>
+
+<section class="section" id="uses"><div class="wrap">
+<div class="section-head"><div class="kicker">Use cases</div><h2 class="h2">For the agreements in everyday life</h2></div>
+<div class="uses">
+<div class="use"><span class="tag">Credit &amp; payments</span><h3>Credit cards and loans</h3><p>Interest after the intro period, transfer and cash fees, minimum payments and what happens if you miss one.</p></div>
+<div class="use"><span class="tag">Subscriptions</span><h3>Apps, gyms and services</h3><p>Free trials that become paid, automatic renewals, price changes and the deadline to cancel.</p></div>
+<div class="use"><span class="tag">Waivers</span><h3>Activity and event waivers</h3><p>Injury claims you give up, signing for children, legal costs you might owe and photo releases.</p></div>
+<div class="use"><span class="tag">Housing</span><h3>Leases and rentals</h3><p>Deposits, fees, ending the lease early, and the duties that continue after you move out.</p></div>
+<div class="use"><span class="tag">Work</span><h3>Job offers and freelance contracts</h3><p>Non-competes, confidentiality, who owns your work and how either side can end the agreement.</p></div>
+<div class="use"><span class="tag">Online</span><h3>Terms of service and privacy</h3><p>Arbitration clauses, class action waivers, how your data is shared and how the terms can change.</p></div>
+</div></div></section>
+
+<section class="section alt" id="security"><div class="wrap split">
+<div><div class="kicker">Privacy &amp; security</div><h2 class="h2">Your agreements are private. You decide what leaves your device.</h2><p class="lead" style="font-size:16px">Contracts can contain personal details. ClearTerms keeps your text on your device unless you choose otherwise, and tells you where your text goes before it goes there.</p></div>
+<ul class="checks">
+<li><svg><use href="#i-lock"/></svg><div><b>On-device by default</b><span>File reading, photo text recognition and the basic scan all run in your browser.</span></div></li>
+<li><svg><use href="#i-check"/></svg><div><b>AI only with your consent</b><span>The detailed AI review is off until you tick the box, and the page names the AI service that will receive your text.</span></div></li>
+<li><svg><use href="#i-check"/></svg><div><b>Only you can read your library</b><span>When you sign in, saved agreements are stored in your account on Google Cloud, and only your account can access them.</span></div></li>
+<li><svg><use href="#i-check"/></svg><div><b>Your API key is never stored on our server</b><span>A key you add stays in your browser and is only passed along with your own requests.</span></div></li>
+<li><svg><use href="#i-check"/></svg><div><b>Delete everything at any time</b><span>Deleting your account removes it and everything saved in it.</span></div></li>
+</ul>
+</div></section>
+
+<section class="section" id="plans"><div class="wrap">
+<div class="section-head"><div class="kicker">Plans</div><h2 class="h2">Start free. Go further with AI.</h2><p>The basic scan is always free. The AI review explains each point in more depth.</p></div>
+<div class="plans">
+<div class="plan"><h3>Basic scan</h3><div class="price">Free</div><div class="per">No account needed</div><ul><li><svg><use href="#i-check"/></svg>Runs entirely in your browser</li><li><svg><use href="#i-check"/></svg>Top risks and points by topic</li><li><svg><use href="#i-check"/></svg>PDF, Word and photo reading</li><li><svg><use href="#i-check"/></svg>Save to this browser</li></ul><a class="btn secondary" href="#/app" data-go="app">Start a scan</a></div>
+<div class="plan featured"><h3>AI review <span class="badge-pill">Free</span></h3><div class="price">Free</div><div class="per">Sign in with Google</div><ul><li><svg><use href="#i-check"/></svg><span><span id="planReviews">20</span> AI reviews and <span id="planChats">60</span> questions a day</span></li><li><svg><use href="#i-check"/></svg>Why each point matters, in plain English</li><li><svg><use href="#i-check"/></svg>Ask questions about the agreement</li><li><svg><use href="#i-check"/></svg>Library saved to your account</li></ul><a class="btn primary" href="#/app" data-go="app">Try the AI review</a></div>
+<div class="plan"><h3>Your own AI key</h3><div class="price">Your key</div><div class="per">Google Gemini, OpenAI or OpenRouter</div><ul><li><svg><use href="#i-check"/></svg><span>Up to <span id="planOwn">300</span> reviews a day</span></li><li><svg><use href="#i-check"/></svg>Pick the AI model you prefer</li><li><svg><use href="#i-check"/></svg>Key stays in your browser</li><li><svg><use href="#i-check"/></svg>The AI service bills you directly</li></ul><a class="btn secondary" href="#/app" data-go="app">Add a key in AI settings</a></div>
+</div></div></section>
+
+<section class="section alt" id="faq"><div class="wrap">
+<div class="section-head"><div class="kicker">FAQ</div><h2 class="h2">Questions, answered</h2></div>
+<div class="faq">
+<details><summary>Is this legal advice?</summary><p>No. ClearTerms helps you understand what an agreement says and what to ask about. It can miss or misread terms, so always read the full agreement, and talk to a lawyer about anything important.</p></details>
+<details><summary>What kinds of documents can I check?</summary><p>Any written agreement in English: credit card and loan terms, subscriptions, waivers, leases, job offers, freelance contracts and online terms of service. You can paste text or upload PDF, Word (DOCX), RTF, text and saved web pages, or photos, including scanned pages.</p></details>
+<details><summary>Where does my text go?</summary><p>By default, nowhere. Files are read and the basic scan runs in your browser. If you tick “Use AI review”, the text is sent to the named AI service for that review and your questions. If you save an agreement while signed in, it’s stored in your account; otherwise it stays in this browser.</p></details>
+<details><summary>How accurate is it?</summary><p>The basic scan looks for common risky phrases, and the AI review explains each point in more detail. AI quotes are checked against your text, and points whose quotes can’t be found are left out. Both can still miss things, so use them as a guide, not a guarantee.</p></details>
+<details><summary>Do I need an account?</summary><p>No. The basic scan and saving to this browser work without one. Sign in with Google to use the free AI review and keep your library in your account across devices.</p></details>
+<details><summary>Can I delete my data?</summary><p>Yes. Delete any saved agreement from your library, or delete your whole account from the account menu, which removes everything saved in it.</p></details>
+</div></div></section>
+
+<section class="cta"><div class="wrap"><div class="cta-box"><div><h2>Read the fine print in plain English.</h2><p>Free to start. No account needed for the basic scan.</p></div><div class="hero-cta" style="margin:0"><a class="btn light lg" href="#/app" data-go="app">Review an agreement</a><button class="btn outline lg" type="button" data-sample>Try a sample</button></div></div></div></section>
+
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="#/" data-go=""><span class="mark"><svg><use href="#i-check"/></svg></span>ClearTerms</a><p style="max-width:340px;margin:12px 0 0">Plain-English review of the agreements in everyday life. Know what you’re accepting before you sign.</p></div>
+<div><h4>Product</h4><a href="#/app" data-go="app">Review an agreement</a><a href="#/library" data-go="library">Library</a><a href="#/" data-scroll="plans">Plans</a></div>
+<div><h4>Learn</h4><a href="#/" data-scroll="how">How it works</a><a href="#/" data-scroll="security">Privacy &amp; security</a><a href="#/" data-scroll="faq">FAQ</a></div>
+</div>
+<div class="foot-legal"><span>© 2026 ClearTerms</span><span>ClearTerms is not a law firm and does not give legal advice.</span></div>
+</div></footer>
+</div>
+
+<!-- ============ Review workspace ============ -->
+<div class="page" id="appView" hidden><main class="app-main">
+<div class="page-head"><div><h1>Review an agreement</h1><p>Paste the text or upload a file. Check the text, then choose Analyze.</p></div></div>
+<div class="layout">
+<section class="card inputcard"><label class="field-label" for="agreementName">Agreement name <span>(optional)</span></label><input id="agreementName" class="name-input" type="text" maxlength="100" placeholder="e.g., Gym membership">
+<div class="source-tabs" role="tablist" aria-label="How to add the agreement"><button type="button" role="tab" id="tabText" aria-selected="true"><svg><use href="#i-file"/></svg>Paste or upload</button><button type="button" role="tab" id="tabLink" aria-selected="false" aria-controls="linkPanel"><svg><use href="#i-link"/></svg>From a link</button></div><form class="link-panel" id="linkPanel" role="tabpanel" aria-labelledby="tabLink" hidden novalidate><label class="field-label" for="linkInput">Web page or PDF link</label><div class="link-row"><input id="linkInput" class="name-input" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/terms"><button class="btn primary" id="linkFetch" type="submit">Get text</button></div><div class="helper">Public web pages, PDFs and Word files up to 4 MB. ClearTerms’ server opens the link once and the text appears below for you to check. Pages behind a sign-in can’t be read.</div></form><div class="cardhead"><h2>Agreement text</h2><span class="quiet" id="wordCount">0 words</span></div><textarea id="agreement" aria-label="Agreement text" placeholder="Paste the agreement here, upload a file below, or use From a link…"></textarea>
+<div class="tools"><label class="btn secondary filelabel" for="fileInput"><svg><use href="#i-file"/></svg>Upload file</label><input id="fileInput" type="file" accept=".txt,.pdf,.docx,.rtf,.html,.htm,.jpg,.jpeg,.png,.webp,.heic,.heif,text/plain,text/html,application/rtf,text/rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" multiple hidden><label class="btn secondary filelabel" for="photoInput">Take photo</label><input id="photoInput" type="file" accept="image/*" capture="environment" multiple hidden><button class="btn secondary" id="sampleBtn" type="button">Load sample</button><button class="btn ghost" id="clearBtn" type="button">New</button></div>
+<div class="helper" id="fileStatus">PDF, Word, RTF, text, web pages or photos. Check the extracted text before analyzing.</div>
 <label class="ai-consent" id="aiConsentRow" hidden><input type="checkbox" id="aiConsent"><span id="aiConsentText">Use AI review</span></label>
-<div class="row"><div class="actions"><button class="btn secondary" id="sampleBtn">Load sample</button><label class="btn secondary filelabel" for="fileInput">Upload PDF, Word, text, or photo</label><input id="fileInput" type="file" accept=".txt,.pdf,.docx,.rtf,.html,.htm,.jpg,.jpeg,.png,.webp,.heic,.heif,text/plain,text/html,application/rtf,text/rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" multiple hidden><label class="btn secondary filelabel" for="photoInput">Take photo</label><input id="photoInput" type="file" accept="image/*" capture="environment" multiple hidden><button class="btn secondary" id="clearBtn">Clear</button></div><button class="btn primary" id="reviewBtn">Analyze agreement</button></div><div class="helper" id="fileStatus">Choose a file or take a clear photo. Check the extracted text here before analyzing.</div>
-<button class="btn secondary save-btn" id="saveAgreement" type="button">Save agreement</button><div class="helper" id="privacyNote">Text is checked on your device. It is not sent to an AI service.</div>
-<div class="saved-area"><h2>Saved agreements</h2><div id="savedList" class="saved-list"><div class="quiet">No saved agreements yet.</div></div></div></section>
+<div class="primary-row"><button class="btn primary" id="reviewBtn" type="button">Analyze agreement</button><button class="btn secondary" id="saveAgreement" type="button">Save</button></div>
+<div class="helper" id="privacyNote">Text is checked on your device. It is not sent to an AI service.</div>
+<div class="lib-link"><span class="quiet" id="saveState">Not saved yet</span><a href="#/library" data-go="library">Open library →</a></div></section>
 <section class="results-column" aria-live="polite"><div class="short-version"><h2>The short version</h2><p id="shortSummary">Paste an agreement and choose Analyze to see its main points.</p></div>
-<section id="priorityBox" class="priority-box" hidden><h2>⚠ Pay attention to these before you accept</h2><div id="priorityFindings" class="priority-list"></div></section>
-<div class="notice" id="coverageNote" hidden></div><div class="notice ai-action" id="aiAction" hidden><b id="aiActionTitle"></b><span id="aiActionText"></span><div class="ai-action-buttons"><button class="btn primary" id="aiActionSignIn" type="button">Sign in with Google</button><button class="btn secondary" id="aiActionKey" type="button">Add my own API key</button></div></div><div class="actionline"><h2>Main points</h2><div class="section-tools"><button class="btn secondary copy-btn" id="copyQuestions" type="button">Copy questions</button><span class="count" id="findingCount">Waiting for agreement</span></div></div><div class="sectionhead" id="categoryHeading" hidden><span class="count">Agreement details by topic</span></div>
+<section id="priorityBox" class="priority-box" hidden><h2>Pay attention to these before you accept</h2><div id="priorityFindings" class="priority-list"></div></section>
+<div class="notice" id="coverageNote" hidden></div><div class="notice ai-action" id="aiAction" hidden><b id="aiActionTitle"></b><span id="aiActionText"></span><div class="ai-action-buttons"><button class="btn primary" id="aiActionSignIn" type="button">Sign in with Google</button><button class="btn secondary" id="aiActionKey" type="button">Add my own API key</button></div></div><div class="actionline"><h2>Main points</h2><div class="section-tools"><span class="count" id="findingCount">Waiting for agreement</span><button class="btn secondary copy-btn" id="copyQuestions" type="button">Copy questions</button></div></div><div class="sectionhead" id="categoryHeading" hidden><span class="count">Agreement details by topic</span></div>
 <div class="findings" id="findings"><div class="card empty">Paste an agreement and choose <b>Analyze agreement</b> to see possible issues.</div></div>
+<section class="card agent" id="chatPanel" hidden><div class="agent-head"><div><h2>Ask about this agreement</h2><p>Answers come only from the text you shared.</p></div><span class="saved-chip" id="chatSaved" hidden>Saved with agreement</span></div><div class="chat-log" id="chatLog"><div class="chat-welcome">Try: “How do I cancel?” or “What happens if I pay late?”</div></div><div class="agent-status" id="chatStatus"></div><form class="chat-form" id="chatForm"><textarea id="chatInput" maxlength="1500" aria-label="Your question" placeholder="Ask a question about this agreement"></textarea><button class="btn primary" id="chatSend" type="submit">Ask</button></form><div class="agent-foot" id="chatFoot">The AI can be wrong. Check its answer against the agreement.</div></section>
 <div class="notice"><b>Read the full agreement</b>This tool can miss or misread terms. It is not legal advice.</div>
-<section class="card agent" id="chatPanel" hidden><div class="agent-head"><div><h2>Ask about this agreement</h2><p>Answers come only from the text you shared.</p></div></div><div class="chat-log" id="chatLog"><div class="chat-welcome">Try: “How do I cancel?” or “What happens if I pay late?”</div></div><div class="agent-status" id="chatStatus"></div><form class="chat-form" id="chatForm"><textarea id="chatInput" maxlength="1500" aria-label="Your question" placeholder="Ask a question about this agreement"></textarea><button class="btn primary" id="chatSend" type="submit">Ask</button></form><div class="agent-foot" id="chatFoot">The AI can be wrong. Check its answer against the agreement.</div></section></section>
-</div><div class="foot">Possible matches only. Confirm the wording in the full agreement.</div></main><div class="toast" id="toast"></div>
+<div class="foot">Possible matches only. Confirm the wording in the full agreement.</div></section>
+</div></main></div>
+
+<!-- ============ Library ============ -->
+<div class="page" id="libraryView" hidden><main class="app-main">
+<div class="page-head"><div><h1>Your library</h1><p id="libraryWhere">Saved agreements, with their reviews and questions.</p></div><div class="lib-tools"><label class="search"><svg><use href="#i-search"/></svg><input id="librarySearch" type="search" placeholder="Search saved agreements" aria-label="Search saved agreements"></label><a class="btn primary" href="#/app" data-go="app" id="libraryNew">New review</a></div></div>
+<div class="lib-banner" id="libraryBanner" hidden><span><b>Keep your library in your account.</b> Agreements below are saved in this browser only. Sign in to save them to your account and open them on any device.</span><button class="btn primary sm" type="button" id="librarySignIn">Sign in with Google</button></div>
+<div id="libraryList" class="lib-grid"></div>
+</main></div>
+
+<div class="toast" id="toast" role="status"></div>
 <dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle"><form id="settingsForm" method="dialog"><h2 id="settingsTitle">AI settings</h2><p id="settingsSite"></p><p>To use your own AI account, choose the service and paste its API key. A ChatGPT, Claude or Gemini app subscription is not an API key.</p><label class="field-label" for="keyProvider">AI service</label><select id="keyProvider" class="name-input"></select><div id="keyRow"><label class="field-label" for="keyValue">API key</label><input id="keyValue" class="name-input" type="password" autocomplete="off" spellcheck="false" maxlength="300"><a class="key-help" id="keyHelp" target="_blank" rel="noopener noreferrer">Get an API key ↗</a></div><label class="field-label" for="keyModel">Model <span>(optional)</span></label><input id="keyModel" class="name-input" type="text" autocomplete="off" spellcheck="false" maxlength="100"><label class="check-row"><input type="checkbox" id="keyRemember"><span>Remember my key on this device. Leave unticked to forget it when the browser closes.</span></label><div class="helper">Your key stays in this browser. It is sent with each AI request to the ClearTerms server, which passes it to the AI service. It is never saved on the server or in your account.</div><div class="dialog-error" id="keyError" role="alert"></div><div class="dialog-actions"><button class="btn secondary" id="keyRemove" type="button">Remove my key</button><span class="spacer"></span><button class="btn secondary" id="settingsCancel" type="button">Cancel</button><button class="btn primary" type="submit">Save</button></div></form></dialog>
-<dialog class="dialog" id="deleteDialog" aria-labelledby="deleteTitle"><form id="deleteForm" method="dialog"><h2 id="deleteTitle">Delete your account?</h2><p>This permanently deletes your ClearTerms account and its data, including your daily AI usage. It cannot be undone. Agreements saved in this browser are not affected.</p><div class="dialog-error" id="deleteError" role="alert"></div><div class="dialog-actions"><button class="btn secondary" id="deleteCancel" type="button">Cancel</button><button class="btn danger" id="deleteConfirm" type="submit">Delete account</button></div></form></dialog>
+<dialog class="dialog" id="deleteDialog" aria-labelledby="deleteTitle"><form id="deleteForm" method="dialog"><h2 id="deleteTitle">Delete your account?</h2><p>This permanently deletes your ClearTerms account and everything in it, including agreements and chats saved to your account and your daily AI usage. It cannot be undone. Agreements saved in this browser are not affected.</p><div class="dialog-error" id="deleteError" role="alert"></div><div class="dialog-actions"><button class="btn secondary" id="deleteCancel" type="button">Cancel</button><button class="btn danger" id="deleteConfirm" type="submit">Delete account</button></div></form></dialog>
 <script>
 const sample=`CAPITAL ONE® APPLICATION TERMS
 Interest Rates and Interest Charges
@@ -118,17 +549,58 @@ function riskScore(x){const t=(x.title+' '+x.desc).toLowerCase();let n=x.level==
 function agreementType(t){if(/credit card|annual percentage rate|APR for|minimum payment|cardmember/i.test(t))return 'Credit or payment terms';if(/release of liability|waiver and release|release and waiver|assumption of risk|participant release/i.test(t))return 'Waiver or release';if(/subscription|auto.?renew|recurring payment|free trial/i.test(t))return 'Subscription or service';if(/\bleases?\b|tenant|landlord|rental agreement/i.test(t))return 'Lease or rental';if(/employment|employee|job offer|non.?compete/i.test(t))return 'Work or employment';return 'General agreement'}
 function findingMarkup(x){return `<article class="card finding simple"><div class="findingtop" role="button" tabindex="0" aria-expanded="false"><span class="sev ${x.level}">${x.level==='high'?'Important':x.level==='review'?'Also check':'Good to know'}</span><div><div class="ftitle">${esc(x.title)}</div><div class="fdesc">${esc(x.desc.length>125?x.desc.slice(0,122).replace(/\s+\S*$/,'')+'…':x.desc)}</div></div><span class="chev">⌄</span></div><div class="detail"><div class="source-meta">${esc(x.section)} · ${x.page?`page ${x.page}`:`line ${x.line}`}</div>${x.qualification?`<p class="source-meta"><b>Possible exception or limit nearby:</b> ${esc(x.qualification)}</p>`:``}<b>Words in the agreement</b><p class="quote">“${esc(x.quote)}”</p><b>Question to ask</b><div class="question">${esc(x.question)}</div></div></article>`}
 function groupedReview(items){if(!items.length)return '<div class="card empty">No matches. The tool may still miss important terms.</div>';const first=items.slice(0,3),rest=items.slice(3);let html=`<div class="group-items">${first.map(findingMarkup).join('')}</div>`;if(rest.length)html+=`<details class="card more-matches"><summary>See ${rest.length} more points</summary><div class="group-items">${rest.map(findingMarkup).join('')}</div></details>`;return html}
-const savedKey='clearTermsSavedAgreementsV1';
-function getSaved(){try{return JSON.parse(localStorage.getItem(savedKey)||'[]')}catch{return []}}
-function renderSaved(){const list=$('savedList'),items=getSaved();if(!items.length){list.innerHTML='<div class="quiet">No saved agreements yet.</div>';return}list.innerHTML=items.map((x,i)=>`<div class="saved-item"><button class="saved-load" type="button" data-load="${i}" title="${esc(x.name)}">${esc(x.name)}</button><button class="saved-delete" type="button" data-delete="${i}" aria-label="Delete ${esc(x.name)}">×</button></div>`).join('')}
-function saveAgreement(){const text=box.value.trim();if(!text){toast('Paste an agreement before saving it.');box.focus();return}const items=getSaved(),name=$('agreementName').value.trim()||`Agreement saved ${new Date().toLocaleDateString()}`;items.unshift({name,text,savedAt:Date.now()});try{localStorage.setItem(savedKey,JSON.stringify(items.slice(0,20)));renderSaved();toast('Agreement saved in this browser.')}catch{toast('Could not save. Browser storage may be full or unavailable.')}}
-function savedListClick(event){const button=event.target.closest('button');if(!button)return;const i=Number(button.dataset.load??button.dataset.delete);const items=getSaved();if(!Number.isInteger(i)||!items[i])return;if(button.hasAttribute('data-delete')){items.splice(i,1);try{localStorage.setItem(savedKey,JSON.stringify(items));renderSaved();toast('Saved agreement deleted.')}catch{toast('Could not update browser storage.')}return}box.value=items[i].text;$('agreementName').value=items[i].name;updateCount();runReview()}
+// Library: saved agreements with their last review and chat. Signed in, they go to the user's Firestore
+// (users/{uid}/agreements, see firestore.rules; the chat is kept inside the review map). Signed out, they stay in this browser.
+const savedKey='clearTermsSavedAgreementsV1',MAX_LOCAL=20,MAX_CHAT=60;
+// current: the saved agreement open in the workspace. result: the review on screen, so it can be saved with the text.
+const lib={current:null,result:null,cloud:[],cloudError:false,db:null,restoring:false};
+function getSaved(){try{return JSON.parse(localStorage.getItem(savedKey)||'[]').map((x,i)=>({...x,id:x.id||'l'+(x.savedAt||i),source:'local',updatedAt:x.updatedAt||x.savedAt||0}))}catch{return []}}
+function putSaved(items){localStorage.setItem(savedKey,JSON.stringify(items.slice(0,MAX_LOCAL).map(({source,...x})=>x)))}
+// Firestore rejects undefined values; a JSON round trip drops them.
+const plain=v=>v==null?null:JSON.parse(JSON.stringify(v));
+function reviewRecord(){const r=lib.result,chat=aiState.history.slice(-MAX_CHAT);if(!r&&!chat.length)return null;return plain({...(r?{summary:r.summary,note:r.note||'',countLabel:r.countLabel,items:r.items}:{}),chat})}
+async function cloudCol(){if(!lib.db){if(!firebase.firestore)await loadLibrary(FIREBASE_SDK+'firebase-firestore-compat.js');lib.db=firebase.firestore()}return lib.db.collection('users').doc(authState.user.uid).collection('agreements')}
+async function loadCloud(){lib.cloud=[];lib.cloudError=false;if(!authState.user){renderLibrary();return}
+try{const snap=await (await cloudCol()).orderBy('updatedAt','desc').limit(100).get();lib.cloud=snap.docs.map(d=>{const x=d.data();return {id:d.id,source:'cloud',name:x.name,text:x.text||'',review:x.review||null,reviewSource:x.reviewSource||null,updatedAt:x.updatedAt?x.updatedAt.toMillis():Date.now()}})}catch(err){console.warn('Library could not be loaded.',err);lib.cloudError=true}renderLibrary()}
+// One write path for both stores. A new agreement goes to the account when signed in; an open one is updated where it lives.
+async function writeSaved({name,text,review,reviewSource}){const where=lib.current?lib.current.source:authState.user?'cloud':'local';
+if(where==='cloud'){if(!authState.user)throw new Error('signed_out');const col=await cloudCol(),ts=firebase.firestore.FieldValue.serverTimestamp(),data={name,text,review,updatedAt:ts};if(reviewSource)data.reviewSource=reviewSource;
+if(lib.current){await col.doc(lib.current.id).update(data)}else{const ref=await col.add({...data,createdAt:ts});lib.current={source:'cloud',id:ref.id}}
+const entry={id:lib.current.id,source:'cloud',name,text,review,reviewSource,updatedAt:Date.now()};lib.cloud=[entry,...lib.cloud.filter(x=>x.id!==entry.id)]}
+else{const items=getSaved(),id=lib.current?lib.current.id:'l'+Date.now(),old=items.find(x=>x.id===id),entry={id,name,text,review,reviewSource:reviewSource||(old&&old.reviewSource)||null,savedAt:old?old.savedAt:Date.now(),updatedAt:Date.now()};putSaved([entry,...items.filter(x=>x.id!==id)]);lib.current={source:'local',id}}
+Object.assign(lib.current,{text,name});return where}
+function saveError(err){return err&&err.message==='signed_out'?'Sign in again to save to your account.':err&&/exceeds the maximum|too large|QuotaExceeded/i.test(String(err.message||err.name))?'This agreement is too large to save.':'Could not save. Check your connection and try again.'}
+async function saveAgreement(){const text=box.value.trim();if(!text){toast('Paste an agreement before saving it.');box.focus();return}const btn=$('saveAgreement'),name=($('agreementName').value.trim()||`Agreement saved ${new Date().toLocaleDateString()}`).slice(0,200),r=lib.result;btn.disabled=true;
+try{const where=await writeSaved({name,text,review:reviewRecord(),reviewSource:r&&r.source});$('agreementName').value=name;toast(where==='cloud'?'Saved to your account.':authState.enabled?'Saved in this browser. Sign in to keep it in your account.':'Saved in this browser.')}catch(err){console.warn(err);toast(saveError(err))}finally{btn.disabled=false;updateSaveState()}}
+// After a review or an answer, keep the open saved agreement up to date, as long as its text has not been changed.
+let autosaving=Promise.resolve();
+function autosave(){const c=lib.current;if(!c||lib.restoring||box.value.trim()!==c.text)return;const r=lib.result;autosaving=autosaving.then(()=>writeSaved({name:c.name,text:c.text,review:reviewRecord(),reviewSource:r&&r.source})).then(()=>updateSaveState(),err=>{console.warn(err);$('saveState').textContent='Could not save the latest changes'})}
+function updateSaveState(){const c=lib.current,edited=c&&box.value.trim()!==c.text;$('saveAgreement').textContent=c?(edited?'Save changes':'Saved'):authState.user?'Save to account':'Save';$('saveState').textContent=!c?'Not saved yet':edited?'Unsaved changes':c.source==='cloud'?'Saved to your account':'Saved in this browser';$('chatSaved').hidden=!(c&&!edited)}
+function detachSaved(){lib.current=null;lib.result=null;updateSaveState()}
+function openSaved(x){go('app');lib.current={source:x.source,id:x.id,text:x.text.trim(),name:x.name};box.value=x.text;$('agreementName').value=x.name;updateCount();hideAiAction();resetChat();const r=x.review;
+if(r&&Array.isArray(r.items)){lib.restoring=true;hasReviewed=true;showResults(r.items,r.summary,r.note,r.countLabel,x.reviewSource||'basic');lib.restoring=false}
+else{lib.result=null;hasReviewed=false;$('coverageNote').hidden=true;$('shortSummary').textContent='Saved without a review. Choose Analyze to review it.';$('priorityBox').hidden=true;$('findingCount').textContent='Review needed';$('findings').innerHTML='<div class="card empty">Choose <b>Analyze agreement</b> to review this saved agreement.</div>'}
+if(r&&Array.isArray(r.chat)){aiState.history=r.chat.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string');aiState.history.forEach(m=>addChat(m.role,m.content))}
+updatePrivacy();updateSaveState();toast(`Opened “${x.name}”.`)}
+function libraryItems(){const q=$('librarySearch').value.trim().toLowerCase();return [...lib.cloud,...getSaved()].filter(x=>!q||(x.name+' '+(x.review&&x.review.summary||'')).toLowerCase().includes(q)).sort((a,b)=>b.updatedAt-a.updatedAt)}
+function renderLibrary(){const list=$('libraryList'),local=getSaved(),items=libraryItems(),signedIn=Boolean(authState.user),fmt=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
+$('libraryBanner').hidden=signedIn||!authState.enabled||!local.length;$('libraryWhere').textContent=signedIn?'Saved to your account and to this browser, with their reviews and questions.':'Saved in this browser, with their reviews and questions.';
+if(!items.length){list.innerHTML=`<div class="card lib-empty" style="grid-column:1/-1"><h3>${$('librarySearch').value.trim()?'No matches':'No saved agreements yet'}</h3><p>${lib.cloudError?'Your account library could not be loaded. Check your connection and try again.':'Review an agreement, then choose Save to keep it here with its review and questions.'}</p><a class="btn primary" href="#/app" data-go="app">Review an agreement</a></div>`;return}
+list.innerHTML=items.map(x=>{const r=x.review||{},points=Array.isArray(r.items)?r.items.length:0,qs=Array.isArray(r.chat)?r.chat.filter(m=>m.role==='user').length:0,key=`${x.source}:${esc(x.id)}`;
+return `<article class="card lib-card"><h3 title="${esc(x.name)}">${esc(x.name)}</h3><div class="lib-meta"><span class="where ${x.source}">${x.source==='cloud'?'Account':'This browser'}</span><span>${fmt(x.updatedAt)}</span>${points?`<span>· ${points} point${points>1?'s':''}${x.reviewSource==='ai'?' (AI)':''}</span>`:''}${qs?`<span>· ${qs} question${qs>1?'s':''}</span>`:''}</div><p class="lib-summary">${esc(r.summary||'Not reviewed yet.')}</p><div class="lib-actions"><button class="btn primary open" type="button" data-open="${key}">Open</button>${x.source==='local'&&signedIn?`<button class="btn secondary" type="button" data-move="${key}">Move to account</button>`:''}<button class="btn ghost" type="button" data-delete="${key}" aria-label="Delete ${esc(x.name)}">Delete</button></div></article>`}).join('')}
+function findSaved(key){const [source,...rest]=key.split(':'),id=rest.join(':');return (source==='cloud'?lib.cloud:getSaved()).find(x=>x.id===id)}
+async function deleteSaved(x){if(x.source==='cloud'){await (await cloudCol()).doc(x.id).delete();lib.cloud=lib.cloud.filter(y=>y.id!==x.id)}else putSaved(getSaved().filter(y=>y.id!==x.id));if(lib.current&&lib.current.source===x.source&&lib.current.id===x.id)detachSaved()}
+async function libraryClick(e){const b=e.target.closest('button[data-open],button[data-move],button[data-delete]');if(!b)return;const x=findSaved(b.dataset.open||b.dataset.move||b.dataset.delete);if(!x){renderLibrary();return}
+if(b.dataset.open){openSaved(x);return}
+// Delete asks once more on the same button instead of opening a dialog.
+if(b.dataset.delete&&!b.dataset.confirm){b.dataset.confirm='1';b.textContent='Confirm delete';b.classList.replace('ghost','danger');setTimeout(()=>{if(b.isConnected){delete b.dataset.confirm;b.textContent='Delete';b.classList.replace('danger','ghost')}},3500);return}
+b.disabled=true;try{if(b.dataset.delete){await deleteSaved(x);toast('Deleted.')}else{const keep=lib.current;lib.current=null;await writeSaved({name:x.name,text:x.text,review:plain(x.review),reviewSource:x.reviewSource});const moved=lib.current;lib.current=keep&&keep.source==='local'&&keep.id===x.id?moved:keep;putSaved(getSaved().filter(y=>y.id!==x.id));toast('Moved to your account.')}}catch(err){console.warn(err);toast(b.dataset.delete?'Could not delete. Try again.':saveError(err))}renderLibrary();updateSaveState()}
 function makeShortSummary(items){const titles=items.map(x=>x.title.toLowerCase()),has=s=>titles.some(t=>t.includes(s));if(has('give up injury claims')&&(has('pay for someone')||has('legal costs')))return 'You accept serious injury risks, may give up some rights to make a claim, and could have to pay the company’s legal costs.';if(has('legal costs'))return 'You could have to pay the company’s legal costs or other losses if someone makes a claim.';if(has('give up injury claims'))return 'You accept serious injury risks and may give up some rights to make a claim if someone gets hurt.';if(has('pay for someone'))return 'You could have to pay the company’s legal costs or losses if someone makes a claim.';if(has('cash advances')||has('moving debt')||has('smallest amount'))return 'Borrowing can cost more than expected as interest and fees add up.';if(has('subscription may renew')||has('free or low-cost trial'))return 'You may be charged again or start paying after a trial unless you cancel on time.';if(has('personal guarantee'))return 'You may have to use your own money to pay another person’s or business’s debt.';if(has('limit how much can be recovered'))return 'The agreement may limit how much money you can recover if something goes wrong.';if(!items.length)return 'No common risk phrases were found. The review may still miss important terms, so read the full agreement.';const topics=items.slice(0,2).map(x=>x.title.toLowerCase());return `Check these main points before you agree: ${topics.join('; ')}.`}
 function categoryOf(x){if(x.categoryIndex!=null)return x.categoryIndex;const t=(x.title+' '+x.desc).toLowerCase();if(/automatic|renew|future visit|continue after|survive/.test(t))return 2;if(/unsubscribe|texting stop|reply stop|cancel|termination|end this|non.?renew|stop/.test(t))return 3;if(/deadline|report an injury|injury report|video retention|security video/.test(t))return 4;if(/message.{0,40}(?:cost|charge)|(?:cost|charge).{0,40}message|lawyer|legal costs|fee|cost|price|interest|refund|deposit|debt|charge|balance|cash advance|payment/.test(t)&&!/(?:photo|picture|video|personal information|privacy|marketing)/.test(t))return 1;if(/personal information|data|privacy|photo|picture|video|call|text|marketing|content/.test(t))return 5;if(/arbitrat|court|claim|waiv|injur|liability|dispute|jury|right to sue|legal action/.test(t))return 6;if(/must|signer|sign for|safety|supervis|health|responsib|report|provide information|authority/.test(t))return 0;return 6}function sectionItem(x,isTop=false){const title=isTop?'':`<b>${esc(x.title)}</b> `;return `<li class="section-item" data-title="${esc(x.title)}">${title}<span>${esc(x.desc)}</span><details><summary>See exact words and a question</summary>${x.why?`<p class="why"><b>Why it matters:</b> ${esc(x.why)}</p>`:''}<div class="source-meta">${esc([x.section,x.page?`page ${x.page}`:x.line?`line ${x.line}`:''].filter(Boolean).join(' · '))}</div><p class="quote">“${esc(x.quote)}”</p><div class="question">${esc(x.question)}</div></details></li>`}
-function renderSections(items,priority){const names=['What you must do','What it costs','Does it renew by itself?','How to stop','Deadlines to know','What they do with your data','Watch out for'];const sections=names.map((name,i)=>{const matches=items.filter(x=>categoryOf(x)===i);if(!matches.length)return '';return `<section class="card review-group"><h3>${name}</h3><ul>${matches.map(x=>sectionItem(x,priority.includes(x))).join('')}</ul></section>`}).filter(Boolean);if(items.length)sections.push(`<section class="card review-group"><h3>Ask yourself first</h3><ul><li>Am I comfortable with the main risks shown above?</li><li>Do I understand what I must do and what might cost me money?</li><li>Should I ask the other side to explain anything before I agree?</li></ul></section>`);return sections.length?`<div class="review-groups">${sections.join('')}</div>`:'<div class="card empty">No matching phrases found. The review may still miss important terms, so check the full agreement.</div>'}function deadlineFindings(text){const out=[],rules=[{rx:/(?:report|notify|tell).{0,70}(?:injur|accident).{0,100}(?:before (?:you )?leav(?:e|ing)|same day|immediately|within\s+\d+\s+days?)/i,title:'Report an injury by the stated deadline',question:'How and to whom must an injury be reported?'},{rx:/(?:(?:security|surveillance|camera|video)\s+(?:video|footage|recording)|recordings?).{0,100}(?:kept|stored|retained|available).{0,50}\d+\s+days?/i,title:'Security video is kept for a limited time',question:'How long is video kept, and how can I request a copy?'},{rx:/(?:(?:opt.?out|reject).{0,100}(?:within|no later than|by)\s*\d+\s+(?:calendar\s+|business\s+)?days?|(?:within|no later than|before).{0,45}\d+\s+(?:calendar\s+|business\s+)?days?.{0,70}(?:notice|report|claim|injur|cancel|respond|submit|opt.?out|reject))/i,title:'A time limit applies to an action',question:'What exact date is the deadline, and how must I complete this step?'}];for(const r of rules){const e=excerpt(text,r.rx);if(e)out.push({title:r.title,desc:e.quote.replace(/^…|…$/g,'').slice(0,240),quote:e.quote,line:e.line,section:e.section,question:r.question,level:'info'})}return out}function buildCoverageNote(text){const kind=agreementType(text),sets=kind==='Waiver or release'?[['people covered',/participant|child|minor|named herein|on behalf of/i],['injury or liability rules',/negligence|release|waiv\w*|liability/i],['dispute process',/arbitrat|court|jury|dispute/i],['other policies or attachments',/incorporat|privacy policy|terms of service|addendum|exhibit|attached/i]]:kind==='Credit or payment terms'?[['rates and payment costs',/apr|interest|fee|payment|balance/i],['deadlines and promotional terms',/due date|within \d+|days? after|introductory|promotional/i],['missed payment or default rules',/default|late fee|late payment|accelerat/i],['other agreements or policies',/customer agreement|privacy policy|incorporat|subject to/i]]:kind==='Subscription or service'?[['repeat charges or renewal',/renew|recurring|subscription|billing cycle/i],['ending or cancelling',/cancel|termination|end the agreement/i],['price or refund rules',/price|fee|refund|increase/i],['data or privacy rules',/privacy|personal data|information|collect/i]]:[['duties and responsibilities',/you agree|must |shall |responsible for/i],['costs or payment duties',/pay|fee|cost|price|refund/i],['ending or changing terms',/terminat|cancel|modify|amend|change the terms/i],['disputes or legal responsibility',/arbitrat|claim|liabilit|indemnif|court/i],['other documents or attachments',/incorporat|subject to|privacy policy|addendum|exhibit|schedule/i]];const missing=sets.filter(([label,rx])=>!rx.test(text)).map(([label])=>label),pages=[...text.matchAll(/--- PAGE (\d+)(?: \(PHOTO\))? ---/gi)],n=new Set(pages.map(x=>x[1])).size;return (n?'Page markers found: '+n+'. Compare extracted page text with the original, especially scans and photos. ':'')+(missing.length?'No matching text found for: '+missing.join('; ')+'. This does not mean these terms are absent; check the full agreement and all attachments.':'Common topics were found; still check the complete original and attachments.')}function runReview(){const text=box.value.trim();if(!text){toast('Paste agreement text or load the sample first.');box.focus();return}if(text.length>200000){toast('This demo supports up to 200,000 characters at a time.');return}hasReviewed=true;resetChat();if(aiEnabled())return runAiReview(text);runBasicReview(text)}
+function renderSections(items,priority){const names=['What you must do','What it costs','Does it renew by itself?','How to stop','Deadlines to know','What they do with your data','Watch out for'];const sections=names.map((name,i)=>{const matches=items.filter(x=>categoryOf(x)===i);if(!matches.length)return '';return `<section class="card review-group"><h3>${name}</h3><ul>${matches.map(x=>sectionItem(x,priority.includes(x))).join('')}</ul></section>`}).filter(Boolean);if(items.length)sections.push(`<section class="card review-group"><h3>Ask yourself first</h3><ul><li>Am I comfortable with the main risks shown above?</li><li>Do I understand what I must do and what might cost me money?</li><li>Should I ask the other side to explain anything before I agree?</li></ul></section>`);return sections.length?`<div class="review-groups">${sections.join('')}</div>`:'<div class="card empty">No matching phrases found. The review may still miss important terms, so check the full agreement.</div>'}function deadlineFindings(text){const out=[],rules=[{rx:/(?:report|notify|tell).{0,70}(?:injur|accident).{0,100}(?:before (?:you )?leav(?:e|ing)|same day|immediately|within\s+\d+\s+days?)/i,title:'Report an injury by the stated deadline',question:'How and to whom must an injury be reported?'},{rx:/(?:(?:security|surveillance|camera|video)\s+(?:video|footage|recording)|recordings?).{0,100}(?:kept|stored|retained|available).{0,50}\d+\s+days?/i,title:'Security video is kept for a limited time',question:'How long is video kept, and how can I request a copy?'},{rx:/(?:(?:opt.?out|reject).{0,100}(?:within|no later than|by)\s*\d+\s+(?:calendar\s+|business\s+)?days?|(?:within|no later than|before).{0,45}\d+\s+(?:calendar\s+|business\s+)?days?.{0,70}(?:notice|report|claim|injur|cancel|respond|submit|opt.?out|reject))/i,title:'A time limit applies to an action',question:'What exact date is the deadline, and how must I complete this step?'}];for(const r of rules){const e=excerpt(text,r.rx);if(e)out.push({title:r.title,desc:e.quote.replace(/^…|…$/g,'').slice(0,240),quote:e.quote,line:e.line,section:e.section,question:r.question,level:'info'})}return out}function buildCoverageNote(text){const kind=agreementType(text),sets=kind==='Waiver or release'?[['people covered',/participant|child|minor|named herein|on behalf of/i],['injury or liability rules',/negligence|release|waiv\w*|liability/i],['dispute process',/arbitrat|court|jury|dispute/i],['other policies or attachments',/incorporat|privacy policy|terms of service|addendum|exhibit|attached/i]]:kind==='Credit or payment terms'?[['rates and payment costs',/apr|interest|fee|payment|balance/i],['deadlines and promotional terms',/due date|within \d+|days? after|introductory|promotional/i],['missed payment or default rules',/default|late fee|late payment|accelerat/i],['other agreements or policies',/customer agreement|privacy policy|incorporat|subject to/i]]:kind==='Subscription or service'?[['repeat charges or renewal',/renew|recurring|subscription|billing cycle/i],['ending or cancelling',/cancel|termination|end the agreement/i],['price or refund rules',/price|fee|refund|increase/i],['data or privacy rules',/privacy|personal data|information|collect/i]]:[['duties and responsibilities',/you agree|must |shall |responsible for/i],['costs or payment duties',/pay|fee|cost|price|refund/i],['ending or changing terms',/terminat|cancel|modify|amend|change the terms/i],['disputes or legal responsibility',/arbitrat|claim|liabilit|indemnif|court/i],['other documents or attachments',/incorporat|subject to|privacy policy|addendum|exhibit|schedule/i]];const missing=sets.filter(([label,rx])=>!rx.test(text)).map(([label])=>label),pages=[...text.matchAll(/--- PAGE (\d+)(?: \(PHOTO\))? ---/gi)],n=new Set(pages.map(x=>x[1])).size;return (n?'Page markers found: '+n+'. Compare extracted page text with the original, especially scans and photos. ':'')+(missing.length?'No matching text found for: '+missing.join('; ')+'. This does not mean these terms are absent; check the full agreement and all attachments.':'Common topics were found; still check the complete original and attachments.')}function runReview(){const text=box.value.trim();if(!text){toast('Paste agreement text or load the sample first.');box.focus();return}if(text.length>200000){toast('This demo supports up to 200,000 characters at a time.');return}hasReviewed=true;if(!(lib.current&&lib.current.text===text))resetChat();if(aiEnabled())return runAiReview(text);runBasicReview(text)}
 function runBasicReview(text,lead=''){const items=review(text);showResults(items,makeShortSummary(items),lead+buildCoverageNote(text),`${items.length} points found by the basic scan`)}
-function showResults(items,summary,note,countLabel){$('coverageNote').hidden=!note;$('coverageNote').textContent=note||'';const high=items.filter(x=>x.level==='high'),priority=(high.length?high:items.slice(0,3)).slice(0,3);$('shortSummary').textContent=summary;$('priorityBox').hidden=!priority.length;$('priorityFindings').innerHTML=priority.map(x=>`<button class="priority-item" type="button" data-jump="${esc(x.title)}"><b>${esc(x.title)}</b></button>`).join('');$('categoryHeading').hidden=false;$('findingCount').textContent=countLabel;$('findings').className='findings';$('findings').innerHTML=renderSections(items,priority);document.querySelectorAll('.priority-list .findingtop').forEach(el=>{const toggle=()=>{const card=el.parentElement;card.classList.toggle('open');el.setAttribute('aria-expanded',card.classList.contains('open'))};el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})})}function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
-function clearReview(){resetChat();hideAiAction();box.value='';$('agreementName').value='';hasReviewed=false;updateCount();$('coverageNote').hidden=true;$('coverageNote').textContent='';$('shortSummary').textContent='Paste an agreement and choose Analyze to see its main points.';$('priorityBox').hidden=true;$('priorityFindings').innerHTML='';$('findingCount').textContent='Waiting for agreement';$('findings').innerHTML='<div class="card empty">Paste an agreement and choose <b>Analyze agreement</b> to see possible issues.</div>';box.focus()}function markEdited(){updateCount();if(!hasReviewed)return;resetChat();$('shortSummary').textContent='Text changed. Analyze it again to refresh the summary.';$('priorityBox').hidden=true;$('priorityFindings').innerHTML='';$('findingCount').textContent='Review needed';$('findings').innerHTML='<div class="card empty">Analyze the updated agreement to refresh these points.</div>';hasReviewed=false}document.getElementById('saveAgreement').addEventListener('click',saveAgreement);document.getElementById('savedList').addEventListener('click',savedListClick);renderSaved();$('priorityFindings').addEventListener('click',e=>{const button=e.target.closest('[data-jump]');if(!button)return;const target=[...document.querySelectorAll('.section-item')].find(item=>item.dataset.title===button.dataset.jump);if(!target){toast('Could not locate this point in the review.');return}const details=target.querySelector('details');if(details)details.open=true;target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('jump-highlight');setTimeout(()=>target.classList.remove('jump-highlight'),2200)});box.addEventListener('input',markEdited);$('sampleBtn').addEventListener('click',()=>{box.value=sample;updateCount();runReview()});$('clearBtn').addEventListener('click',clearReview);$('reviewBtn').addEventListener('click',runReview);async function loadLibrary(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load a document reader. Check your internet connection and try again.'));document.head.appendChild(s)})}
+function showResults(items,summary,note,countLabel,source='basic'){lib.result={items,summary,note,countLabel,source};$('coverageNote').hidden=!note;$('coverageNote').textContent=note||'';const high=items.filter(x=>x.level==='high'),priority=(high.length?high:items.slice(0,3)).slice(0,3);$('shortSummary').textContent=summary;$('priorityBox').hidden=!priority.length;$('priorityFindings').innerHTML=priority.map(x=>`<button class="priority-item" type="button" data-jump="${esc(x.title)}"><b>${esc(x.title)}</b></button>`).join('');$('categoryHeading').hidden=false;$('findingCount').textContent=countLabel;$('findings').className='findings';$('findings').innerHTML=renderSections(items,priority);document.querySelectorAll('.priority-list .findingtop').forEach(el=>{const toggle=()=>{const card=el.parentElement;card.classList.toggle('open');el.setAttribute('aria-expanded',card.classList.contains('open'))};el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})});autosave()}function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
+function clearReview(){detachSaved();resetChat();hideAiAction();box.value='';$('agreementName').value='';hasReviewed=false;updateCount();$('coverageNote').hidden=true;$('coverageNote').textContent='';$('shortSummary').textContent='Paste an agreement and choose Analyze to see its main points.';$('priorityBox').hidden=true;$('priorityFindings').innerHTML='';$('findingCount').textContent='Waiting for agreement';$('findings').innerHTML='<div class="card empty">Paste an agreement and choose <b>Analyze agreement</b> to see possible issues.</div>';box.focus()}function markEdited(){updateCount();updateSaveState();if(!hasReviewed)return;lib.result=null;resetChat();$('shortSummary').textContent='Text changed. Analyze it again to refresh the summary.';$('priorityBox').hidden=true;$('priorityFindings').innerHTML='';$('findingCount').textContent='Review needed';$('findings').innerHTML='<div class="card empty">Analyze the updated agreement to refresh these points.</div>';hasReviewed=false}document.getElementById('saveAgreement').addEventListener('click',saveAgreement);$('libraryList').addEventListener('click',libraryClick);$('librarySearch').addEventListener('input',renderLibrary);$('librarySignIn').addEventListener('click',()=>signIn());$('priorityFindings').addEventListener('click',e=>{const button=e.target.closest('[data-jump]');if(!button)return;const target=[...document.querySelectorAll('.section-item')].find(item=>item.dataset.title===button.dataset.jump);if(!target){toast('Could not locate this point in the review.');return}const details=target.querySelector('details');if(details)details.open=true;target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('jump-highlight');setTimeout(()=>target.classList.remove('jump-highlight'),2200)});box.addEventListener('input',markEdited);$('sampleBtn').addEventListener('click',()=>{detachSaved();$('agreementName').value='Credit card application (sample)';box.value=sample;updateCount();runReview()});$('clearBtn').addEventListener('click',clearReview);$('reviewBtn').addEventListener('click',runReview);async function loadLibrary(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load a document reader. Check your internet connection and try again.'));document.head.appendChild(s)})}
 // Text extraction: everything runs on this device. Output keeps "--- PAGE n ---" markers and real line breaks,
 // which excerpt() uses for page numbers, line numbers and section headings.
 const OCR_LOW_CONFIDENCE=70,SCANNED_PAGE_CHARS=40,MAX_SCANNED_PAGES=20;let ocrWorker=null;
@@ -151,7 +623,8 @@ async function getImageText(file,report,name=file.name){const result=await ocrIm
 // iPhone photos are HEIC by default; browsers other than Safari cannot decode them, so convert to JPEG before OCR.
 async function getHeicText(file,report){if(!window.heic2any)await loadLibrary('https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js');let jpeg;try{jpeg=await heic2any({blob:file,toType:'image/jpeg',quality:0.92})}catch{throw new Error(file.name+' could not be converted. On iPhone, share the photo as JPG or set Camera > Formats to Most Compatible.')}return await getImageText(Array.isArray(jpeg)?jpeg[0]:jpeg,report,file.name)}
 // Saved web pages (online terms of service). DOMParser does not run scripts; block elements become line breaks so headings survive.
-function htmlToText(html){const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script,style,noscript,template,svg,iframe,nav,button,form').forEach(e=>e.remove());doc.querySelectorAll('br').forEach(e=>e.replaceWith('\n'));doc.querySelectorAll('td,th').forEach(e=>e.append('\t'));doc.querySelectorAll('p,div,li,tr,h1,h2,h3,h4,h5,h6,section,article,header,footer,blockquote,pre,dt,dd,table,ul,ol').forEach(e=>e.append('\n'));return (doc.body||doc.documentElement).textContent}
+function htmlToText(html){const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script,style,noscript,template,svg,iframe,nav,button,form').forEach(e=>e.remove());doc.querySelectorAll('br').forEach(e=>e.replaceWith('\n'));doc.querySelectorAll('td,th').forEach(e=>e.append('\t'));doc.querySelectorAll('p,div,li,tr,h1,h2,h3,h4,h5,h6,section,article,header,footer,blockquote,pre,dt,dd,table,ul,ol').forEach(e=>e.append('\n'));// Prefer the page's main content over menus and footers when it has some.
+const main=doc.querySelector('main,[role=main],article');return (main&&main.textContent.trim().length>500?main:doc.body||doc.documentElement).textContent}
 // Minimal RTF reader: keeps body text, paragraph breaks and special characters; skips font tables, styles, pictures and other hidden groups.
 function rtfToText(rtf){const hidden=/^(?:fonttbl|colortbl|stylesheet|info|pict|object|header[lrf]?|footer[lrf]?|listtable|listoverridetable|rsidtbl|generator|xmlnstbl|themedata|colorschememapping|latentstyles|datastore|fldinst)$/,symbols={par:'\n',line:'\n',sect:'\n\n',page:'\n\n',row:'\n',tab:'\t',cell:'\t',emdash:'—',endash:'–',lquote:'‘',rquote:'’',ldblquote:'“',rdblquote:'”',bullet:'•'},ansi=new TextDecoder('windows-1252'),stack=[];let out='',hide=false,uc=1,skipChars=0;
 for(let i=0;i<rtf.length;i++){const c=rtf[i];if(c==='{'){stack.push([hide,uc]);continue}if(c==='}'){const s=stack.pop();if(s)[hide,uc]=s;continue}if(c==='\r'||c==='\n')continue;
@@ -164,8 +637,12 @@ if(hidden.test(word))hide=true;else if(word==='uc')uc=Number(arg)||0;else if(wor
 return out}
 async function extractFile(file,report,status){const name=file.name.toLowerCase();if(name.endsWith('.txt')||file.type==='text/plain')return cleanText(await file.text());if(name.endsWith('.pdf')||file.type==='application/pdf')return await getPdfText(file,report,status);if(name.endsWith('.docx')||file.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){if(!window.mammoth)await loadLibrary('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');return cleanText((await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value)}if(/\.hei[cf]$/.test(name)||/^image\/hei[cf]/.test(file.type))return await getHeicText(file,report);if(file.type.startsWith('image/')||/\.(jpe?g|png|webp|bmp|tiff?)$/i.test(name))return await getImageText(file,report);if(/\.html?$/.test(name)||file.type==='text/html')return cleanText(htmlToText(await file.text()));if(name.endsWith('.rtf')||/^(?:application|text)\/rtf$/.test(file.type))return cleanText(rtfToText(await file.text()));if(name.endsWith('.doc'))throw new Error(file.name+' is an older Word file. Open it in Word or Google Docs and save it as DOCX or PDF.');throw new Error(file.name+' is not a supported file. Use PDF, DOCX, TXT, RTF, HTML, or a photo (JPG, PNG, WEBP, HEIC).')}
 async function handleFiles(input){const files=[...input.files];input.value='';if(!files.length)return;if(files.length>15){toast('Choose up to 15 files at a time.');return}if(files.some(f=>f.size>25000000)){toast('Each file must be smaller than 25 MB.');return}const el=$('fileStatus'),status=msg=>{el.textContent=msg},report={pages:0,scannedPages:0,lowConfidence:[]},parts=[],failed=[];status('Reading files on this device…');try{for(let i=0;i<files.length;i++){status('Reading '+files[i].name+' ('+(i+1)+' of '+files.length+')…');try{const text=await extractFile(files[i],report,status);if(text.replace(/\s/g,''))parts.push('--- '+files[i].name+' ---\n'+text);else failed.push(files[i].name+' (no readable text found)')}catch(err){failed.push(err&&err.message?err.message:files[i].name)}}}finally{await releaseOcrWorker()}
-if(!parts.length){status('Could not read the file'+(files.length>1?'s':'')+'.');toast(failed[0]||'Could not read this file.');return}box.value=parts.join('\n\n');updateCount();if(hasReviewed)markEdited();const notes=['Text extracted from '+parts.length+' of '+files.length+' file'+(files.length>1?'s':'')+(report.pages?' ('+report.pages+' page'+(report.pages>1?'s':'')+(report.scannedPages?', '+report.scannedPages+' read from scans or photos':'')+')':'')+'.'];if(report.lowConfidence.length)notes.push('Hard to read, check carefully against the original: '+report.lowConfidence.join(', ')+'.');if(failed.length)notes.push(('Not read: '+failed.join(' ')).replace(/\.?$/,'.'));if(box.value.length>200000)notes.push('This text is over 200,000 characters, which is more than one review can handle. Remove parts you do not need.');notes.push('Check the text for mistakes or missing pages, then choose Analyze agreement.');status(notes.join(' '));box.focus()}
-$('fileInput').addEventListener('change',e=>handleFiles(e.target));$('photoInput').addEventListener('change',e=>handleFiles(e.target));
+if(!parts.length){status('Could not read the file'+(files.length>1?'s':'')+'.');toast(failed[0]||'Could not read this file.');return}detachSaved();box.value=parts.join('\n\n');updateCount();if(hasReviewed)markEdited();const notes=['Text extracted from '+parts.length+' of '+files.length+' file'+(files.length>1?'s':'')+(report.pages?' ('+report.pages+' page'+(report.pages>1?'s':'')+(report.scannedPages?', '+report.scannedPages+' read from scans or photos':'')+')':'')+'.'];if(report.lowConfidence.length)notes.push('Hard to read, check carefully against the original: '+report.lowConfidence.join(', ')+'.');if(failed.length)notes.push(('Not read: '+failed.join(' ')).replace(/\.?$/,'.'));if(box.value.length>200000)notes.push('This text is over 200,000 characters, which is more than one review can handle. Remove parts you do not need.');notes.push('Check the text for mistakes or missing pages, then choose Analyze agreement.');status(notes.join(' '));box.focus()}
+$('fileInput').addEventListener('change',e=>handleFiles(e.target));
+// From a link: the server fetches the page or file (browsers can't, because of CORS), then it is read like an upload.
+function setSource(link){$('tabText').setAttribute('aria-selected',String(!link));$('tabLink').setAttribute('aria-selected',String(link));$('linkPanel').hidden=!link;if(link)$('linkInput').focus()}
+$('tabText').addEventListener('click',()=>setSource(false));$('tabLink').addEventListener('click',()=>setSource(true));
+$('linkPanel').addEventListener('submit',async e=>{e.preventDefault();const btn=$('linkFetch'),status=$('fileStatus');let url=$('linkInput').value.trim();if(!url){$('linkInput').focus();return}if(!/^https?:\/\//i.test(url))url='https://'+url;btn.disabled=true;btn.textContent='Getting…';status.textContent='Opening '+url+'…';try{const res=await fetch('/api/fetch-url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});if(!res.ok){let msg='That link could not be opened.';try{msg=(await res.json()).error||msg}catch{}throw new Error(msg)}const kind=res.headers.get('X-Document-Kind')||'html',type=(res.headers.get('Content-Type')||'').split(';')[0],blob=await res.blob();let finalUrl=url;try{finalUrl=decodeURI(res.headers.get('X-Final-Url')||url)}catch{}const u=new URL(finalUrl),label=(u.hostname+u.pathname).replace(/\/+$/,'');if(!$('agreementName').value.trim()){let title='';if(kind==='html')title=new DOMParser().parseFromString(await blob.text(),'text/html').title.trim();$('agreementName').value=(title||label.split('/').pop()||u.hostname).slice(0,100)}$('linkInput').value=finalUrl;await handleFiles({files:[new File([blob],label.replace(/\.(pdf|docx|txt|html?)$/i,'')+'.'+kind,{type})]})}catch(err){status.textContent=err.message;toast(err.message)}finally{btn.disabled=false;btn.textContent='Get text'}});$('photoInput').addEventListener('change',e=>handleFiles(e.target));
  $('copyQuestions').addEventListener('click',async()=>{const qs=[...document.querySelectorAll('.section-item .question, .finding .question')].map((el,i)=>`${i+1}. ${el.textContent.trim()}`);if(!qs.length){toast('Check an agreement first to create questions.');return}try{await navigator.clipboard.writeText(qs.join('\n'));toast('Questions copied.')}catch{toast('Copy is unavailable here. Select the questions in the review instead.')}});
 
 
@@ -178,10 +655,10 @@ function storeOwnKey(k,remember){for(const s of ['localStorage','sessionStorage'
 function currentAi(){const k=ownKey(),p=k&&aiState.providers.find(x=>x.id===k.provider);if(p)return {provider:p.id,model:k.model||p.defaultModel,own:true};return aiState.site?{...aiState.site,own:false}:null}
 const aiName=()=>{const a=currentAi();return a?AI_LABELS[a.provider]||a.provider:''};
 function aiEnabled(){return Boolean(currentAi())&&$('aiConsent').checked}
-function updatePrivacy(){const on=aiEnabled(),a=currentAi();$('privacyPill').innerHTML=on?`● &nbsp;AI review sends text to ${esc(aiName())}`:'● &nbsp;Your text stays in this browser';$('privacyNote').textContent=on?`Analyze and questions send the agreement text to ${aiName()} (${a.model}${a.own?', your own key':''}). Saved agreements stay in this browser.`:'Text is checked on your device. It is not sent to an AI service.';$('chatPanel').hidden=!on}
+function updatePrivacy(){const on=aiEnabled(),a=currentAi();$('privacyPill').innerHTML=on?`● &nbsp;AI review sends text to ${esc(aiName())}`:'● &nbsp;Your text stays in this browser';$('privacyNote').textContent=on?`Analyze and questions send the agreement text to ${aiName()} (${a.model}${a.own?', your own key':''}). ${authState.user?'Saved agreements go to your account.':'Saved agreements stay in this browser.'}`:'Text is checked on your device. It is not sent to an AI service.';$('chatPanel').hidden=!on&&!aiState.history.length}
 function refreshAi(){const a=currentAi();$('settingsBtn').hidden=!aiState.serverUp;$('aiConsentRow').hidden=!a;if(a)$('aiConsentText').textContent=`Use AI review: send this agreement to ${aiName()}${a.own?' with your own API key':''} for a detailed, plain-English explanation. Leave unticked to keep the text on this device.`;updatePrivacy();renderUsage()}
 async function checkAi(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('/health',{cache:'no-store'});if(!r.ok)return;const h=await r.json();Object.assign(aiState,{serverUp:true,providers:h.providers||[],limits:h.limits||null,site:h.ready?{provider:h.provider,model:h.model,requiresSignIn:Boolean(h.serverAI&&h.serverAI.requiresSignIn)}:null})}catch{return}
-try{$('aiConsent').checked=localStorage.getItem(consentKey)==='yes'}catch{}refreshAi()}
+try{$('aiConsent').checked=localStorage.getItem(consentKey)==='yes'}catch{}refreshAi();renderPlans()}
 function aiError(err){return err instanceof TypeError?'Could not reach the ClearTerms server.':err.message}
 // Every AI request carries the user's own key (when set) and sign-in token (when signed in). Errors keep the server's code (see ai-service.js).
 async function aiHeaders(){const h={'Content-Type':'application/json'},a=currentAi(),k=ownKey();if(a&&a.own){h['X-AI-Provider']=k.provider;if(k.key)h['X-AI-Key']=k.key;if(k.model)h['X-AI-Model']=k.model}const t=await accessToken();if(t)h.Authorization='Bearer '+t;return h}
@@ -194,14 +671,14 @@ async function runAiReview(text){const btn=$('reviewBtn');btn.disabled=true;hide
 try{const data=await postAi('/api/analyze',{agreement:text},'The AI review failed.');if(box.value.trim()!==text)return;
 const order={high:0,review:1,info:2},items=data.clauses.map(c=>({title:c.title,desc:c.plainEnglish,why:c.whyItMatters,quote:c.quote,section:c.section||'Agreement text',page:c.page,question:c.question,level:c.risk,categoryIndex:AI_CATEGORY_INDEX[c.category]??6})).sort((a,b)=>order[a.level]-order[b.level]);
 const notes=[`Reviewed by AI (${aiName()}, ${data.meta.model}). Every quote below was checked against your text.`];if(data.unverifiedClauses.length)notes.push(`${data.unverifiedClauses.length} point${data.unverifiedClauses.length>1?'s were':' was'} left out because the quoted words could not be found in the agreement.`);if(data.notAddressed.length)notes.push(`Not mentioned in the text: ${data.notAddressed.join('; ')}.`);notes.push('The AI can still miss or misread terms.');
-showResults(items,data.summary||'The AI found the points below.',notes.join(' '),`${items.length} points found by AI`);refreshUsage()}
+showResults(items,data.summary||'The AI found the points below.',notes.join(' '),`${items.length} points found by AI`,'ai');refreshUsage()}
 catch(err){if(box.value.trim()!==text)return;if(err.code==='signin_invalid')await signOut(true);runBasicReview(text,AI_ACTIONS[err.code]?'AI review unavailable (see below). Showing the basic scan instead. ':`AI review unavailable: ${aiError(err)} Showing the basic scan instead. `);showAiAction(err,$('coverageNote'));toast('AI review unavailable. Showing the basic scan.')}
 finally{btn.disabled=false}}
 function addChat(cls,text){const el=document.createElement('div');el.className='chat-message '+cls;el.textContent=text;$('chatLog').append(el);$('chatLog').scrollTop=$('chatLog').scrollHeight;return el}
-function resetChat(){aiState.history=[];$('chatLog').innerHTML='<div class="chat-welcome">Try: “How do I cancel?” or “What happens if I pay late?”</div>';$('chatStatus').textContent='';$('chatStatus').className='agent-status'}
+function resetChat(){aiState.history=[];updatePrivacy();$('chatLog').innerHTML='<div class="chat-welcome">Try: “How do I cancel?” or “What happens if I pay late?”</div>';$('chatStatus').textContent='';$('chatStatus').className='agent-status'}
 async function askAi(e){e.preventDefault();const q=$('chatInput').value.trim(),text=box.value.trim();if(!q)return;if(!text){toast('Paste an agreement first.');box.focus();return}if(!aiEnabled()){toast('Tick “Use AI review” to ask questions.');return}
 addChat('user',q);$('chatInput').value='';const pending=addChat('assistant pending','Reading the agreement…');$('chatSend').disabled=true;$('chatStatus').textContent='';$('chatStatus').className='agent-status';hideAiAction();
-try{const d=await postAi('/api/chat',{agreement:text,question:q,history:aiState.history},'The AI could not answer.');pending.className='chat-message assistant';pending.textContent=d.answer;aiState.history.push({role:'user',content:q},{role:'assistant',content:d.answer});refreshUsage()}
+try{const d=await postAi('/api/chat',{agreement:text,question:q,history:aiState.history},'The AI could not answer.');pending.className='chat-message assistant';pending.textContent=d.answer;aiState.history.push({role:'user',content:q},{role:'assistant',content:d.answer});autosave();refreshUsage()}
 catch(err){pending.remove();if(err.code==='signin_invalid')await signOut(true);$('chatStatus').textContent=aiError(err);$('chatStatus').className='agent-status error';showAiAction(err,$('chatStatus'))}
 finally{$('chatSend').disabled=false}}
 $('aiConsent').addEventListener('change',()=>{try{localStorage.setItem(consentKey,$('aiConsent').checked?'yes':'no')}catch{}updatePrivacy()});
@@ -219,7 +696,7 @@ function removeKey(){storeOwnKey(null);$('settingsDialog').close();refreshAi();t
 $('settingsBtn').addEventListener('click',openSettings);$('aiActionKey').addEventListener('click',openSettings);$('keyProvider').addEventListener('change',updateKeyFields);$('settingsForm').addEventListener('submit',saveSettings);$('keyRemove').addEventListener('click',removeKey);$('settingsCancel').addEventListener('click',()=>$('settingsDialog').close());
 
 // Sign-in (optional): Google through Firebase Authentication, when the server has it set up (see GOOGLE_CLOUD_SETUP.md).
-// The ID token goes with each AI request so limits count per account. Saved agreements still stay in this browser.
+// The ID token goes with each AI request so limits count per account, and signed-in users' library is kept in Firestore.
 const authState={enabled:false,auth:null,user:null,ready:Promise.resolve(),config:null,usage:null},draftKey='clearTermsDraftV1',FIREBASE_SDK='https://www.gstatic.com/firebasejs/12.19.0/';
 // Sign-in opens a Google pop-up; if the browser blocks it, the page goes to Google and back, so the agreement is kept for this tab and put back afterwards.
 function keepDraft(){try{if(box.value.trim())sessionStorage.setItem(draftKey,JSON.stringify({text:box.value,name:$('agreementName').value}))}catch{}}
@@ -227,15 +704,15 @@ function restoreDraft(){try{const d=JSON.parse(sessionStorage.getItem(draftKey)|
 async function initAuth(){if(!/^https?:$/.test(location.protocol))return;restoreDraft();let config;try{const r=await fetch('/config',{cache:'no-store'});if(!r.ok)return;config=await r.json()}catch{return}if(!config.authEnabled)return;
 try{if(!window.firebase)await loadLibrary(FIREBASE_SDK+'firebase-app-compat.js');if(!firebase.auth)await loadLibrary(FIREBASE_SDK+'firebase-auth-compat.js');authState.auth=firebase.initializeApp(config.firebase).auth()}catch{console.warn('Sign-in could not be loaded.');return}
 Object.assign(authState,{enabled:true,config});let ready;authState.ready=new Promise(r=>{ready=r});
-authState.auth.onAuthStateChanged(user=>{authState.user=user;ready();renderAccount()});
-authState.auth.getRedirectResult().catch(err=>toast(signInMessage(err)));renderAccount()}
+authState.auth.onAuthStateChanged(user=>{const changed=(authState.user&&authState.user.uid)!==(user&&user.uid);authState.user=user;ready();if(changed&&lib.current&&lib.current.source==='cloud')detachSaved();renderAccount();updatePrivacy();if(changed)loadCloud()});
+authState.auth.getRedirectResult().catch(err=>toast(signInMessage(err)));renderAccount();renderLibrary()}
 function signInMessage(err){const code=err&&err.code||'';return code==='auth/unauthorized-domain'?'Sign-in is not allowed from this address yet. Add it under Authentication > Settings > Authorized domains in Firebase.':code==='auth/operation-not-allowed'?'Google sign-in is not turned on for this site yet.':code==='auth/network-request-failed'?'Could not reach Google. Check your connection and try again.':'Sign-in did not finish. Please try again.'}
 async function signIn(){if(!authState.auth)return;const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
 try{await authState.auth.signInWithPopup(provider)}catch(err){if(err.code==='auth/popup-closed-by-user'||err.code==='auth/cancelled-popup-request')return;if(err.code==='auth/popup-blocked'){keepDraft();return authState.auth.signInWithRedirect(provider)}toast(signInMessage(err))}}
-async function signOut(quiet=false){if(!authState.auth)return;try{await authState.auth.signOut()}catch{}authState.user=null;renderAccount();if(!quiet)toast('Signed out.')}
+async function signOut(quiet=false){if(!authState.auth)return;try{await authState.auth.signOut()}catch{}authState.user=null;if(lib.current&&lib.current.source==='cloud')detachSaved();lib.cloud=[];renderAccount();renderLibrary();updatePrivacy();if(!quiet)toast('Signed out.')}
 // Firebase refreshes the hour-long ID token by itself; getIdToken returns the current one.
 async function accessToken(){if(!authState.auth)return null;await authState.ready;try{return authState.user?await authState.user.getIdToken():null}catch{return null}}
-function renderAccount(){const u=authState.user;$('signInBtn').hidden=!authState.enabled||Boolean(u);$('accountBox').hidden=!u;if(!u){closeAccountMenu();authState.usage=null;renderUsage();return}
+function renderAccount(){const u=authState.user;updateSaveState();$('signInBtn').hidden=!authState.enabled||Boolean(u);$('accountBox').hidden=!u;if(!u){closeAccountMenu();authState.usage=null;renderUsage();return}
 const name=u.displayName||u.email||'Your account';$('accountName').textContent=name;$('accountAvatar').textContent=(name.trim()[0]||'?').toUpperCase();$('accountEmail').textContent=u.email||'';$('deleteAccountBtn').hidden=!authState.config.accountDeletion;if(/^signin_/.test($('aiAction').dataset.code||''))hideAiAction();refreshUsage()}
 // Today's use of the free AI review. The server counts it in Firestore as usage/{uid}_{kind}_server_{day} (see auth.js),
 // and firestore.rules lets each user read their own counts. accountDeletion is true only when the server can reach Firestore.
@@ -252,5 +729,19 @@ $('signInBtn').addEventListener('click',signIn);$('aiActionSignIn').addEventList
 $('accountBtn').addEventListener('click',()=>{const open=$('accountMenu').hidden;$('accountMenu').hidden=!open;$('accountBtn').setAttribute('aria-expanded',String(open))});
 document.addEventListener('click',e=>{if(!$('accountBox').contains(e.target))closeAccountMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('accountMenu').hidden){closeAccountMenu();$('accountBtn').focus()}});
 $('deleteAccountBtn').addEventListener('click',()=>{closeAccountMenu();$('deleteError').textContent='';$('deleteDialog').showModal()});$('deleteForm').addEventListener('submit',deleteAccount);$('deleteCancel').addEventListener('click',()=>$('deleteDialog').close());
+
+// Pages: #/ is the home page, #/app the review workspace, #/library the saved agreements. All three live in this file.
+const VIEWS={'':'homeView',app:'appView',library:'libraryView'},TITLES={'':'ClearTerms — Understand any agreement before you sign',app:'Review an agreement — ClearTerms',library:'Your library — ClearTerms'};
+const currentRoute=()=>{const r=(location.hash.match(/^#\/(\w*)/)||[])[1]||'';return r in VIEWS?r:''};
+function route(){const r=currentRoute();for(const [k,id] of Object.entries(VIEWS))$(id).hidden=k!==r;document.body.dataset.view=r||'home';document.title=TITLES[r];document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(r==='library')renderLibrary();if(r==='app')updateSaveState();window.scrollTo(0,0)}
+function go(r){if(currentRoute()!==r||location.hash!=='#/'+r)history.pushState(null,'','#/'+r);route()}
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;const el=e.target.closest('[data-go],[data-scroll],[data-sample]');if(!el)return;e.preventDefault();closeAccountMenu();
+if(el.hasAttribute('data-scroll')){if(currentRoute()!=='')go('');$(el.dataset.scroll).scrollIntoView({behavior:smooth()});return}
+go(el.hasAttribute('data-sample')?'app':el.dataset.go);if(el.hasAttribute('data-sample'))$('sampleBtn').click()});
+addEventListener('popstate',route);addEventListener('hashchange',route);
+// Plan limits come from the server (/health), so the home page matches what the server enforces.
+function renderPlans(){const l=aiState.limits;if(l&&l.siteKey){$('planReviews').textContent=l.siteKey.analyze;$('planChats').textContent=l.siteKey.chat}if(l&&l.ownKey)$('planOwn').textContent=l.ownKey.analyze}
+route();updateSaveState();renderLibrary();
 checkAi().then(initAuth);
 </script></body></html>
