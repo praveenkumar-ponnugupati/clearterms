@@ -4,8 +4,10 @@
 // Sign-in (optional) is handled by Firebase Authentication on Google Cloud; see auth.js and GOOGLE_CLOUD_SETUP.md.
 const { createAIService } = require('./ai-service');
 const { createAuth } = require('./auth');
+const { fetchDocument } = require('./url-fetch');
 
 const MAX_BODY = 260_000;
+const LINK_LIMIT = 30; // link fetches per visitor per 10 minutes
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
@@ -45,7 +47,18 @@ function createApp(env = process.env, { port } = {}) {
     return req.socket.remoteAddress;
   }
 
-  const routes = { 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'GET /api/me': 'me', 'DELETE /api/account': 'delete-account' };
+  // Link fetches are counted in memory per visitor; on Vercel each instance keeps its own count.
+  const linkUses = new Map();
+  function allowLink(id) {
+    const now = Date.now(), recent = (linkUses.get(id) || []).filter(t => now - t < 600_000);
+    if (recent.length >= LINK_LIMIT) return false;
+    recent.push(now);
+    linkUses.set(id, recent);
+    if (linkUses.size > 5000) linkUses.delete(linkUses.keys().next().value);
+    return true;
+  }
+
+  const routes = { 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'POST /api/fetch-url': 'fetch-url', 'GET /api/me': 'me', 'DELETE /api/account': 'delete-account' };
 
   // Returns true when it answered the request, false when the path is not one of these routes.
   async function handle(req, res) {
@@ -74,6 +87,17 @@ function createApp(env = process.env, { port } = {}) {
     let body;
     try { body = await readJson(req); }
     catch (error) { send(res, error.status || 400, { error: error.message }); return true; }
+    if (kind === 'fetch-url') {
+      if (!allowLink(clientId(req))) { send(res, 429, { error: 'Too many links in a short time. Wait a few minutes and try again.' }); return true; }
+      try {
+        const doc = await fetchDocument(body && body.url);
+        // Sent as a download that cannot run as a page here; the browser only reads it as data.
+        res.writeHead(200, { 'Content-Type': doc.type, 'Content-Length': doc.body.length, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store',
+          'Content-Disposition': 'attachment', 'Content-Security-Policy': 'sandbox', 'X-Document-Kind': doc.kind, 'X-Final-Url': encodeURI(doc.url) });
+        res.end(doc.body);
+      } catch (error) { send(res, error.status || 502, { error: error.status ? error.message : 'That link could not be opened.' }); }
+      return true;
+    }
     const result = await ai.handle(kind, { headers: req.headers, body, clientId: clientId(req), user });
     send(res, result.status, result.body);
     return true;
