@@ -12,7 +12,8 @@ When the page is opened from the ClearTerms server (http://localhost:3210) and a
 - `llm-adapter.js`: one adapter for any AI service that uses the OpenAI Chat Completions format (Gemini, OpenAI, Ollama, OpenRouter). Each service is a preset: address, model and key.
 - `contract-analysis.js`: the instructions, the JSON format for each clause, and a check that every quoted clause really appears in the agreement (made-up quotes are dropped).
 - `ai-service.js`: the request handling shared by the server (and later hosted functions): which key to use, daily limits, retries and error messages.
-- `app.js`: the API (`/api/analyze`, `/api/chat`, `/api/me`, `/api/account`, `/health`, `/config`), shared by both ways of running it:
+- `url-fetch.js`: `/api/fetch-url` for the page's **From a link** tab. It downloads a public web page, PDF or Word file (up to 4 MB) and blocks private and internal addresses.
+- `app.js`: the API (`/api/analyze`, `/api/chat`, `/api/fetch-url`, `/api/me`, `/api/account`, `/health`, `/config`), shared by both ways of running it. `/api/analyze` and `/api/chat` accept an optional `language` (`en` or `es`); the review and answers are written in it, while quotes stay exactly as in the agreement:
   - `server.js`: local server, `npm start`
   - `api/index.js` + `vercel.json`: the public site on Vercel (see [DEPLOY.md](DEPLOY.md))
 
