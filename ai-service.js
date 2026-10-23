@@ -5,7 +5,7 @@
 // HTTP plumbing (origins, body parsing) stays in the caller; these functions take plain values and
 // return { status, body }.
 const { PRESETS, LLMError, chatCompletion, resolveConfig } = require('./llm-adapter');
-const { MAX_AGREEMENT_CHARS, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis } = require('./contract-analysis');
+const { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis } = require('./contract-analysis');
 
 const MODEL_PATTERN = /^[\w.:\/@-]{1,100}$/;
 
@@ -110,8 +110,11 @@ function createAIService(env = process.env, { quotaStore = null } = {}) {
     return agreement;
   }
 
-  async function analyze(config, agreement) {
-    const messages = buildAnalyzeMessages(agreement);
+  // The page's language (body.language): reviews and answers are written in it. Unknown values fall back to English.
+  const readLanguage = body => (LANGUAGES[body.language] ? body.language : 'en');
+
+  async function analyze(config, agreement, language = 'en') {
+    const messages = buildAnalyzeMessages(agreement, language);
     const started = Date.now();
     let result = await chatCompletion({ ...config, messages, schema: ANALYSIS_SCHEMA, maxTokens: 16000, timeoutMs: 180_000 });
     let analysis;
@@ -134,7 +137,8 @@ function createAIService(env = process.env, { quotaStore = null } = {}) {
     const question = typeof body.question === 'string' ? body.question.trim() : '';
     if (!question || question.length > 1_500) throw fail(400, 'Enter a question up to 1,500 characters.');
     const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
-    const messages = [{ role: 'system', content: CHAT_INSTRUCTIONS }];
+    const language = readLanguage(body);
+    const messages = [{ role: 'system', content: CHAT_INSTRUCTIONS + (language === 'en' ? '' : ` Answer in ${languageName(language)}, but keep any quoted phrases exactly as written in the agreement. ${ADDRESS[language] || ''}`) }];
     for (const m of history) {
       if (m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string') messages.push({ role: m.role, content: m.content.slice(0, 2_000) });
     }
@@ -158,7 +162,7 @@ function createAIService(env = process.env, { quotaStore = null } = {}) {
         : { error: 'Too many requests today from this device. Try again tomorrow.', code: 'device_limit_reached' } };
     }
     try {
-      if (kind === 'analyze') return { status: 200, body: await analyze(ai.config, readAgreement(body)) };
+      if (kind === 'analyze') return { status: 200, body: await analyze(ai.config, readAgreement(body), readLanguage(body)) };
       return { status: 200, body: await chat(ai.config, body) };
     } catch (err) {
       return errorResult(err, ai.source, ai.config.provider);
