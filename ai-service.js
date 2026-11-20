@@ -5,7 +5,7 @@
 // HTTP plumbing (origins, body parsing) stays in the caller; these functions take plain values and
 // return { status, body }.
 const { PRESETS, LLMError, chatCompletion, resolveConfig } = require('./llm-adapter');
-const { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis } = require('./contract-analysis');
+const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis } = require('./contract-analysis');
 
 const MODEL_PATTERN = /^[\w.:\/@-]{1,100}$/;
 
@@ -111,7 +111,7 @@ function createAIService(env = process.env, { quotaStore = null } = {}) {
   }
 
   // The page's language (body.language): reviews and answers are written in it. Unknown values fall back to English.
-  const readLanguage = body => (LANGUAGES[body.language] ? body.language : 'en');
+  const readLanguage = body => resolveLanguage(body.language);
 
   async function analyze(config, agreement, language = 'en') {
     const messages = buildAnalyzeMessages(agreement, language);
