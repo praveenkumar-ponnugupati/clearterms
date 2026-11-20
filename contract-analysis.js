@@ -18,11 +18,41 @@
     rights: 'Watch out for'
   };
   const RISKS = ['high', 'review', 'info'];
-  // Languages the page offers. English needs no extra instruction.
-  const LANGUAGES = { en: 'English', es: 'Spanish' };
-  // How to address the reader, matching the page's own wording in that language.
-  const ADDRESS = { es: 'Address the reader formally as "usted".' };
+  // Languages reviews and answers can be written in (codes as browsers report them).
+  // Agreements themselves can be in any language; this is only the language of the explanation.
+  const LANGUAGES = {
+    en: 'English',
+    // The Americas
+    es: 'Spanish', pt: 'Brazilian Portuguese', fr: 'French', ht: 'Haitian Creole',
+    // Europe and Asia
+    ru: 'Russian', 'zh-Hans': 'Simplified Chinese (Mandarin)', 'zh-Hant': 'Traditional Chinese',
+    // India
+    hi: 'Hindi', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', mr: 'Marathi', gu: 'Gujarati',
+    kn: 'Kannada', ml: 'Malayalam', pa: 'Punjabi (Gurmukhi script)', ur: 'Urdu'
+  };
+  // How to address the reader: the polite form, matching the page's own wording in that language.
+  const ADDRESS = {
+    es: 'Address the reader formally as "usted".',
+    fr: 'Address the reader as "vous".',
+    ru: 'Address the reader politely as "вы".',
+    'zh-Hans': 'Address the reader politely as "您".',
+    'zh-Hant': 'Address the reader politely as "您".',
+    hi: 'Address the reader politely as "आप".',
+    ur: 'Address the reader politely as "آپ".',
+    bn: 'Address the reader politely as "আপনি".',
+    mr: 'Address the reader politely as "आपण".'
+  };
   const languageName = code => LANGUAGES[code] || LANGUAGES.en;
+  // Map what a browser or page sends (zh-CN, pt-BR, fr-CA, EN) to a supported code; anything else is English.
+  function resolveLanguage(code) {
+    const c = String(code || '').trim();
+    if (LANGUAGES[c]) return c;
+    const lower = c.toLowerCase();
+    if (/^zh(-hans|-cn|-sg|$)/.test(lower)) return 'zh-Hans';
+    if (/^zh-(hant|tw|hk|mo)/.test(lower)) return 'zh-Hant';
+    const base = lower.split(/[-_]/)[0];
+    return LANGUAGES[base] ? base : 'en';
+  }
   function languageRule(code) {
     return code && code !== 'en' && LANGUAGES[code]
       ? `\n\nWrite every field except "quote" and "section" in ${LANGUAGES[code]}, even if the agreement is in another language. Copy "quote" and "section" exactly as they appear in the agreement; never translate them. ${ADDRESS[code] || ''}`
@@ -91,17 +121,30 @@ Return only JSON that matches the required format.`;
   }
 
   // Compare text loosely: case, whitespace, curly quotes and dash styles do not matter.
+  // Scripts written without spaces between words (Chinese, Japanese, Thai, ...). Text extraction can
+  // put spaces or line breaks between their characters, so those are ignored when matching quotes.
+  const NO_SPACE_SCRIPT = '\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Thai}\\p{Script=Lao}\\p{Script=Khmer}\\p{Script=Myanmar}';
+  // Written without look-behind, which older Safari (before 16.4) cannot parse; this file also runs in the page.
+  const SPACE_IN_NO_SPACE_SCRIPT = new RegExp(`([${NO_SPACE_SCRIPT}\\p{P}]) (?=[${NO_SPACE_SCRIPT}])|([${NO_SPACE_SCRIPT}]) (?=\\p{P})`, 'gu');
+  const NO_SPACE_CHAR = new RegExp(`[${NO_SPACE_SCRIPT}]`, 'gu');
+
   function normalize(text) {
     return String(text || '')
       .normalize('NFKC')
-      .replace(/[‘’‚′]/g, "'")
-      .replace(/[“”„″]/g, '"')
+      .replace(/[‘’‚′‹›]/g, "'")
+      .replace(/[“”„″«»「」『』〝〞]/g, '"')
       .replace(/[‐-―−]/g, '-')
       .replace(/…/g, '...')
       .replace(/\s+/g, ' ')
+      .replace(/ ?" ?/g, '"') // French « guillemets » are written with spaces inside
+      .replace(SPACE_IN_NO_SPACE_SCRIPT, '$1$2')
       .trim()
       .toLowerCase();
   }
+
+  // A quote must be long enough that matching it means something. One Chinese or Thai character
+  // carries about as much as a short word, so those count three times.
+  const quoteWeight = text => text.length + 2 * (text.match(NO_SPACE_CHAR) || []).length;
 
   function pageAt(normalizedAgreement, index) {
     const before = normalizedAgreement.slice(0, index);
@@ -142,7 +185,7 @@ Return only JSON that matches the required format.`;
       if (!clause.title || !clause.quote) continue;
       // Allow a leading/trailing ellipsis the model may add, but the words themselves must match.
       const needle = normalize(clause.quote).replace(/^(\.\.\.|…)\s*|\s*(\.\.\.|…)$/g, '');
-      const at = needle.length >= 12 ? doc.indexOf(needle) : -1;
+      const at = quoteWeight(needle) >= 12 ? doc.indexOf(needle) : -1;
       if (at >= 0) {
         clause.quoteVerified = true;
         clause.page = pageAt(doc, at) ?? clause.page;
@@ -161,5 +204,5 @@ Return only JSON that matches the required format.`;
     };
   }
 
-  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, CATEGORIES, RISKS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, normalize };
+  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, normalize };
 });
