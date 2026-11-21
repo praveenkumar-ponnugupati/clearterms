@@ -26,13 +26,7 @@
       "law": "California Business and Professions Code 17602 (Automatic Renewal Law), as amended by AB 2863 (Stats. 2024, Ch. 515)",
       "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602",
       "since": "2025-07-01",
-      "checked": "2026-11-21",
-      "watch": {
-        "openstates": {
-          "jurisdiction": "ca",
-          "query": "automatic renewal"
-        }
-      }
+      "checked": "2026-11-21"
     }
   ]
 }

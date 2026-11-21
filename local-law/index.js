@@ -41,7 +41,7 @@ function compileRegion(region) {
     check(typeof rule.law === 'string' && rule.law, at, 'law (the name of the law or rule) is required');
     check(isOfficialSource(region.code, rule.source || ''), at, `source must be an https link to an official or first party site for this place: ${allowedSources(region.code).join(', ')} (see local-law/sources.js)`);
     const w = rule.watch;
-    check(w === undefined || (w && typeof w === 'object' && (!w.openstates || (/^[a-z]{2}$/.test(w.openstates.jurisdiction) && typeof w.openstates.query === 'string' && w.openstates.query)) && (!w.ecfr || (Number.isInteger(w.ecfr.title) && /^[\w.]+$/.test(String(w.ecfr.part))))), at, 'watch must be { openstates: { jurisdiction: "ca", query: "..." } } and/or { ecfr: { title: 16, part: "425" } }');
+    check(w === undefined || (w && typeof w === 'object' && Object.keys(w).every(k => k === 'ecfr') && w.ecfr && Number.isInteger(w.ecfr.title) && /^[\w.]+$/.test(String(w.ecfr.part))), at, 'watch must be { ecfr: { title: 16, part: "425" } }');
     check(/^\d{4}-\d{2}-\d{2}$/.test(rule.checked || ''), at, 'checked must be the date a person last checked it (YYYY-MM-DD)');
     check(rule.since === undefined || /^\d{4}-\d{2}-\d{2}$/.test(rule.since), at, 'since must be YYYY-MM-DD');
     let textAny = null;

@@ -1,10 +1,7 @@
 // Watches the laws the notes cite and reports anything that changed since a person last checked a note.
 // It never edits a note: a person reads the change at the official source and updates the note.
 //
-// Sources (free, official):
-//  - Open States (https://v3.openstates.org): state bills updated since the note was checked, matching the
-//    note's watch query. Needs a free API key from https://open.pluralpolicy.com in OPENSTATES_API_KEY;
-//    without one this part is skipped and the report says so.
+// Source (free, official, no key):
 //  - eCFR versioner API (https://www.ecfr.gov/developers/documentation/api/v1): no key. Lists amendments
 //    to a CFR part since the note was checked.
 //
@@ -14,22 +11,11 @@
 const fs = require('node:fs');
 const REGION_FILES = require('./regions');
 
-const KEY = process.env.OPENSTATES_API_KEY || '';
 
 async function getJson(url, headers = {}) {
   const res = await fetch(url, { headers: { 'User-Agent': 'ClearTerms law watch', Accept: 'application/json', ...headers } });
   if (!res.ok) throw new Error(`${res.status} from ${new URL(url).host}`);
   return res.json();
-}
-
-async function openStatesChanges({ jurisdiction, query }, since) {
-  const url = `https://v3.openstates.org/bills?jurisdiction=${encodeURIComponent(jurisdiction)}&q=${encodeURIComponent(query)}&updated_since=${since}&sort=updated_desc&per_page=20`;
-  const data = await getJson(url, { 'X-API-KEY': KEY });
-  return (data.results || []).map(b => ({
-    what: `${b.identifier} (${b.session}): ${b.title}`,
-    latest: b.latest_action_description ? `${b.latest_action_date}: ${b.latest_action_description}` : '',
-    link: b.openstates_url
-  }));
 }
 
 async function ecfrChanges({ title, part }, since) {
@@ -51,10 +37,6 @@ async function main() {
     for (const rule of region.rules || []) {
       if (!rule.watch) continue;
       const checks = [];
-      if (rule.watch.openstates) {
-        if (KEY) checks.push(['Open States', () => openStatesChanges(rule.watch.openstates, rule.checked)]);
-        else notes.push(`Skipped Open States for \`${rule.id}\`: no OPENSTATES_API_KEY.`);
-      }
       if (rule.watch.ecfr) checks.push(['eCFR', () => ecfrChanges(rule.watch.ecfr, rule.checked)]);
       for (const [name, run] of checks) {
         try {

@@ -1,7 +1,7 @@
 # Monthly check of the laws the local law notes cite (local-law/watch.js).
 # Opens an issue when a cited law, regulation or related state bill changed since a note was checked.
-# Uses only free sources: the eCFR API (no key) and Open States (free key, optional: add a repository
-# secret named OPENSTATES_API_KEY from https://open.pluralpolicy.com). It never edits a note.
+# Uses the official eCFR API (U.S. Government Publishing Office; free, no key). It never edits a note.
+# State and city notes are re-checked by a person at least once a year (npm test fails otherwise).
 name: Local law watch
 
 on:
@@ -23,8 +23,6 @@ jobs:
         with:
           node-version: 22
       - name: Check cited laws
-        env:
-          OPENSTATES_API_KEY: ${{ secrets.OPENSTATES_API_KEY }}
         run: node local-law/watch.js --out law-changes.md
       - name: Open an issue if something changed
         env:

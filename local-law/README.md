@@ -20,7 +20,7 @@ The allowed sites are listed in `sources.js`:
 
 | Level | Allowed sources |
 |---|---|
-| Anywhere | law.cornell.edu (Legal Information Institute), openstates.org (Open States, for bills) |
+| Anywhere | law.cornell.edu (Legal Information Institute) |
 | Federal | govinfo.gov (U.S. Government Publishing Office), ecfr.gov (electronic Code of Federal Regulations) |
 | State | That state's own legislature site, e.g. leginfo.legislature.ca.gov, nysenate.gov |
 | City | That city's official rules site, e.g. rules.cityofnewyork.us |
@@ -34,10 +34,8 @@ New York State or federal sources). Help links must be official `.gov` sites.
 of each month (`.github/workflows/law-watch.yml`), opening an issue when something changed:
 
 - **eCFR API** (no key): amendments to a federal regulation, for rules with `"watch": { "ecfr": { "title": 16, "part": "425" } }`.
-- **Open States API**: state bills updated since the check, for rules with
-  `"watch": { "openstates": { "jurisdiction": "ca", "query": "automatic renewal" } }`. Needs a free key
-  from https://open.pluralpolicy.com saved as the repository secret `OPENSTATES_API_KEY`; without it
-  this part is skipped.
+- **State and city laws**: no third party trackers are used. Each note must be re-checked by a person
+  at its official source at least once a year; `npm test` fails when a note's `checked` date is older.
 
 It never edits a note. A person reads the change at the official source, updates the note and its
 `checked` date. Run it by hand with `node local-law/watch.js`.
@@ -94,7 +92,7 @@ applies. States and countries need no list; they match by code.
 | `status` | `in_force` notes are shown. `pending` and `vacated` are kept for the record and never shown, so a struck down rule is never described as law. |
 | `note` | The text, by language code. `en` is required; others fall back to English and say so (`noteLanguage`). |
 | `law`, `source` | The law's name and section, and an https link to its text on an allowed official site (see above). |
-| `watch` | Optional. What `watch.js` checks for changes: `openstates` and/or `ecfr`. |
+| `watch` | Optional. What `watch.js` checks for changes: `{ "ecfr": { "title": 16, "part": "425" } }`. |
 | `since` | Optional. When it took effect. |
 | `checked` | When a person last checked the note against the source. Tests fail once it is over a year old, so notes cannot quietly go stale. |
 
