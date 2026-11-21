@@ -8,3 +8,7 @@ node_modules/
 .claude/
 public/
 *-service-account*.json
+tests/results/screenshots/
+
+# Real-world agreements for local testing only (some are copyrighted); never committed
+test-agreements/

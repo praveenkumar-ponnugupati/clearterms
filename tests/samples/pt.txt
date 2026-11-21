@@ -1,0 +1,5 @@
+CONTRATO DE ASSINATURA DE STREAMING (exemplo fictício)
+1. Preço. A assinatura custa R$ 39,90 por mês, cobrados automaticamente no cartão de crédito.
+2. Renovação. A assinatura é renovada automaticamente todo mês até que o assinante cancele.
+3. Reajuste. O preço pode ser reajustado a qualquer momento, com aviso prévio de apenas 7 dias por e-mail.
+4. Cancelamento. O cancelamento só tem efeito no fim do ciclo de cobrança, sem reembolso proporcional.

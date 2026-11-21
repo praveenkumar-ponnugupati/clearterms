@@ -2,9 +2,9 @@
 // and checks on what comes back (every quote must really appear in the agreement).
 // Provider-neutral: pairs with llm-adapter.js. Works in the browser (window.ClearTermsAnalysis) and Node.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.ClearTermsAnalysis = factory();
-})(typeof self !== 'undefined' ? self : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./cost-meter'));
+  else root.ClearTermsAnalysis = factory(root.ClearTermsCost);
+})(typeof self !== 'undefined' ? self : this, function (costMeter) {
   const MAX_AGREEMENT_CHARS = 200000;
 
   // Category keys match the review headings already used on the page.
@@ -64,7 +64,7 @@
     schema: {
       type: 'object',
       additionalProperties: false,
-      required: ['agreement_type', 'summary', 'clauses', 'not_addressed'],
+      required: ['agreement_type', 'summary', 'clauses', 'not_addressed', 'costs'],
       properties: {
         agreement_type: { type: 'string', description: 'Plain name for the kind of agreement, e.g. "Gym membership" or "Car financing contract".' },
         summary: { type: 'string', description: 'One or two plain sentences: the most important things this person is agreeing to.' },
@@ -91,6 +91,35 @@
           type: 'array',
           items: { type: 'string' },
           description: 'Common topics for this kind of agreement that the text does not mention, e.g. "how to cancel".'
+        },
+        costs: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['term_months', 'term_quote', 'items'],
+          description: 'Every amount of money the consumer could have to pay, for the True Cost Meter. Do not add anything up.',
+          properties: {
+            term_months: { type: ['integer', 'null'], description: 'The minimum commitment or initial term in months, only if the agreement states one; otherwise null.' },
+            term_quote: { type: ['string', 'null'], description: 'Exact words from the agreement that state the term, or null.' },
+            items: {
+              type: 'array',
+              items: {
+                type: 'object',
+                additionalProperties: false,
+                required: ['label', 'amount', 'currency', 'period', 'kind', 'condition', 'starts_month', 'ends_month', 'quote'],
+                properties: {
+                  label: { type: 'string', description: 'Short plain name, e.g. "Monthly membership" or "Early cancellation fee".' },
+                  amount: { type: 'number', description: 'The amount as written in the quote, as a plain number, e.g. 39.99. Never a computed total.' },
+                  currency: { type: ['string', 'null'], description: 'ISO 4217 code, e.g. "USD", "INR", "EUR", or null if unclear.' },
+                  period: { type: 'string', enum: ['once', 'day', 'week', 'month', 'quarter', 'year'] },
+                  kind: { type: 'string', enum: ['regular', 'conditional', 'deposit'], description: '"regular" = always paid; "conditional" = only in some cases (late, cancelling early, not returning equipment); "deposit" = paid up front and may be returned.' },
+                  condition: { type: ['string', 'null'], description: 'For conditional amounts: when it is charged, in a few plain words. Otherwise null.' },
+                  starts_month: { type: ['integer', 'null'], description: 'If the price starts later (e.g. after a 3 month promotion, 4), the first month it applies; otherwise null.' },
+                  ends_month: { type: ['integer', 'null'], description: 'If the price stops (e.g. a 3 month promotion, 3), the last month it applies; otherwise null.' },
+                  quote: { type: 'string', description: 'Exact words from the agreement that state this amount, under 300 characters. The amount must appear in it.' }
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -107,9 +136,11 @@ Rules:
 - Write plain_english and why_it_matters in short, simple sentences. Explain what the text says separately from what it could mean in practice.
 - risk: "high" = could cost significant money, give up legal rights, or be hard to undo; "review" = worth checking before agreeing; "info" = useful to know.
 - Use page numbers from the "--- PAGE n ---" markers when present.
+- Do not use dashes as punctuation (no em dash, en dash, or "--") in anything you write; use commas, colons, or separate sentences. Quotes stay exactly as written.
 - Do not say whether a term is legal, enforceable, fair, or safe, and do not tell the person whether to sign.
 - List the most important clauses first. Return at most 25 clauses; merge near-duplicates.
 - In not_addressed, list common topics for this kind of agreement that the text does not cover.
+- In costs, list every amount of money the consumer could pay: regular charges, one time fees, deposits, and charges that apply only in some cases (late fees, early cancellation fees, fees for equipment not returned). Copy each amount exactly as written; do not add, multiply, convert, or estimate. Leave out percentages (interest rates), amounts the company pays, coverage or credit limits, and examples. When a price changes over time, list each price with starts_month and ends_month. Write label and condition in the reader's language.
 
 Return only JSON that matches the required format.`;
 
@@ -157,7 +188,24 @@ Return only JSON that matches the required format.`;
     return m ? m[1] : String(text).trim();
   }
 
-  const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  // The page never shows dashes used as punctuation (em dash, en dash, "--") in its own wording or the AI's.
+  // Quotes from the agreement are left exactly as written. Ranges like 10–20 become 10-20; a dash between
+  // Chinese or Japanese words becomes "，"; elsewhere it becomes a comma. Markdown rules ("---") are dropped.
+  const DASH_AFTER_NO_SPACE = new RegExp(`([${NO_SPACE_SCRIPT}])[ \\t]*(?:[—–―]|-{2,})+[ \\t]*`, 'gu');
+  function cleanDashes(text) {
+    return String(text || '')
+      .replace(/^[ \t]*(?:-{3,}|[—–―]{2,}|\*{3,}|_{3,})[ \t]*$/gm, '')
+      .replace(/(\d)[ \t]*[—–][ \t]*(?=\d)/g, '$1-')
+      .replace(DASH_AFTER_NO_SPACE, '$1，')
+      .replace(/[ \t]*(?:[—–―]|-{2,})+[ \t]*/g, ', ')
+      .replace(/^([ \t]*)([*•]|\d+\.)?,[ \t]*/gm, (m, indent, bullet) => indent + (bullet ? bullet + ' ' : ''))
+      .replace(/,[ \t]*([,.;:!?)\]，。])/g, '$1')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  const str = (v, max) => (typeof v === 'string' ? cleanDashes(v).slice(0, max) : '');
+  const raw = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
   // Parse and check the model's answer. Clauses whose quote is not in the agreement are kept
   // separately as "unverified" so the page can hide or flag them instead of showing invented text.
@@ -177,8 +225,8 @@ Return only JSON that matches the required format.`;
         title: str(c.title, 120),
         plainEnglish: str(c.plain_english, 800),
         whyItMatters: str(c.why_it_matters, 800),
-        quote: str(c.quote, 600),
-        section: str(c.section, 120) || null,
+        quote: raw(c.quote, 600),
+        section: raw(c.section, 120) || null,
         page: Number.isInteger(c.page) ? c.page : null,
         question: str(c.question_to_ask, 300)
       };
@@ -200,9 +248,43 @@ Return only JSON that matches the required format.`;
       summary: str(data.summary, 600),
       clauses: verified,
       unverifiedClauses: unverified,
-      notAddressed: Array.isArray(data.not_addressed) ? data.not_addressed.map(x => str(x, 120)).filter(Boolean).slice(0, 15) : []
+      notAddressed: Array.isArray(data.not_addressed) ? data.not_addressed.map(x => str(x, 120)).filter(Boolean).slice(0, 15) : [],
+      costs: parseCosts(data.costs, doc)
     };
   }
 
-  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, normalize };
+  // Where a quote is in the (normalized) agreement, or -1. Short quotes do not count.
+  function findQuote(doc, quote) {
+    const needle = normalize(quote).replace(/^(\.\.\.|…)\s*|\s*(\.\.\.|…)$/g, '');
+    return quoteWeight(needle) >= 12 ? doc.indexOf(needle) : -1;
+  }
+
+  // The amounts for the True Cost Meter. Each one is kept only when its quote is in the agreement AND the
+  // amount is written in that quote, so the meter never adds up a number the agreement does not state.
+  const PERIODS = ['once', 'day', 'week', 'month', 'quarter', 'year'], KINDS = ['regular', 'conditional', 'deposit'];
+  const month = v => (Number.isInteger(v) && v >= 1 && v <= 120 ? v : null);
+  function parseCosts(costs, doc) {
+    const out = { source: 'ai', items: [], term: null, dropped: 0 };
+    if (!costs || typeof costs !== 'object') return out;
+    for (const c of (Array.isArray(costs.items) ? costs.items : []).slice(0, 40)) {
+      if (!c || typeof c !== 'object') continue;
+      const amount = Number(c.amount), quote = raw(c.quote, 600);
+      const at = quote ? findQuote(doc, quote) : -1;
+      if (!(amount > 0) || at < 0 || !costMeter.amountInQuote(amount, quote)) { out.dropped++; continue; }
+      const kind = KINDS.includes(c.kind) ? c.kind : 'conditional';
+      out.items.push({
+        label: str(c.label, 80) || 'Charge', amount,
+        currency: typeof c.currency === 'string' && /^[A-Z]{3}$/.test(c.currency.trim().toUpperCase()) ? c.currency.trim().toUpperCase() : null,
+        period: kind === 'regular' && PERIODS.includes(c.period) ? c.period : 'once', kind,
+        condition: str(c.condition, 160) || null,
+        startsMonth: month(c.starts_month), endsMonth: month(c.ends_month),
+        quote, page: pageAt(doc, at)
+      });
+    }
+    const termQuote = raw(costs.term_quote, 600), termMonths = month(costs.term_months);
+    if (termMonths && termQuote && findQuote(doc, termQuote) >= 0) out.term = { months: termMonths, quote: termQuote };
+    return out;
+  }
+
+  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, parseCosts, normalize, cleanDashes };
 });

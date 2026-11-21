@@ -9,9 +9,15 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
-    "models": "node --env-file-if-exists=.env try-ai.js --models"
+    "models": "node --env-file-if-exists=.env try-ai.js --models",
+    "test": "node --test tests/*.test.js",
+    "test:languages": "node --env-file-if-exists=.env tests/languages-ai.js",
+    "test:a11y": "python3 tests/accessibility.py"
   },
   "dependencies": {
     "firebase-admin": "13.10.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.3"
   }
 }
