@@ -8,7 +8,7 @@ const { createApp } = require('./app');
 
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 3210);
-const PUBLIC_FILES = { '/': 'index.html', '/llm-adapter.js': 'llm-adapter.js', '/contract-analysis.js': 'contract-analysis.js' };
+const PUBLIC_FILES = { '/': 'index.html', '/llm-adapter.js': 'llm-adapter.js', '/contract-analysis.js': 'contract-analysis.js', '/cost-meter.js': 'cost-meter.js' };
 const app = createApp(process.env, { port: PORT });
 
 const server = http.createServer(async (req, res) => {

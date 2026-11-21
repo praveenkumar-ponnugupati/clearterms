@@ -1,0 +1,24 @@
+{
+  "code": "US-CA",
+  "name": "California",
+  "parent": "US",
+  "help": [
+    { "name": "California Attorney General: consumer complaint", "url": "https://oag.ca.gov/contact/consumer-complaint-against-business-or-company" }
+  ],
+  "rules": [
+    {
+      "id": "ca-automatic-renewal-law",
+      "topics": ["renewal", "cancel"],
+      "requiresTopics": ["renewal"],
+      "status": "in_force",
+      "note": {
+        "en": "If you live in California: the state's Automatic Renewal Law says that if you signed up online, the business must let you cancel online, for example with a cancel button or link. It must get your clear consent to the renewal terms and remind you at least once a year, and the rules also cover free trials that turn into paid plans.",
+        "es": "Si vive en California: la Ley de Renovación Automática del estado dice que, si se inscribió por internet, la empresa debe permitirle cancelar por internet, por ejemplo con un botón o enlace para cancelar. Debe obtener su consentimiento claro a las condiciones de renovación y recordárselo al menos una vez al año, y las reglas también cubren las pruebas gratis que pasan a ser de pago."
+      },
+      "law": "California Automatic Renewal Law, Business and Professions Code 17600 to 17606, as amended by AB 2863",
+      "source": "https://btlaw.com/en/insights/alerts/2025/california-expands-automatic-renewal-law-new-requirements-now-in-effect",
+      "since": "2025-07-01",
+      "checked": "2026-11-20"
+    }
+  ]
+}

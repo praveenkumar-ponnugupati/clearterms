@@ -1,0 +1,86 @@
+{
+ "desktop": {
+  "keyboard": {
+   "firstTab": {
+    "text": "Skip to main content",
+    "href": "#main-content",
+    "outline": true
+   }
+  },
+  "desktop-home": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "desktop-input": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "desktop-summary": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "desktop-points": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "desktop-ask": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "desktop-text": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "desktop-place-dialog": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "desktop-library": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "pageErrors": []
+ },
+ "phone": {
+  "keyboard": {
+   "firstTab": {
+    "text": "Skip to main content",
+    "href": "#main-content",
+    "outline": true
+   }
+  },
+  "phone-home": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "phone-input": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "phone-summary": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "phone-points": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "phone-ask": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "phone-text": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "phone-place-dialog": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "phone-library": {
+   "violations": [],
+   "smallTargets": []
+  },
+  "pageErrors": []
+ }
+}

@@ -1,0 +1,5 @@
+CONTRATO DE MEMBRESÍA DE GIMNASIO (ejemplo ficticio)
+1. Cuota. El socio pagará 45 dólares al mes, cobrados automáticamente el día 1 de cada mes.
+2. Renovación. La membresía se renueva automáticamente cada mes hasta que el socio la cancele.
+3. Cancelación. Para cancelar, el socio debe enviar un aviso por escrito con al menos 30 días de anticipación. No se aceptan cancelaciones por teléfono.
+4. Recargo. Se cobrará un recargo de 20 dólares por cada pago atrasado más de 10 días.
