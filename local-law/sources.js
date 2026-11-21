@@ -7,8 +7,7 @@
 // When adding a state, add its legislature's official site here first.
 const SOURCES = {
   anywhere: [
-    'law.cornell.edu', // Legal Information Institute, Cornell Law School: U.S. Code, CFR and state law text
-    'openstates.org' // Open States (Plural Policy): state bills, for notes on pending bills
+    'law.cornell.edu' // Legal Information Institute, Cornell Law School: U.S. Code, CFR and state law text
   ],
   US: [
     'govinfo.gov', // U.S. Government Publishing Office: U.S. Code, Federal Register, public laws
