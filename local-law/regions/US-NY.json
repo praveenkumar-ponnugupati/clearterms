@@ -3,13 +3,21 @@
   "name": "New York",
   "parent": "US",
   "help": [
-    { "name": "New York Attorney General: consumer complaint", "url": "https://ag.ny.gov/consumer-frauds/filing-a-consumer-complaint" }
+    {
+      "name": "New York Attorney General: consumer complaint",
+      "url": "https://ag.ny.gov/consumer-frauds/filing-a-consumer-complaint"
+    }
   ],
   "rules": [
     {
       "id": "ny-gbl-527a",
-      "topics": ["renewal", "cancel"],
-      "requiresTopics": ["renewal"],
+      "topics": [
+        "renewal",
+        "cancel"
+      ],
+      "requiresTopics": [
+        "renewal"
+      ],
       "status": "in_force",
       "note": {
         "en": "If you live in New York: state law (General Business Law 527-a) says cancelling an automatic renewal must be as easy as signing up, and you must be able to cancel the same way you signed up, for example online if you joined online.",
@@ -17,7 +25,13 @@
       },
       "law": "New York General Business Law 527-a",
       "source": "https://www.nysenate.gov/legislation/laws/GBS/527-A",
-      "checked": "2026-11-20"
+      "checked": "2026-11-21",
+      "watch": {
+        "openstates": {
+          "jurisdiction": "ny",
+          "query": "automatic renewal"
+        }
+      }
     }
   ]
 }
