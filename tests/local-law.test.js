@@ -24,10 +24,14 @@ test('notes have been checked by a person within the last year', () => {
 });
 
 test('bad region files are refused with a clear message', () => {
-  const ok = { code: 'XX', name: 'Test', rules: [{ id: 'x', topics: ['renewal'], status: 'in_force', note: { en: 'Fine.' }, law: 'L', source: 'https://example.org', checked: '2026-01-01' }] };
+  const ok = { code: 'XX', name: 'Test', rules: [{ id: 'x', topics: ['renewal'], status: 'in_force', note: { en: 'Fine.' }, law: 'L', source: 'https://www.law.cornell.edu/uscode/text/15/8403', checked: '2026-01-01' }] };
   assert.doesNotThrow(() => compileRegion(ok));
-  const broken = (change, message) => assert.throws(() => compileRegion({ ...ok, rules: [{ ...ok.rules[0], ...change }] }), message);
-  broken({ source: 'http://example.org' }, /source must be an https link/);
+  const broken = (change, message, why) => assert.throws(() => compileRegion({ ...ok, rules: [{ ...ok.rules[0], ...change }] }), message, why);
+  broken({ source: 'http://www.law.cornell.edu/uscode/text/15/8403' }, /source must be an https link to an official/);
+  broken({ source: 'https://btlaw.com/en/insights/alerts/2025/california' }, /official or first party/, 'law firm summaries are refused');
+  broken({ source: 'https://www.law.cornell.edu.example.com/x' }, /official or first party/, 'look-alike sites are refused');
+  broken({ watch: { openstates: { jurisdiction: 'California' } } }, /watch must be/);
+  assert.throws(() => compileRegion({ ...ok, help: [{ name: 'Blog', url: 'https://example.com/complain' }] }), /official \.gov site/);
   broken({ topics: ['refunds'] }, /topics must be from/);
   broken({ status: 'maybe' }, /status must be one of/);
   broken({ note: { en: 'You pay — always.' } }, /dashes/);
@@ -66,11 +70,9 @@ test('New York City readers get city, state and federal notes', () => {
   assert.deepEqual(ids, ['nyc-click-to-cancel', 'ny-gbl-527a', 'us-rosca-online-subscriptions']);
 });
 
-test('India: the e-mandate note needs automatic payments in the text', () => {
-  const without = law.notesFor({ region: 'IN', clauses: renews, agreement: 'Pay each month by cash.' }).notes.map(n => n.id);
-  const withAutopay = law.notesFor({ region: 'IN', clauses: renews, agreement: 'Fees are collected by UPI AutoPay.' }).notes.map(n => n.id);
-  assert.deepEqual(without, ['in-dark-patterns']);
-  assert.deepEqual(withAutopay, ['in-rbi-e-mandate', 'in-dark-patterns']);
+test('only the United States and its states are covered', () => {
+  assert.deepEqual([...new Set(law.list().map(r => r.code.slice(0, 2)))], ['US']);
+  assert.equal(law.notesFor({ region: 'IN', clauses: renews }), null);
 });
 
 test('notes come in the reader\'s language when written, otherwise English and say so', () => {
@@ -82,7 +84,7 @@ test('notes come in the reader\'s language when written, otherwise English and s
 });
 
 test('a more specific place can replace a note from above', () => {
-  const rule = (id, extra = {}) => ({ id, topics: ['renewal'], status: 'in_force', note: { en: id }, law: 'L', source: 'https://example.org', checked: '2026-11-01', ...extra });
+  const rule = (id, extra = {}) => ({ id, topics: ['renewal'], status: 'in_force', note: { en: id }, law: 'L', source: 'https://www.law.cornell.edu/uscode/text/15/8403', checked: '2026-11-01', ...extra });
   const custom = createLocalLaw([
     { code: 'AA', name: 'Country', rules: [rule('country-note')] },
     { code: 'AA-BB', name: 'State', parent: 'AA', rules: [rule('state-note', { replaces: 'country-note' })] }
@@ -94,7 +96,7 @@ test('a more specific place can replace a note from above', () => {
 test('the suggested place comes from Vercel location headers', () => {
   assert.equal(law.suggest({ 'x-vercel-ip-country': 'US', 'x-vercel-ip-country-region': 'CA' }), 'US-CA');
   assert.equal(law.suggest({ 'x-vercel-ip-country': 'US', 'x-vercel-ip-country-region': 'TX' }), 'US');
-  assert.equal(law.suggest({ 'x-vercel-ip-country': 'IN', 'x-vercel-ip-country-region': 'MH' }), 'IN');
+  assert.equal(law.suggest({ 'x-vercel-ip-country': 'IN', 'x-vercel-ip-country-region': 'MH' }), null, 'outside the US: no notes');
   assert.equal(law.suggest({}), null);
 });
 
@@ -106,8 +108,19 @@ test('device location names map to the most specific place with notes', () => {
   assert.equal(at({ country: 'US', subdivision: 'US-CA', city: 'Los Angeles' }), 'US-CA');
   assert.equal(at({ country: 'US', subdivision: '', subdivisionName: 'California', city: 'Fresno' }), 'US-CA');
   assert.equal(at({ country: 'US', subdivision: 'US-CT', city: 'Mansfield City' }), 'US');
-  assert.equal(at({ country: 'IN', subdivision: 'IN-MH', city: 'Mumbai' }), 'IN');
+  assert.equal(at({ country: 'IN', subdivision: 'IN-MH', city: 'Mumbai' }), null, 'outside the US: no notes');
   assert.equal(at({ country: 'FR', subdivision: 'FR-IDF', city: 'Paris' }), null);
   assert.equal(at({ country: 'US', subdivision: 'US-CA', city: 'New York' }), 'US-CA', 'a city name never overrides a different state');
   assert.equal(at({}), null);
+});
+
+test('every note cites an official or first party source, and states cite their own legislature', () => {
+  const { isOfficialSource, hostOf } = require('../local-law/sources');
+  for (const region of listed) for (const rule of region.rules) {
+    assert.ok(isOfficialSource(region.code, rule.source), `${region.code} ${rule.id}: ${rule.source}`);
+  }
+  // A state's own legislature site may not be used by another state.
+  assert.equal(isOfficialSource('US-NY', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602'), false);
+  assert.equal(isOfficialSource('US-NY-NYC', 'https://www.nysenate.gov/legislation/laws/GBS/527-A'), true, 'a city may cite its state');
+  assert.equal(hostOf('not a url'), '');
 });

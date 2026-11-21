@@ -1,0 +1,37 @@
+# Monthly check of the laws the local law notes cite (local-law/watch.js).
+# Opens an issue when a cited law, regulation or related state bill changed since a note was checked.
+# Uses only free sources: the eCFR API (no key) and Open States (free key, optional: add a repository
+# secret named OPENSTATES_API_KEY from https://open.pluralpolicy.com). It never edits a note.
+name: Local law watch
+
+on:
+  schedule:
+    - cron: '0 14 1 * *' # 14:00 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check cited laws
+        env:
+          OPENSTATES_API_KEY: ${{ secrets.OPENSTATES_API_KEY }}
+        run: node local-law/watch.js --out law-changes.md
+      - name: Open an issue if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s law-changes.md ]; then
+            gh issue create --title "Local law watch: cited laws changed ($(date -u +%Y-%m))" --body-file law-changes.md
+          else
+            echo "No changes."
+          fi

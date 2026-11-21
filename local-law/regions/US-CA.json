@@ -3,22 +3,36 @@
   "name": "California",
   "parent": "US",
   "help": [
-    { "name": "California Attorney General: consumer complaint", "url": "https://oag.ca.gov/contact/consumer-complaint-against-business-or-company" }
+    {
+      "name": "California Attorney General: consumer complaint",
+      "url": "https://oag.ca.gov/contact/consumer-complaint-against-business-or-company"
+    }
   ],
   "rules": [
     {
       "id": "ca-automatic-renewal-law",
-      "topics": ["renewal", "cancel"],
-      "requiresTopics": ["renewal"],
+      "topics": [
+        "renewal",
+        "cancel"
+      ],
+      "requiresTopics": [
+        "renewal"
+      ],
       "status": "in_force",
       "note": {
-        "en": "If you live in California: the state's Automatic Renewal Law says that if you signed up online, the business must let you cancel online, for example with a cancel button or link. It must get your clear consent to the renewal terms and remind you at least once a year, and the rules also cover free trials that turn into paid plans.",
-        "es": "Si vive en California: la Ley de Renovación Automática del estado dice que, si se inscribió por internet, la empresa debe permitirle cancelar por internet, por ejemplo con un botón o enlace para cancelar. Debe obtener su consentimiento claro a las condiciones de renovación y recordárselo al menos una vez al año, y las reglas también cubren las pruebas gratis que pasan a ser de pago."
+        "en": "If you live in California: the state's Automatic Renewal Law says the business must get your clear consent to the renewal terms before charging you. If you signed up online, it must let you cancel online, at any time. For yearly plans it must send a reminder once a year, and for a free trial or discounted price over 31 days it must remind you before the regular price starts. These newer rules apply to sign ups since July 1, 2025.",
+        "es": "Si vive en California: la Ley de Renovación Automática del estado dice que la empresa debe obtener su consentimiento claro a las condiciones de renovación antes de cobrarle. Si se inscribió por internet, debe permitirle cancelar por internet en cualquier momento. En los planes anuales debe enviarle un recordatorio una vez al año, y en una prueba gratis o un precio rebajado de más de 31 días debe avisarle antes de que empiece el precio normal. Estas reglas nuevas se aplican a las inscripciones desde el 1 de julio de 2025."
       },
-      "law": "California Automatic Renewal Law, Business and Professions Code 17600 to 17606, as amended by AB 2863",
-      "source": "https://btlaw.com/en/insights/alerts/2025/california-expands-automatic-renewal-law-new-requirements-now-in-effect",
+      "law": "California Business and Professions Code 17602 (Automatic Renewal Law), as amended by AB 2863 (Stats. 2024, Ch. 515)",
+      "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602",
       "since": "2025-07-01",
-      "checked": "2026-11-20"
+      "checked": "2026-11-21",
+      "watch": {
+        "openstates": {
+          "jurisdiction": "ca",
+          "query": "automatic renewal"
+        }
+      }
     }
   ]
 }
