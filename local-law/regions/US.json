@@ -2,34 +2,54 @@
   "code": "US",
   "name": "United States",
   "help": [
-    { "name": "Report a business to the FTC", "url": "https://reportfraud.ftc.gov/" },
-    { "name": "Complain about a bank, card, loan or credit report (CFPB)", "url": "https://www.consumerfinance.gov/complaint/" }
+    {
+      "name": "Report a business to the FTC",
+      "url": "https://reportfraud.ftc.gov/"
+    },
+    {
+      "name": "Complain about a bank, card, loan or credit report (CFPB)",
+      "url": "https://www.consumerfinance.gov/complaint/"
+    }
   ],
   "rules": [
     {
       "id": "us-rosca-online-subscriptions",
-      "topics": ["renewal", "cancel"],
-      "requiresTopics": ["renewal"],
+      "topics": [
+        "renewal",
+        "cancel"
+      ],
+      "requiresTopics": [
+        "renewal"
+      ],
       "status": "in_force",
       "note": {
         "en": "US federal law (ROSCA) says that for subscriptions sold online, the seller must clearly explain the key terms before taking your billing details, get your clear consent before charging you, and give you a simple way to stop the recurring charges.",
         "es": "La ley federal de EE. UU. (ROSCA) dice que, en las suscripciones vendidas por internet, el vendedor debe explicar claramente los términos clave antes de pedir sus datos de pago, obtener su consentimiento claro antes de cobrarle y darle una forma sencilla de detener los cargos recurrentes."
       },
-      "law": "Restore Online Shoppers' Confidence Act, 15 U.S.C. 8403",
+      "law": "Restore Online Shoppers' Confidence Act, 15 U.S.C. 8403 (Pub. L. 111-345)",
       "source": "https://www.law.cornell.edu/uscode/text/15/8403",
       "since": "2010-12-29",
-      "checked": "2026-11-20"
+      "checked": "2026-11-21"
     },
     {
       "id": "us-ftc-click-to-cancel",
-      "topics": ["renewal", "cancel"],
+      "topics": [
+        "renewal",
+        "cancel"
+      ],
       "status": "vacated",
       "note": {
-        "en": "Kept for the record and never shown: the FTC's 2024 Click to Cancel rule was struck down by the Eighth Circuit in July 2025 before it took effect. The FTC restarted rulemaking in March 2026; no new rule yet."
+        "en": "Kept for the record and never shown: the FTC published its Click to Cancel amendments to the Negative Option Rule on November 15, 2024 (89 FR 90476). A federal appeals court vacated them in July 2025, and the electronic Code of Federal Regulations shows the added sections removed as of February 12, 2026."
       },
-      "law": "FTC Negative Option Rule amendments (Click to Cancel), vacated",
-      "source": "https://gibsondunn.com/ftc-restarts-negative-option-rulemaking-after-eighth-circuit-vacatur-enforcement-under-rosca-continues/",
-      "checked": "2026-11-20"
+      "law": "FTC Negative Option Rule amendments, 16 CFR Part 425 (89 FR 90476), vacated",
+      "source": "https://www.govinfo.gov/app/details/FR-2024-11-15/2024-25534",
+      "checked": "2026-11-21",
+      "watch": {
+        "ecfr": {
+          "title": 16,
+          "part": "425"
+        }
+      }
     }
   ]
 }

@@ -4,6 +4,5 @@ module.exports = [
   require('./US.json'),
   require('./US-CA.json'),
   require('./US-NY.json'),
-  require('./US-NY-NYC.json'),
-  require('./IN.json')
+  require('./US-NY-NYC.json')
 ];

@@ -1,12 +1,13 @@
 // Local law notes: short, sourced facts about consumer law where the reader lives, attached to a review.
 //
 // How it scales: every place (country, state, city) is one JSON file in ./regions, named by its code
-// (ISO 3166: "US", "IN", "US-CA"; cities add a part: "US-NY-NYC"). A place lists its parent, so a
+// (ISO 3166: "US", "US-CA", "US-TX"; cities add a part: "US-NY-NYC"). ClearTerms covers the United States: federal notes in US.json, then one file per state or city. A place lists its parent, so a
 // reader in New York City gets the city's notes, then New York State's, then the US's.
 // Notes are written and checked by people, never by the AI, and each one names its law and source.
 // The AI review only decides which topics the agreement has (renewal, cancel, costs, ...);
 // this module then picks the notes for those topics. See ./README.md to add a place.
 const REGION_FILES = require('./regions');
+const { isOfficialSource, isOfficialHelp, allowedSources } = require('./sources');
 
 const TOPICS = ['must_do', 'costs', 'renewal', 'cancel', 'deadlines', 'data', 'rights'];
 const STATUSES = ['in_force', 'pending', 'vacated']; // only "in_force" notes are shown
@@ -25,7 +26,7 @@ function compileRegion(region) {
   check(region.parent === undefined || CODE.test(region.parent), where, 'parent must be a region code');
   check(region.cities === undefined || (Array.isArray(region.cities) && region.cities.every(c => typeof c === 'string' && c.trim())), where, 'cities must be a list of city or area names');
   const help = region.help || [];
-  for (const h of help) check(h && h.name && /^https:\/\//.test(h.url), where, 'each help link needs a name and an https url');
+  for (const h of help) check(h && h.name && isOfficialHelp(h.url), where, 'each help link needs a name and an https link to an official .gov site');
   const ids = new Set();
   const rules = (region.rules || []).map(rule => {
     const at = `${where} rule ${rule && rule.id}`;
@@ -38,7 +39,9 @@ function compileRegion(region) {
     check(rule.note && typeof rule.note.en === 'string' && rule.note.en, at, 'note.en is required');
     for (const [lang, text] of Object.entries(rule.note)) check(!DASHES.test(text), at, `note.${lang} must not use dashes as punctuation`);
     check(typeof rule.law === 'string' && rule.law, at, 'law (the name of the law or rule) is required');
-    check(/^https:\/\//.test(rule.source || ''), at, 'source must be an https link');
+    check(isOfficialSource(region.code, rule.source || ''), at, `source must be an https link to an official or first party site for this place: ${allowedSources(region.code).join(', ')} (see local-law/sources.js)`);
+    const w = rule.watch;
+    check(w === undefined || (w && typeof w === 'object' && (!w.openstates || (/^[a-z]{2}$/.test(w.openstates.jurisdiction) && typeof w.openstates.query === 'string' && w.openstates.query)) && (!w.ecfr || (Number.isInteger(w.ecfr.title) && /^[\w.]+$/.test(String(w.ecfr.part))))), at, 'watch must be { openstates: { jurisdiction: "ca", query: "..." } } and/or { ecfr: { title: 16, part: "425" } }');
     check(/^\d{4}-\d{2}-\d{2}$/.test(rule.checked || ''), at, 'checked must be the date a person last checked it (YYYY-MM-DD)');
     check(rule.since === undefined || /^\d{4}-\d{2}-\d{2}$/.test(rule.since), at, 'since must be YYYY-MM-DD');
     let textAny = null;

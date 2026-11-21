@@ -30,13 +30,13 @@
       ],
       "status": "in_force",
       "note": {
-        "en": "If you live in New York City: the city also has its own click to cancel rule for subscriptions, in effect since October 1, 2026.",
-        "es": "Si vive en la ciudad de Nueva York: la ciudad también tiene su propia regla de cancelar con un clic para suscripciones, vigente desde el 1 de octubre de 2026."
+        "en": "If you live in New York City: a city rule says a business must let you cancel a subscription at any time, in a way that is as easy as signing up and through the same channel, for example online if you joined online. If you signed up in person, it must also offer a way to cancel online. It has been in effect since October 1, 2026.",
+        "es": "Si vive en la ciudad de Nueva York: una regla de la ciudad dice que la empresa debe permitirle cancelar una suscripción en cualquier momento, de una forma tan fácil como inscribirse y por el mismo medio, por ejemplo por internet si se inscribió por internet. Si se inscribió en persona, también debe ofrecer una forma de cancelar por internet. Está vigente desde el 1 de octubre de 2026."
       },
-      "law": "New York City click to cancel rule (Department of Consumer and Worker Protection)",
-      "source": "https://www.insideprivacy.com/advertising-marketing/new-york-city-adopts-click-to-cancel-rule/",
+      "law": "Rules of the City of New York, Title 6, Section 5-110.1 (Department of Consumer and Worker Protection, Cancellation of Subscriptions)",
+      "source": "https://rules.cityofnewyork.us/rule/cancellation-of-subscriptions/",
       "since": "2026-10-01",
-      "checked": "2026-11-20"
+      "checked": "2026-11-21"
     }
   ]
 }
