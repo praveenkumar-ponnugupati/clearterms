@@ -9,3 +9,4 @@ test-agreements/
 try-ai.js
 start.ps1
 *.md
+tests/

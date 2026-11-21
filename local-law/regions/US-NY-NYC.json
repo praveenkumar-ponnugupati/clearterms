@@ -1,0 +1,42 @@
+{
+  "code": "US-NY-NYC",
+  "name": "New York City",
+  "parent": "US-NY",
+  "cities": [
+    "New York City",
+    "New York",
+    "Manhattan",
+    "Brooklyn",
+    "Queens",
+    "The Bronx",
+    "Bronx",
+    "Staten Island"
+  ],
+  "help": [
+    {
+      "name": "NYC Department of Consumer and Worker Protection: file a complaint",
+      "url": "https://www.nyc.gov/site/dca/consumers/file-complaint.page"
+    }
+  ],
+  "rules": [
+    {
+      "id": "nyc-click-to-cancel",
+      "topics": [
+        "renewal",
+        "cancel"
+      ],
+      "requiresTopics": [
+        "renewal"
+      ],
+      "status": "in_force",
+      "note": {
+        "en": "If you live in New York City: the city also has its own click to cancel rule for subscriptions, in effect since October 1, 2026.",
+        "es": "Si vive en la ciudad de Nueva York: la ciudad también tiene su propia regla de cancelar con un clic para suscripciones, vigente desde el 1 de octubre de 2026."
+      },
+      "law": "New York City click to cancel rule (Department of Consumer and Worker Protection)",
+      "source": "https://www.insideprivacy.com/advertising-marketing/new-york-city-adopts-click-to-cancel-rule/",
+      "since": "2026-10-01",
+      "checked": "2026-11-20"
+    }
+  ]
+}

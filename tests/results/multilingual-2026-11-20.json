@@ -1,0 +1,243 @@
+{
+ "date": "2026-11-20",
+ "note": "Real Gemini run on the made-up samples in tests/samples. Every finding quote was verified in the original text.",
+ "results": {
+  "bn": {
+   "language": "Bengali",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "এই চুক্তির অধীনে আপনি প্রতি মাসে ৫০০ টাকা ফি প্রদান করে সেবা নিচ্ছেন, যা স্বয়ংক্রিয়ভাবে নবায়িত হবে। মেয়াদ শেষ হওয়ার আগে চুক্তি বাতিল করলে ২,০০০ টাকা জরিমানা এবং বিল দেরিতে পরিশোধ করলে ১০০ টাকা অতিরিক্ত ফি লাগবে।",
+   "titles": [
+    "চুক্তি বাতিলের শর্ত ও জরিমানা",
+    "স্বয়ংক্রিয় নবায়ন",
+    "বিলম্ব পরিশোধের জন্য অতিরিক্ত ফি",
+    "মাসিক ফি ও বিল পরিশোধের তারিখ"
+   ],
+   "chatAnswer": "চুক্তি অনুযায়ী, মেয়াদ পূর্ণ হওয়ার আগে সংযোগ বাতিল করলে আপনাকে ২,০০০ টাকা জরিমানা দিতে হবে। \n\nচুক্তির ৩ নম্বর ধারা, যা “বাতিলকরণ” শিরোনামের অধীনে রয়েছে, সেখানে বলা হয়েছে: “মেয়াদের আগে বাতিল করলে ২,০০০ টাকা জরিমানা দিতে হবে।”\n\nএর সহজ অর্থ হলো, আপনি যদি ৩০ দিনের নোটিশ দেওয়ার নিয়ম না মেনে বা চুক্তির মেয়াদ শেষ হওয়ার আগে এটি বাতিল করেন, তবে আপনাকে এই অতিরিক্ত টাকা দিতে হবে। এর মানে বাস্তবে আপনার জন্য কী হবে বা এটি আইনসম্মত কি না, তা এই চুক্তি থেকে বলা সম্ভব নয়। \n\nআপনি এই প্রশ্নটি অন্য পক্ষকে করতে পারেন: \"মেয়াদের আগে বাতিল করার জরিমানা এড়ানোর কোনো উপায় আছে কি?\"\n\n*এটি কোনো আইনি পরামর্শ নয়, কেবল চুক্তি অনুযায়ী প্রাপ্ত তথ্য।*"
+  },
+  "es": {
+   "language": "Spanish",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "Usted se compromete a pagar una cuota de 45 dólares mensuales con cobro automático el día 1 de cada mes. La membresía se renueva automáticamente cada mes hasta que usted envíe un aviso de cancelación por escrito con 30 días de anticipación.",
+   "titles": [
+    "Requisitos y aviso previo para cancelar",
+    "Renovación automática mensual",
+    "Multa de 20 dólares por pago atrasado",
+    "Cuota mensual de 45 dólares"
+   ],
+   "chatAnswer": "No, usted no puede cancelar por teléfono.\n\n**Lo que dice el texto:**\nEn la sección «3. Cancelación», el contrato establece exactamente: «No se aceptan cancelaciones por teléfono.» Además, señala que «el socio debe enviar un aviso por escrito con al menos 30 días de anticipación.»\n\n**Lo que significa en la práctica:**\nSi usted llama al gimnasio para cancelar su cuenta, ellos no procesarán su solicitud por esa vía. Para que la cancelación sea válida, usted deberá redactar y enviar una notificación escrita respetando el plazo de 30 días antes de su siguiente cobro.\n\n**Pregunta neutral que puede hacer:**\nUsted puede hacerle esta pregunta al gimnasio: «¿A qué dirección postal o correo electrónico debo enviar mi aviso de cancelación por escrito?»"
+  },
+  "fr": {
+   "language": "French",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "Ce contrat vous engage pour au moins 12 mois au tarif de 34,99 € par mois. Si vous arrêtez l'abonnement plus tôt, vous devrez payer les mois restants et restituer la box sous 15 jours sous peine d'une pénalité de 150 €.",
+   "titles": [
+    "Paiement intégral des mensualités en cas de résiliation anticipée",
+    "Engagement initial de 12 mois puis renouvellement automatique",
+    "Restitution du matériel sous 15 jours sous peine de pénalité",
+    "Prix mensuel de 34,99 € prélevé le 1er du mois"
+   ],
+   "chatAnswer": "Voici ce que dit le texte à ce sujet :\n\n**Ce que dit le texte**\nSous la rubrique « Article 3 – Résiliation », le texte indique que résilier votre contrat avant la fin de la période minimale « entraîne le paiement des mensualités restantes ». L'« Article 2 – Durée » précise que cette période minimale est une durée « minimale de 12 mois ».\n\n**Ce que cela signifie en pratique**\nSi vous décidez de résilier avant d'avoir accompli les 12 premiers mois d'abonnement, vous devrez payer en une fois (ou régler) l'ensemble des mois qui restaient à courir jusqu'à la fin de cette première année.\n\n**Exemple de question neutre à poser au fournisseur**\nVous pourriez leur demander : « Quel serait le montant exact à régler si je devais résilier au bout du sixième mois ? »\n\n*Ceci est une information explicative et non un conseil juridique.*"
+  },
+  "gu": {
+   "language": "Gujarati",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "આ કરાર મુજબ ભાડૂઆતે દર મહિને સમયસર ભાડું આપવું પડશે, ડિપોઝિટ જમા કરાવવી પડશે અને ઘર ખાલી કરવા માટે નોટિસ આપવી પડશે.",
+   "titles": [
+    "દર મહિને ભાડું ચૂકવવું",
+    "મોડા ભાડા પર દંડ",
+    "ઘર ખાલી કરવાની નોટિસ",
+    "ડિપોઝિટ પરત મળવાનો સમય"
+   ],
+   "chatAnswer": "**લખાણમાં શું કહેવામાં આવ્યું છે:**\nકરાર મુજબ, મકાન ખાલી કર્યા પછી 60 દિવસની અંદર ડિપોઝિટ પરત કરવામાં આવશે.\nકરારમાંથી ચોક્કસ વાક્ય: \"જે મકાન ખાલી કર્યા પછી 60 દિવસમાં પરત કરવામાં આવશે.\" (આ માહિતી \"2. ડિપોઝિટ\" શીર્ષક હેઠળ લખેલી છે).\n\n**વ્યવહારમાં આનો અર્થ શું થઈ શકે:**\nઆનો અર્થ એ છે કે તમે જે દિવસે ઘર ખાલી કરીને ચાવી સોંપશો, તે જ દિવસે તમને તરત પૈસા પાછા નહીં મળે. મકાનમાલિક પાસે પૈસા પાછા આપવા માટે 60 દિવસ (લગભગ 2 મહિના) સુધીનો સમય રહેશે.\n\n**તમે સામેના પક્ષને પૂછી શકો તેવો એક તટસ્થ પ્રશ્ન:**\n\"ઘર ખાલી કરતી વખતે ડિપોઝિટ પરત મેળવવાની પ્રક્રિયા શું રહેશે અને 60 દિવસની ગણતરી કઈ તારીખથી શરૂ થશે?\""
+  },
+  "ht": {
+   "language": "Haitian Creole",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "Ou ap dakò peye 35 dola pa mwa ak prelevman otomatik sou kat ou chak 1ye nan mwa a, epi kontra a ap renouvle otomatikman chak mwa. Pou anile san peye yon penalite 150 dola, ou dwe rete pandan omwen 12 mwa epi voye yon preaviz 30 jou anvan nan yon lèt ekri.",
+   "titles": [
+    "Penalite 150 dola ak preaviz 30 jou pou anile",
+    "Peman otomatik 35 dola chak mwa",
+    "Renouvèlman otomatik chak mwa",
+    "Pataje enfòmasyon pèsonèl ak patnè piblisite"
+   ],
+   "chatAnswer": "**Sa tèks la di:**\nW ap peye yon penalite 150 dola. Nan seksyon \"3. Anilasyon\", tèks la di presizeman: \"Si ou anile anvan 12 mwa, w ap peye yon penalite 150 dola.\"\n\n**Kisa sa ka vle di nan pratik:**\nSi ou deside sispann sèvis la anvan ou konplete 12 mwa abònman, konpayi an ap mande w peye 150 dola anplis kòm yon penalite paske ou pa t ret tann 12 mwa yo fini.\n\n**Yon kesyon nèt ou ka poze lòt pati a:**\n\"Kouman presiziman penalite 150 dola a ap retire sou kont mwen si mwen anile anvan 12 mwa yo fini?\"\n\n*Nòt: Sa se sèlman yon eksplikasyon enfòmatif sou tèks ou te pataje a, se pa yon konsèy legal.*"
+  },
+  "kn": {
+   "language": "Kannada",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "ನೀವು ವಾರ್ಷಿಕ ಶುಲ್ಕ, ಬಡ್ಡಿ, ಮತ್ತು ತಡ ಶುಲ್ಕಗಳನ್ನು ಪಾವತಿಸಲು ಒಪ್ಪಿಕೊಳ್ಳುತ್ತೀರಿ. ವಿವಾದಗಳು ಬೆಂಗಳೂರಿನ ನ್ಯಾಯಾಲಯದಲ್ಲಿ ಮಾತ್ರ ಇತ್ಯರ್ಥಗೊಳ್ಳುತ್ತವೆ.",
+   "titles": [
+    "ಅಧಿಕ ಬಡ್ಡಿ ದರ",
+    "ವಾರ್ಷಿಕ ಶುಲ್ಕ",
+    "ತಡ ಪಾವತಿ ಶುಲ್ಕ",
+    "ನ್ಯಾಯಾಲಯದ ವ್ಯಾಪ್ತಿ"
+   ],
+   "chatAnswer": "ಒಪ್ಪಂದದ ಪ್ರಕಾರ, \"ನಿಗದಿತ ದಿನಾಂಕದ ನಂತರ ಪಾವತಿಸಿದರೆ ₹600 ತಡ ಶುಲ್ಕ ವಿಧಿಸಲಾಗುತ್ತದೆ\" ಎಂದು \"3. ತಡ ಪಾವತಿ\" ಅಡಿಯಲ್ಲಿ ತಿಳಿಸಲಾಗಿದೆ. \n\nಇದರರ್ಥ ನೀವು ಬಿಲ್ ಕಟ್ಟಲುಕೊಟ್ಟ ಕೊನೆಯ ದಿನಾಂಕದ ನಂತರ ಹಣ ಪಾವತಿಸಿದರೆ, ನಿಮ್ಮ ಖಾತೆಗೆ ₹600 ರೂ.ಗಳ ತಡ ಶುಲ್ಕ ಸೇರಿಕೊಳ್ಳುತ್ತದೆ. \n\nಇದು ಮಾಹಿತಿ ಮಾತ್ರ, ಕಾನೂನು ಸಲಹೆಯಲ್ಲ. \n\nನೀವು ಇನ್ನೊಂದು ಪಕ್ಷದವರನ್ನು ಈ ತಟಸ್ಥ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಬಹುದು: \"ನಿಗದಿತ ದಿನಾಂಕದಂದು ಪಾವತಿ ತಲುಪದಿದ್ದರೆ, ಈ ₹600 ತಡ ಶುಲ್ಕವನ್ನು ಪ್ರತಿ ತಿಂಗಳು ವಿಧಿಸಲಾಗುತ್ತದೆಯೇ?\""
+  },
+  "ml": {
+   "language": "Malayalam",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "ഇൻഷുറൻസ് പോളിസി പ്രകാരം പ്രതിമാസ പ്രീമിയം അടയ്ക്കുന്നതും, പോളിസി സ്വയമേവ പുതുക്കപ്പെടുന്നതും സംബന്ധിച്ച കരാർ.",
+   "titles": [
+    "പ്രതിമാസ പ്രീമിയം",
+    "ക്ലെയിം അറിയിക്കാനുള്ള സമയം",
+    "സ്വയമേവ പുതുക്കൽ",
+    "നിലവിലുള്ള രോഗങ്ങൾക്കുള്ള ഒഴിവാക്കലുകൾ"
+   ],
+   "chatAnswer": "ആശുപത്രിയിൽ പ്രവേശിച്ച് 7 ദിവസത്തിനകം ക്ലെയിം അറിയിക്കണം.\n\n\"ക്ലെയിം. ആശുപത്രിയിൽ പ്രവേശിച്ച് 7 ദിവസത്തിനകം ക്ലെയിം അറിയിക്കണം, അല്ലെങ്കിൽ ക്ലെയിം നിരസിക്കപ്പെടാം.\" എന്ന വാചകം പ്രകാരം, ആശുപത്രിയിൽ പ്രവേശിച്ചതിന് ശേഷമുള്ള 7 ദിവസത്തിനുള്ളിൽ ക്ലെയിം അറിയിക്കണമെന്നാണ് ഇതിലൂടെ അർത്ഥമാക്കുന്നത്. എന്നാൽ പ്രായോഗികമായി ഇത് എങ്ങനെ നടപ്പാക്കുമെന്നോ എന്തൊക്കെ സാഹചര്യങ്ങൾ ഇതിൽ ബാധകമാക്കുമെന്നോ കരാറിൽ വ്യക്തമാക്കിയിട്ടില്ല. \n\nഈ വിവരങ്ങൾ കരാറിൽ നിന്നുള്ളതാണ്, ഇത് നിയമോപദേശമല്ല. \n\nനിങ്ങൾക്ക് ചോദിക്കാവുന്ന ഒരു ചോദ്യം: \n\"ആശുപത്രിയിൽ പ്രവേശിച്ച് 7 ദിവസത്തിനകം ക്ലെയിം അറിയിക്കാൻ കഴിഞ്ഞില്ലെങ്കിൽ, എന്തെങ്കിലും പ്രത്യേക ഇളവുകൾ ഉണ്ടാകുമോ?\""
+  },
+  "mr": {
+   "language": "Marathi",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "आपण २४% वार्षिक व्याजदराने कर्ज घेत आहात आणि दरमहा ५ तारखेपर्यंत हप्ता भगांवा लागेल.",
+   "titles": [
+    "वार्षिक २४% व्याजदर",
+    "दरमहा हप्ता भरणे",
+    "विलंब शुल्क",
+    "मुदतपूर्व परतफेड शुल्क"
+   ],
+   "chatAnswer": "आपण विचारलेल्या प्रश्नाचे उत्तर खालीलप्रमाणे आहे:\n\nकरारानुसार, हप्ता उशिरा भरल्यास \"प्रत्येक वेळी ₹५०० विलंब शुल्क आकारले जाईल.\" (हे \"३. विलंब शुल्क\" या शीर्षकाखाली दिले आहे.)\n\nप्रत्यक्षात याचा अर्थ असा होतो की, दरमहा ठरलेल्या तारखेनंतर हप्ता दिल्यास तुम्हाला प्रत्येक विलंबासाठी ५०० रुपये अतिरिक्त दंडाची रक्कम भरावी लागेल.\n\nदुसऱ्या पक्षाला विचारण्यासाठी एक तटस्थ प्रश्न: \n\"हप्ता भरण्यासाठी काही दिवसांचा सवलतीचा काळ (Grace Period) मिळतो का?\"\n\n*(टीप: ही माहिती आहे, कायदेशीर सल्ला नाही.)*"
+  },
+  "pa": {
+   "language": "Punjabi",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "ਤੁਸੀਂ 12 ਮਹੀਨਿਆਂ ਲਈ ਹਰ ਮਹੀਨੇ ਕਿਸ਼ਤ ਦੇਣ, 18% ਸਾਲਾਨਾ ਵਿਆਜ ਦੇਣ ਅਤੇ ਸਮੇਂ ਸਿਰ ਭੁਗਤਾਨ ਨਾ ਕਰਨ 'ਤੇ ਫੀਸ ਅਤੇ ਫੋਨ ਜ਼ਬਤ ਹੋਣ ਦੇ ਜੋਖਮ ਲਈ ਸਹਿਮਤ ਹੋ ਰਹੇ ਹੋ।",
+   "titles": [
+    "ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤ ਭੁਗਤਾਨ",
+    "ਸਾਲਾਨਾ ਵਿਆਜ ਦਰ",
+    "ਦੇਰੀ ਫੀਸ",
+    "ਫੋਨ ਲਾਕ ਕਰਨਾ"
+   ],
+   "chatAnswer": "ਸਮਝੌਤੇ ਦੇ ਮੁਤਾਬਕ, ਕਿਸ਼ਤ ਦੇਰ ਨਾਲ ਭਰਨ 'ਤੇ ₹300 ਦੇਰੀ ਫੀਸ ਲੱਗੇਗੀ।\n\nਇਹ ਗੱਲ ਸਿਰਲੇਖ \"3. ਦੇਰੀ ਫੀਸ।\" ਦੇ ਹੇਠਾਂ ਲਿਖੀ ਹੈ: \"ਕਿਸ਼ਤ ਦੇਰ ਨਾਲ ਭਰਨ 'ਤੇ ₹300 ਦੇਰੀ ਫੀਸ ਲੱਗੇਗੀ।\" ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜੇਕਰ ਤੁਸੀਂ ਸਮੇਂ 'ਤੇ ਕਿਸ਼ਤ ਨਹੀਂ ਭਰਦੇ, ਤਾਂ ਤੁਹਾਨੂੰ ₹300 ਵਾਧੂ ਦੇਣੇ ਪੈਣਗੇ।\n\nਤੁਸੀਂ ਦੂਜੀ ਧਿਰ ਨੂੰ ਇਹ ਸਵਾਲ ਪੁੱਛ ਸਕਦੇ ਹੋ: \n\"ਕੀ ਇਹ ਦੇਰੀ ਫੀਸ ਹਰ ਉਸ ਮਹੀਨੇ ਲਈ ਵੱਖਰੀ ਲੱਗੇਗੀ ਜਿਸ ਮਹੀਨੇ ਕਿਸ਼ਤ ਦੇਰ ਨਾਲ ਭਰੀ ਜਾਵੇ?\"\n\n(ਇਹ ਜਾਣਕਾਰੀ ਹੈ, ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ।)"
+  },
+  "pt": {
+   "language": "Portuguese",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "Você concorda com uma assinatura mensal cobrada e renovada automaticamente no cartão de crédito. A empresa pode aumentar o preço avisando com 7 dias de antecedência e não faz reembolso se você cancelar no meio do mês.",
+   "titles": [
+    "Aumento de preço com apenas 7 dias de aviso",
+    "Cancelamento sem devolução proporcional do valor",
+    "Renovação automática mensal",
+    "Valor mensal cobrado diretamente no cartão"
+   ],
+   "chatAnswer": "**O que o texto diz:**\nNão. O contrato informa que não há devolução de valor proporcional. Na seção \"4. Cancelamento\", está escrito exatamente que o processo é feito `\"sem reembolso proporcional\"`. A mesma cláusula também diz que `\"O cancelamento só tem efeito no fim do ciclo de cobrança\"`.\n\n**O que isso significa na prática:**\nSe você cancelar a assinatura no meio do mês, você não receberá de volta o dinheiro equivalente aos dias que faltam para o mês acabar. O cancelamento valerá apenas para a próxima cobrança.\n\n**Pergunta neutra para fazer à outra parte:**\n\"Se eu pedir o cancelamento hoje, até qual data exata poderei continuar usando o serviço?\""
+  },
+  "ru": {
+   "language": "Russian",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "Вы соглашаетесь на ежемесячную абонентскую плату 790 рублей с автосписанием и автопродлением договора. Для расторжения требуется предупредить за 30 дней в офисе, а за досрочное расторжение установлен штраф.",
+   "titles": [
+    "Штраф 3000 рублей и отказ за 30 дней",
+    "Ежемесячная плата и автоматическое списание",
+    "Передача данных партнерам для рекламы",
+    "Автоматическое продление каждый месяц"
+   ],
+   "chatAnswer": "За досрочное расторжение договора предусмотрен штраф в размере **3000 рублей**.\n\n**Что написано в документе:**\nВ пункте **«3. Расторжение»** указано: «Досрочное расторжение влечет штраф 3000 рублей.»\n\n**Что это может означать на практике:**\nЕсли вы решите расторгнуть договор раньше срока или без подачи письменного заявления за 30 дней, оператор затребует с вас уплату 3000 рублей.\n\n**Нейтральный вопрос, который вы можете задать оператору:**\n«Уточните, пожалуйста, в каких именно случаях расторжение договора будет считаться досрочным и влечь за собой штраф?»\n\n*Эта информация подготовлена для ознакомления и не является юридической консультацией.*"
+  },
+  "ta": {
+   "language": "Tamil",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "நீங்கள் ஒவ்வொரு மாதமும் கட்டணம் செலுத்த வேண்டும், அதை நீங்களே ரத்து செய்யும் வரை இது தொடரும்.",
+   "titles": [
+    "மாதாந்திர கட்டணம் மற்றும் தானியங்கு பிடித்தம்",
+    "தானியங்கி புதுப்பித்தல்",
+    "ரத்து செய்யும் முறை மற்றும் அறிவிப்பு காலம்",
+    "காயங்களுக்கு பொறுப்பு இல்லை"
+   ],
+   "chatAnswer": "இல்லை, தொலைபேசி மூலம் ரத்து செய்ய முடியாது.\n\n**ஒப்பந்தத்தில் உள்ளவை:**\n\"3. ரத்து செய்தல்\" என்ற தலைப்பின் கீழ், **\"தொலைபேசி மூலம் ரத்து செய்ய முடியாது.\"** என்று தெளிவாகக் கூறப்பட்டுள்ளது. மேலும் அதே பிரிவில், **\"ரத்து செய்ய குறைந்தது 30 நாட்களுக்கு முன்பே எழுத்துப்பூர்வ அறிவிப்பு அனுப்ப வேண்டும்.\"** என்று குறிப்பிடப்பட்டுள்ளது.\n\n**இதன் நடைமுறைப் பொருள்:**\nநீங்கள் உங்கள் உறுப்பினர் பதிவை ரத்து செய்ய விரும்பினால், போன் செய்து சொன்னால் அதை ஏற்றுக்கொள்ள மாட்டார்கள். நீங்கள் 30 நாட்களுக்கு முன்பே அதை எழுத்துப்பூர்வமாக (எடுத்துக்காட்டாகக் கடிதம் அல்லது மின்னஞ்சல் மூலம்) அவர்களுக்குத் தெரிவிக்க வேண்டும்.\n\n**நீங்கள் அவர்களிடம் கேட்கக்கூடிய ஒரு கேள்வி:**\n\"எழுத்துப்பூர்வ ரத்து அறிவிப்பை மின்னஞ்சல் மூலம் அனுப்பலாமா அல்லது நேரில் வந்து கடிதமாகத் தர வேண்டுமா?\""
+  },
+  "te": {
+   "language": "Telugu",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "ఈ ఒప్పందం ప్రకారం మీరు నెలకు ₹799 చెల్లించాలి మరియు 12 నెలల లోపు రద్దు చేస్తే ₹3,000 జరిమానా వర్తిస్తుంది. అలాగే పరికరాలను సమయానికి తిరిగి ఇవ్వకపోతే అదనపు ఛార్జీలు పడతాయి.",
+   "titles": [
+    "ముందస్తు రద్దు జరిమానా",
+    "నెలవారీ రుసుము మరియు ఆటోమేటిక్ చెల్లింపు",
+    "రౌటర్ వాపసు గడువు",
+    "ఆటోమేటిక్ పొడిగింపు"
+   ],
+   "chatAnswer": "రౌటర్ తిరిగి ఇవ్వకపోతే ₹2,500 చెల్లించాల్సి ఉంటుంది.\n\n**ఒప్పందంలో ఉన్న ఖచ్చితమైన వాక్యం:**\n\"4. పరికరాలు\" అనే భాగంలో ఈ విధంగా ఉంది:\n> \"రౌటర్‌ను 15 రోజుల్లోగా తిరిగి ఇవ్వకపోతే ₹2,500 వసూలు చేయబడుతుంది.\"\n\n**టెక్స్ట్ స్పష్టంగా చెబుతున్నది:**\nరౌటర్‌ను 15 రోజుల లోపు తిరిగి ఇవ్వకపోతే కంపెనీ ₹2,500 రుసుము వసూలు చేస్తుంది.\n\n**ఆచరణలో దీని అర్థం:**\nమీరు సర్వీస్ రద్దు చేసుకున్న తర్వాత 15 రోజుల వ్యవధిలో రౌటర్‌ను కంపెనీకి అప్పగించకపోతే, మీ ఖాతా నుండి లేదా బిల్లులో ₹2,500 అదనంగా ఛార్జ్ చేసే అవకాశం ఉంది.\n\n**అవతలి పక్షాన్ని అడగడానికి ఒక సాధారణ ప్రశ్న:**\n\"రౌటర్‌ను ఏ చిరునామాలో లేదా ఏ పద్ధతిలో (స్వయంగా లేదా కొరియర్ ద్వారా) తిరిగి ఇవ్వాలి?\""
+  },
+  "ur": {
+   "language": "Urdu",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "یہ ایک فرضی کرایہ داری کا معاہدہ ہے جس کے تحت آپ کو ہر مہینے وقت پر کرایہ دینا ہوگا، زرِ ضمانت جمع کرانا ہوگا، اور مکان خالی کرنے سے تین ماہ پہلے نوٹس دینا ہوگا۔",
+   "titles": [
+    "تاخیر سے کرایہ دینے پر جرمانہ",
+    "مکان خالی کرنے کی پیشگی اطلاع",
+    "زرِ ضمانت کی واپسی میں تاخیر",
+    "ماہانہ کرایہ کی ادائیگی کی آخری تاریخ"
+   ],
+   "chatAnswer": "معاہدے کے متن کے مطابق، زرِ ضمانت \"مکان خالی کرنے کے 90 دن بعد واپس کیا جائے گا\" (جیسا کہ شق \"2. زرِ ضمانت\" میں لکھا ہے)۔\n\nاس کا مطلب یہ ہے کہ جب آپ مکان خالی کر دیں گے، تو اس کے پورے نوے (90) دن گزرنے کے بعد آپ کو یہ رقم واپس ملے گی۔\n\nآپ فریقِ مقابل سے یہ سوال پوچھ سکتے ہیں:\n\"کیا زرِ ضمانت کی واپسی کے لیے کوئی خاص طریقہ یا بینک اکاؤنٹ کی تفصیلات درکار ہوں گی؟\"\n\nیہ معلومات ہیں، قانونی مشورہ نہیں۔"
+  },
+  "zh-Hant": {
+   "language": "Traditional Chinese",
+   "model": "gemini-3.5-flash-lite",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "您同意每月支付新台幣699元自動扣款，合約到期後會自動續約一年，提前解約需付違約金新台幣5,000元，且個人資料會提供給合作廠商行銷使用。",
+   "titles": [
+    "提前解約違約金",
+    "合約自動續約",
+    "每月自動扣款費用",
+    "個人資料提供給合作廠商"
+   ],
+   "chatAnswer": "您好，根據您提供的合約內容，如果您提前解約，您需要支付的金額如下：\n\n合約中的「第三條 提前解約」規定：「用戶於合約期間內提前解約者，須支付違約金新台幣5,000元。」\n\n這段文字的意思是，只要在合約期間內終止合約，就要付新台幣5,000元的違約金。\n\n這是一項資訊，不是法律意見。\n\n您可以這樣問對方一個中立的問題：「請問提前解約時，除了新台幣5,000元的違約金之外，是否還有其他未繳的費用需要結清？」"
+  },
+  "hi": {
+   "language": "Hindi",
+   "model": "gemini-3.5-flash",
+   "findings": 5,
+   "dropped": 0,
+   "summary": "यह एक क्रेडिट कार्ड समझौता है जिसमें ₹1,499 का वार्षिक शुल्क, 42% की वार्षिक ब्याज दर और भुगतान में देरी पर शुल्क की शर्तें शामिल हैं।",
+   "titles": [
+    "42% वार्षिक ब्याज दर",
+    "न्यूनतम भुगतान करने पर भी ब्याज लगेगा",
+    "स्वचालित वार्षिक शुल्क",
+    "देर से भुगतान करने पर विलंब शुल्क",
+    "अदालती क्षेत्र केवल मुंबई"
+   ]
+  },
+  "zh-Hans (Russian agreement)": {
+   "language": "Simplified Chinese",
+   "model": "gemini-3.5-flash",
+   "findings": 4,
+   "dropped": 0,
+   "summary": "您正在签署一份移动通信服务合同，需每月支付固定费用并自动续约。解约时需要亲自去营业厅提前30天书面申请，提前解约还会面临罚款。",
+   "titles": [
+    "提前解约需书面申请并缴纳罚款",
+    "运营商可将您的数据共享给广告合作伙伴",
+    "每月固定扣除套餐费用",
+    "合同每月自动续约"
+   ]
+  }
+ }
+}

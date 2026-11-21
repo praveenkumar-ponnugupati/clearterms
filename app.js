@@ -5,6 +5,8 @@
 const { createAIService } = require('./ai-service');
 const { createAuth } = require('./auth');
 const { fetchDocument } = require('./url-fetch');
+const { createLocalLaw } = require('./local-law');
+const { resolveLanguage } = require('./contract-analysis');
 
 const MAX_BODY = 260_000;
 const LINK_LIMIT = 30; // link fetches per visitor per 10 minutes
@@ -38,7 +40,8 @@ function createApp(env = process.env, { port } = {}) {
     ...(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)
   ]);
   const auth = createAuth(env);
-  const ai = createAIService(env, { quotaStore: auth.quotaStore });
+  const localLaw = createLocalLaw();
+  const ai = createAIService(env, { quotaStore: auth.quotaStore, localLaw });
 
   // Behind Vercel the visitor's address comes from Vercel's own header; locally, from the connection.
   // Other forwarding headers are ignored because visitors can set them.
@@ -58,13 +61,15 @@ function createApp(env = process.env, { port } = {}) {
     return true;
   }
 
-  const routes = { 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'POST /api/fetch-url': 'fetch-url', 'GET /api/me': 'me', 'DELETE /api/account': 'delete-account' };
+  const routes = { 'POST /api/regions/locate': 'locate', 'POST /api/local-law': 'local-law', 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'POST /api/fetch-url': 'fetch-url', 'GET /api/me': 'me', 'DELETE /api/account': 'delete-account' };
 
   // Returns true when it answered the request, false when the path is not one of these routes.
   async function handle(req, res) {
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'GET' && url.pathname === '/health') { send(res, 200, ai.health()); return true; }
     if (req.method === 'GET' && url.pathname === '/config') { send(res, 200, await auth.publicConfig()); return true; }
+    // Places with local law notes, plus a suggested one from the visitor's network location (on Vercel only).
+    if (req.method === 'GET' && url.pathname === '/api/regions') { send(res, 200, { regions: localLaw.list(), suggested: onVercel ? localLaw.suggest(req.headers) : null }); return true; }
     const kind = routes[`${req.method} ${url.pathname}`];
     if (!kind) return false;
     // Browsers always send Origin on POST and DELETE. A same-site GET may omit it; GET /api/me changes nothing.
@@ -87,6 +92,21 @@ function createApp(env = process.env, { port } = {}) {
     let body;
     try { body = await readJson(req); }
     catch (error) { send(res, error.status || 400, { error: error.message }); return true; }
+    // The place with notes for the reader's device location. The page sends only names from its own
+    // lookup (country, state code and name, city); never coordinates.
+    if (kind === 'locate') {
+      const pick = k => (typeof (body && body[k]) === 'string' ? body[k].slice(0, 100) : '');
+      send(res, 200, localLaw.locate({ country: pick('country'), subdivision: pick('subdivision'), subdivisionName: pick('subdivisionName'), city: pick('city'), locality: pick('locality') }));
+      return true;
+    }
+    // Local law notes without the AI, for the quick scan: the page sends the topics it found.
+    if (kind === 'local-law') {
+      const topics = Array.isArray(body && body.topics) ? body.topics.slice(0, 200) : [];
+      const agreement = typeof (body && body.agreement) === 'string' ? body.agreement.slice(0, 200_000) : '';
+      const result = localLaw.notesFor({ region: body && body.region, clauses: topics.map(category => ({ category })), agreement, language: resolveLanguage(body && body.language) });
+      result ? send(res, 200, result) : send(res, 404, { error: 'No local law notes for that place yet.' });
+      return true;
+    }
     if (kind === 'fetch-url') {
       if (!allowLink(clientId(req))) { send(res, 429, { error: 'Too many links in a short time. Wait a few minutes and try again.' }); return true; }
       try {
