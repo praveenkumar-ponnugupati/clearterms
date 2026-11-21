@@ -25,13 +25,7 @@
       },
       "law": "New York General Business Law 527-a",
       "source": "https://www.nysenate.gov/legislation/laws/GBS/527-A",
-      "checked": "2026-11-21",
-      "watch": {
-        "openstates": {
-          "jurisdiction": "ny",
-          "query": "automatic renewal"
-        }
-      }
+      "checked": "2026-11-21"
     }
   ]
 }

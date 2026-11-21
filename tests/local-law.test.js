@@ -30,7 +30,7 @@ test('bad region files are refused with a clear message', () => {
   broken({ source: 'http://www.law.cornell.edu/uscode/text/15/8403' }, /source must be an https link to an official/);
   broken({ source: 'https://btlaw.com/en/insights/alerts/2025/california' }, /official or first party/, 'law firm summaries are refused');
   broken({ source: 'https://www.law.cornell.edu.example.com/x' }, /official or first party/, 'look-alike sites are refused');
-  broken({ watch: { openstates: { jurisdiction: 'California' } } }, /watch must be/);
+  broken({ watch: { bills: { state: 'ca' } } }, /watch must be/);
   assert.throws(() => compileRegion({ ...ok, help: [{ name: 'Blog', url: 'https://example.com/complain' }] }), /official \.gov site/);
   broken({ topics: ['refunds'] }, /topics must be from/);
   broken({ status: 'maybe' }, /status must be one of/);
@@ -123,4 +123,5 @@ test('every note cites an official or first party source, and states cite their 
   assert.equal(isOfficialSource('US-NY', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602'), false);
   assert.equal(isOfficialSource('US-NY-NYC', 'https://www.nysenate.gov/legislation/laws/GBS/527-A'), true, 'a city may cite its state');
   assert.equal(hostOf('not a url'), '');
+  assert.equal(isOfficialSource('US-CA', 'https://openstates.org/ca/bills/'), false, 'third party trackers such as Open States are not sources');
 });
