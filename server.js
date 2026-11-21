@@ -19,6 +19,12 @@ const server = http.createServer(async (req, res) => {
     try { return app.send(res, 200, fs.readFileSync(path.join(__dirname, file), 'utf8'), type); }
     catch { return app.send(res, 500, { error: 'The app page could not be loaded.' }); }
   }
+  // Interface text for each language (i18n/<code>.json), loaded by the page when a language is chosen.
+  const i18n = req.method === 'GET' && /^\/i18n\/([A-Za-z-]{2,8})\.json$/.exec(pathname);
+  if (i18n) {
+    try { return app.send(res, 200, JSON.parse(fs.readFileSync(path.join(__dirname, 'i18n', `${i18n[1]}.json`), 'utf8'))); }
+    catch { return app.send(res, 404, { error: 'No text for that language.' }); }
+  }
   if (!(await app.handle(req, res))) app.send(res, 404, { error: 'Page not found.' });
 });
 
