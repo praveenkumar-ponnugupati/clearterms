@@ -1,74 +1,77 @@
 # Putting ClearTerms online (Vercel + Google Cloud)
 
-The page and the API run on **Vercel** (free Hobby plan, no card). Sign-in, saved agreements and daily
-limits stay in the Google Cloud project `clear-terms-1e28e` (Firebase, free Spark plan).
+The page and the API run on **Vercel** (project `clearterms`, team `praveenkumar-ponnugupati`). Sign-in, saved
+agreements, daily limits and the AI (Vertex AI) run in the Google Cloud project `clear-terms-512318`
+(see [GOOGLE_CLOUD_SETUP.md](GOOGLE_CLOUD_SETUP.md)).
 
 | Piece | Where |
 |---|---|
 | `index.html`, `llm-adapter.js`, `contract-analysis.js` | Vercel static files (the build copies only these into `public/`) |
 | `/api/*`, `/health`, `/config` | One Vercel function, `api/index.js` (same code as `server.js`, via `app.js`) |
 | Google sign-in, saved agreements, daily limits | Firebase Authentication + Firestore |
+| The site's AI | Gemini 3.8 Flash on Vertex AI |
 
-## 1. Service account for the server (once)
+Code reaches the live site by merging into `main`. **Settings do not:** they are Vercel environment variables
+and must be changed in Vercel.
 
-The hosted server needs its own limited Google Cloud identity to use Firestore and delete accounts:
+## 1. Keyless Google Cloud access (Workload Identity Federation)
 
-```
-P=clear-terms-1e28e
-gcloud iam service-accounts create clearterms-server --display-name="ClearTerms server (Vercel)" --project $P
-for R in roles/datastore.user roles/firebaseauth.admin; do
-  gcloud projects add-iam-policy-binding $P --member="serviceAccount:clearterms-server@$P.iam.gserviceaccount.com" --role=$R --condition=None
-done
-```
-
-## 2. Vercel project
+No service account key exists. Each Vercel request carries a short-lived OIDC token for this project; Google
+Cloud trusts tokens for **production only** and swaps them for the `clearterms-server` account's access
+(see [`vercel-google-auth.js`](vercel-google-auth.js)). Set up once:
 
 ```
-npx vercel@65.1.0 login        # sign in with GitHub
-npx vercel@65.1.0 link         # create the project, e.g. "clearterms"
+P=clear-terms-512318; N=722676465295; TEAM=praveenkumar-ponnugupati
+SUB="owner:$TEAM:project:clearterms:environment:production"
+gcloud iam workload-identity-pools create vercel --project $P --location global --display-name Vercel
+gcloud iam workload-identity-pools providers create-oidc vercel --project $P --location global \
+  --workload-identity-pool vercel --issuer-uri "https://oidc.vercel.com/$TEAM" \
+  --allowed-audiences "https://vercel.com/$TEAM" --attribute-mapping "google.subject=assertion.sub" \
+  --attribute-condition "assertion.sub == '$SUB'"
+gcloud iam service-accounts add-iam-policy-binding clearterms-server@$P.iam.gserviceaccount.com --project $P \
+  --role roles/iam.workloadIdentityUser \
+  --member "principal://iam.googleapis.com/projects/$N/locations/global/workloadIdentityPools/vercel/subject/$SUB"
 ```
 
-Add the settings (each command asks for the value; choose Production and Preview):
+Vercel's OIDC setting (Project > Settings > Security > Secure backend access with OIDC federation) must stay
+on, with the **Team** issuer.
+
+## 2. Vercel settings (Production)
 
 | Name | Value |
 |---|---|
-| `GEMINI_API_KEY` | The site's AI key (users can still add their own) |
-| `FIREBASE_PROJECT_ID` | `clear-terms-1e28e` |
-| `FIREBASE_WEB_API_KEY`, `FIREBASE_APP_ID` | From the Firebase web app config |
-| `FIREBASE_SERVICE_ACCOUNT` | Base64 of a key for the service account above |
+| `AI_PROVIDER` | `vertex` |
+| `GCP_WORKLOAD_IDENTITY_PROVIDER` | `projects/722676465295/locations/global/workloadIdentityPools/vercel/providers/vercel` |
+| `GCP_SERVICE_ACCOUNT_EMAIL` | `clearterms-server@clear-terms-512318.iam.gserviceaccount.com` |
+| `FIREBASE_PROJECT_ID` | `clear-terms-512318` |
+| `FIREBASE_WEB_API_KEY`, `FIREBASE_APP_ID` | From the Firebase web app "ClearTerms web" |
 | `QUOTA_SALT` | Any long random text |
-| Optional limits | `ANALYZE_LIMIT_PER_CLIENT`, `CHAT_LIMIT_PER_CLIENT`, `AI_LIMIT_TOTAL`, `REQUIRE_SIGNIN_FOR_SITE_AI` |
+| `AI_LIMIT_TOTAL` | `15` (the hard daily cap that keeps Vertex AI within the $10 budget) |
+| Optional | `ANALYZE_LIMIT_PER_CLIENT`, `CHAT_LIMIT_PER_CLIENT`, `VERTEX_LOCATION`, `REQUIRE_SIGNIN_FOR_SITE_AI` |
 
 ```
-npx vercel@65.1.0 env add GEMINI_API_KEY
+npx vercel@68.0.0 env add AI_PROVIDER production
 ```
 
-The service account key goes straight from Google into Vercel without being saved to a file:
-
-```
-gcloud iam service-accounts keys create /dev/stdout --iam-account=clearterms-server@clear-terms-1e28e.iam.gserviceaccount.com | base64 | npx vercel@65.1.0 env add FIREBASE_SERVICE_ACCOUNT production
-```
+When `GCP_WORKLOAD_IDENTITY_PROVIDER` is set, any stored `FIREBASE_SERVICE_ACCOUNT` is ignored.
 
 ## 3. Deploy
 
-```
-npx vercel@65.1.0 deploy --prod
-```
+Merging into `main` deploys. Settings changes need a new deployment: `npx vercel@68.0.0 deploy --prod`
+or redeploy the latest deployment in the Vercel dashboard.
 
 Vercel blocks a deploy when the latest commit's author email is not on the Vercel account. This repo
 commits with the Gmail address that the Vercel account uses (`git config user.email`).
 `vercel.json` sets the framework to none on purpose: otherwise Vercel treats `app.js` as a whole web
 server and every page fails with FUNCTION_INVOCATION_FAILED.
 
-Then add the site's domain (for example `clearterms.vercel.app`) to **Firebase console > Authentication >
-Settings > Authorized domains**, or Google sign-in will be refused there.
-
 The site's address is allowed to call the API automatically (Vercel provides it). Add other domains with
-`ALLOWED_ORIGINS`.
+`ALLOWED_ORIGINS`, and add them to Firebase's authorized sign-in domains.
 
-## Before sharing the link
+## Checks after a deploy
 
-- **Gemini free tier:** Google may use what is sent to improve its models. Tell friends to use sample or
-  public agreements, not their real personal contracts, while the site uses the free key.
-- **Your key's budget:** the daily limits above cap how much of your key the public can use.
-- **Copyright:** `test-agreements/` is never uploaded (`.vercelignore`).
+- `https://clearterms-brown.vercel.app/health` shows `"provider":"vertex"`.
+- A sample review shows its first point within about 15 seconds.
+- Sign-in with Google works, and the Vercel function logs show no `Google Cloud credentials` errors.
+
+**Copyright:** `test-agreements/` is never uploaded (`.vercelignore`).
