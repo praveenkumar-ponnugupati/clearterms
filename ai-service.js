@@ -4,9 +4,10 @@
 //   - "user":   the caller's own key, sent in the X-AI-Key header, used once and never stored or logged.
 // HTTP plumbing (origins, body parsing) stays in the caller; these functions take plain values and
 // return { status, body }.
-const { PRESETS, LLMError, chatCompletion, resolveConfig } = require('./llm-adapter');
-const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, cleanDashes } = require('./contract-analysis');
+const { PRESETS, LLMError, chatCompletion, streamCompletion, resolveConfig } = require('./llm-adapter');
+const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
 const { createLocalLaw } = require('./local-law');
+const { createGoogleToken, vertexBaseURL } = require('./google-token');
 
 const MODEL_PATTERN = /^[\w.:\/@-]{1,100}$/;
 
@@ -17,14 +18,19 @@ const fail = (status, error, code) => Object.assign(new Error(error), { status, 
 
 // options.quotaStore: optional shared counter (Firestore, see auth.js):
 //   { take({ uid } | { guest }, kind, source, limit) -> Promise<boolean>, takeTotal(limit) -> Promise<boolean> }
-function createAIService(env = process.env, { quotaStore = null, localLaw = createLocalLaw() } = {}) {
+// options.googleToken: returns a Google Cloud access token (for AI_PROVIDER=vertex); replaceable in tests.
+function createAIService(env = process.env, { quotaStore = null, localLaw = createLocalLaw(), googleToken = null } = {}) {
   const serverProvider = env.AI_PROVIDER || 'gemini';
+  // Vertex AI: the site's paid Gemini on Google Cloud. Signs in with Google Cloud credentials, not an API key.
+  const onVertex = serverProvider === 'vertex';
+  const vertexProject = env.VERTEX_PROJECT_ID || env.GOOGLE_CLOUD_PROJECT || env.FIREBASE_PROJECT_ID || '';
   const serverAI = {
     provider: serverProvider,
     model: env.AI_MODEL || '',
-    baseURL: env.AI_BASE_URL || '',
-    apiKey: env.AI_API_KEY || env[`${serverProvider.toUpperCase()}_API_KEY`] || ''
+    baseURL: env.AI_BASE_URL || (onVertex && vertexProject ? vertexBaseURL(vertexProject, env.VERTEX_LOCATION || 'global') : ''),
+    apiKey: onVertex ? '' : env.AI_API_KEY || env[`${serverProvider.toUpperCase()}_API_KEY`] || ''
   };
+  const siteToken = onVertex ? googleToken || createGoogleToken(env) : null;
   const allowLocalModels = env.ALLOW_LOCAL_MODELS === 'true';
   const requireSignInForSiteAI = env.REQUIRE_SIGNIN_FOR_SITE_AI === 'true';
   const limits = {
@@ -35,12 +41,13 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
   const usage = { day: '', serverTotal: 0, clients: new Map() };
 
   function serverConfig() {
-    try { return resolveConfig(serverAI); } catch { return null; }
+    // On Vertex AI the key is fetched per request (siteToken), so only the address and model are checked here.
+    try { return resolveConfig(onVertex ? { ...serverAI, apiKey: 'google-cloud' } : serverAI); } catch { return null; }
   }
 
   function providersOffered() {
     return Object.entries(PRESETS)
-      .filter(([id, p]) => !p.local || allowLocalModels)
+      .filter(([id, p]) => !p.serverOnly && (!p.local || allowLocalModels))
       .map(([id, p]) => ({ id, label: p.label, defaultModel: p.model, needsKey: !p.noKey, keyHelp: p.keyHelp || null }));
   }
 
@@ -55,7 +62,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       return { config: { ...serverAI, model: config.model }, source: 'server' };
     }
     const preset = PRESETS[provider || 'gemini'];
-    if (!preset) throw fail(400, `Unknown AI service "${provider}".`);
+    if (!preset || preset.serverOnly) throw fail(400, `Unknown AI service "${provider}".`);
     if (preset.local && !allowLocalModels) throw fail(400, `${preset.label} only works when ClearTerms runs on your own computer.`);
     if (!preset.noKey && !userKey) throw fail(400, `Add your ${preset.label} API key in settings.`, 'key_missing');
     if (userKey.length > 300 || /\s/.test(userKey)) throw fail(400, 'That API key does not look right.', 'key_invalid');
@@ -92,7 +99,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       const status = error.kind === 'rate_limit' ? 429 : error.kind === 'auth' ? (source === 'user' ? 401 : 503) : error.kind === 'timeout' ? 504 : 502;
       const label = (PRESETS[provider] || {}).label || provider;
       const message = error.kind === 'auth'
-        ? (source === 'user' ? `Your ${label} API key was not accepted. Check it in settings.` : 'The site’s AI key was not accepted. Check the key in .env and restart ClearTerms.')
+        ? (source === 'user' ? `Your ${label} API key was not accepted. Check it in settings.` : 'The site’s AI is not available right now. Please try again later.')
         : error.kind === 'rate_limit'
           ? (source === 'user' ? `${label} says your key is busy or out of quota. Try again later or check your ${label} account.` : 'The AI service is busy or its usage limit was reached. Try again later.')
           : error.message + ' Please try again.';
@@ -114,10 +121,27 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
   // The page's language (body.language): reviews and answers are written in it. Unknown values fall back to English.
   const readLanguage = body => resolveLanguage(body.language);
 
-  async function analyze(config, agreement, language = 'en') {
+  // onEvent (optional): called while the answer is written, with { type: 'summary', summary, agreementType }
+  // once, then { type: 'point', clause } for each point whose quote was found in the agreement.
+  async function analyze(config, agreement, language = 'en', onEvent = null) {
     const messages = buildAnalyzeMessages(agreement, language);
     const started = Date.now();
-    let result = await chatCompletion({ ...config, messages, schema: ANALYSIS_SCHEMA, maxTokens: 16000, timeoutMs: 180_000 });
+    const options = { ...config, messages, schema: ANALYSIS_SCHEMA, maxTokens: 16000, timeoutMs: 180_000 };
+    let result;
+    if (onEvent) {
+      const doc = normalize(agreement);
+      let summarySent = false, seen = 0;
+      result = await streamCompletion(options, text => {
+        const partial = readPartial(text);
+        if (!summarySent && partial.summary) { summarySent = true; onEvent({ type: 'summary', summary: cleanDashes(partial.summary), agreementType: partial.agreementType ? cleanDashes(partial.agreementType) : null }); }
+        for (; seen < Math.min(partial.clauses.length, 40); seen++) {
+          const clause = checkClause(partial.clauses[seen], doc);
+          if (clause && clause.quoteVerified) onEvent({ type: 'point', clause });
+        }
+      });
+    } else {
+      result = await chatCompletion(options);
+    }
     let analysis;
     try {
       analysis = parseAnalysis(result.text, agreement);
@@ -150,12 +174,18 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
 
   // kind: 'analyze' | 'chat'. headers: lower-case map. clientId: e.g. the client IP.
   // user: { id, email } when signed in (checked by the caller), otherwise null.
-  async function handle(kind, { headers, body, clientId, user = null }) {
+  // onEvent (optional, reviews only): receives the review's parts as they are written; see analyze().
+  async function handle(kind, { headers, body, clientId, user = null, onEvent = null }) {
     let ai;
     try { ai = resolveRequestAI(headers); }
     catch (err) { return errorResult(err, 'user', ''); }
     if (ai.source === 'server' && requireSignInForSiteAI && !user) {
       return { status: 401, body: { error: 'Sign in to use the free AI review, or add your own API key in settings.', code: 'signin_required' } };
+    }
+    // Fetched before counting, so a credentials problem on the site's side never uses up a reader's review.
+    if (ai.source === 'server' && siteToken) {
+      try { ai.config = { ...ai.config, apiKey: await googleAccess() }; }
+      catch (err) { return errorResult(err, 'server', ai.config.provider); }
     }
     if (!(await takeQuota(clientId, user, kind, ai.source))) {
       return { status: 429, body: ai.source === 'server'
@@ -165,7 +195,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     try {
       if (kind === 'analyze') {
         const agreement = readAgreement(body), language = readLanguage(body);
-        const review = await analyze(ai.config, agreement, language);
+        const review = await analyze(ai.config, agreement, language, onEvent);
         // Notes about consumer law where the reader lives (body.region, e.g. "US-CA"), when the page sends one.
         review.localLaw = body.region ? localLaw.notesFor({ region: body.region, clauses: review.clauses, agreement, language }) : null;
         return { status: 200, body: review };
@@ -173,6 +203,15 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       return { status: 200, body: await chat(ai.config, body) };
     } catch (err) {
       return errorResult(err, ai.source, ai.config.provider);
+    }
+  }
+
+  // A Google Cloud access token for Vertex AI. Without working credentials the site AI is unavailable (503).
+  async function googleAccess() {
+    try { return await siteToken(); }
+    catch (err) {
+      console.error(`Google Cloud credentials for Vertex AI did not work: ${err.message}`);
+      throw fail(503, 'The site’s AI is not available right now. Please try again later.', 'site_ai_unavailable');
     }
   }
 

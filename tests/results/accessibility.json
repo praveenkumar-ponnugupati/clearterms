@@ -17,7 +17,12 @@
   },
   "desktop-summary": {
    "violations": [],
-   "smallTargets": []
+   "smallTargets": [
+    "summary. 932x19",
+    "summary. 119x22",
+    "summary. 170x22",
+    "summary. 103x22"
+   ]
   },
   "desktop-points": {
    "violations": [],
@@ -33,7 +38,12 @@
   },
   "desktop-place-dialog": {
    "violations": [],
-   "smallTargets": []
+   "smallTargets": [
+    "summary. 932x19",
+    "summary. 119x22",
+    "summary. 170x22",
+    "summary. 103x22"
+   ]
   },
   "desktop-library": {
    "violations": [],
@@ -59,7 +69,12 @@
   },
   "phone-summary": {
    "violations": [],
-   "smallTargets": []
+   "smallTargets": [
+    "summary. 330x19",
+    "summary. 119x22",
+    "summary. 170x22",
+    "summary. 103x22"
+   ]
   },
   "phone-points": {
    "violations": [],
@@ -75,7 +90,12 @@
   },
   "phone-place-dialog": {
    "violations": [],
-   "smallTargets": []
+   "smallTargets": [
+    "summary. 330x19",
+    "summary. 119x22",
+    "summary. 170x22",
+    "summary. 103x22"
+   ]
   },
   "phone-library": {
    "violations": [],

@@ -218,30 +218,8 @@ Return only JSON that matches the required format.`;
     const doc = normalize(agreement);
     const verified = [], unverified = [];
     for (const c of data.clauses.slice(0, 40)) {
-      if (!c || typeof c !== 'object') continue;
-      const clause = {
-        category: CATEGORIES[c.category] ? c.category : 'rights',
-        risk: RISKS.includes(c.risk) ? c.risk : 'review',
-        title: str(c.title, 120),
-        plainEnglish: str(c.plain_english, 800),
-        whyItMatters: str(c.why_it_matters, 800),
-        quote: raw(c.quote, 600),
-        section: raw(c.section, 120) || null,
-        page: Number.isInteger(c.page) ? c.page : null,
-        question: str(c.question_to_ask, 300)
-      };
-      if (!clause.title || !clause.quote) continue;
-      // Allow a leading/trailing ellipsis the model may add, but the words themselves must match.
-      const needle = normalize(clause.quote).replace(/^(\.\.\.|…)\s*|\s*(\.\.\.|…)$/g, '');
-      const at = quoteWeight(needle) >= 12 ? doc.indexOf(needle) : -1;
-      if (at >= 0) {
-        clause.quoteVerified = true;
-        clause.page = pageAt(doc, at) ?? clause.page;
-        verified.push(clause);
-      } else {
-        clause.quoteVerified = false;
-        unverified.push(clause);
-      }
+      const clause = checkClause(c, doc);
+      if (clause) (clause.quoteVerified ? verified : unverified).push(clause);
     }
     return {
       agreementType: str(data.agreement_type, 80) || 'Agreement',
@@ -251,6 +229,58 @@ Return only JSON that matches the required format.`;
       notAddressed: Array.isArray(data.not_addressed) ? data.not_addressed.map(x => str(x, 120)).filter(Boolean).slice(0, 15) : [],
       costs: parseCosts(data.costs, doc)
     };
+  }
+
+  // One point from the model, cleaned and with its quote checked against the agreement (doc = normalize(agreement)).
+  // Returns null when it has no title or quote.
+  function checkClause(c, doc) {
+    if (!c || typeof c !== 'object') return null;
+    const clause = {
+      category: CATEGORIES[c.category] ? c.category : 'rights',
+      risk: RISKS.includes(c.risk) ? c.risk : 'review',
+      title: str(c.title, 120),
+      plainEnglish: str(c.plain_english, 800),
+      whyItMatters: str(c.why_it_matters, 800),
+      quote: raw(c.quote, 600),
+      section: raw(c.section, 120) || null,
+      page: Number.isInteger(c.page) ? c.page : null,
+      question: str(c.question_to_ask, 300)
+    };
+    if (!clause.title || !clause.quote) return null;
+    // Allow a leading/trailing ellipsis the model may add, but the words themselves must match.
+    const at = findQuote(doc, clause.quote);
+    clause.quoteVerified = at >= 0;
+    if (at >= 0) clause.page = pageAt(doc, at) ?? clause.page;
+    return clause;
+  }
+
+  // What can be read from an answer that is still being written: the type and summary once each is
+  // complete, and every point in "clauses" whose object is complete. Unfinished parts are ignored.
+  function readPartial(text) {
+    const out = { agreementType: null, summary: null, clauses: [] };
+    const field = key => {
+      const m = new RegExp(`(?:^|[{,\\s])"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`).exec(text);
+      if (!m) return null;
+      try { return JSON.parse(`"${m[1]}"`); } catch { return null; }
+    };
+    out.agreementType = field('agreement_type');
+    out.summary = field('summary');
+    const key = /"clauses"\s*:\s*\[/.exec(text);
+    if (!key) return out;
+    let depth = 0, start = -1, inString = false, escaped = false;
+    for (let i = key.index + key[0].length; i < text.length; i++) {
+      const ch = text[i];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === '"') inString = false;
+      } else if (ch === '"') inString = true;
+      else if (ch === '{') { if (depth++ === 0) start = i; }
+      else if (ch === '}') {
+        if (--depth === 0 && start >= 0) { try { out.clauses.push(JSON.parse(text.slice(start, i + 1))); } catch { /* not a full point */ } start = -1; }
+      } else if (ch === ']' && depth === 0) break;
+    }
+    return out;
   }
 
   // Where a quote is in the (normalized) agreement, or -1. Short quotes do not count.
@@ -286,5 +316,5 @@ Return only JSON that matches the required format.`;
     return out;
   }
 
-  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, parseCosts, normalize, cleanDashes };
+  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, parseCosts, checkClause, readPartial, normalize, cleanDashes };
 });

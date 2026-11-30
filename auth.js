@@ -117,4 +117,4 @@ function createAuth(env = process.env) {
   };
 }
 
-module.exports = { createAuth };
+module.exports = { createAuth, parseServiceAccount };
