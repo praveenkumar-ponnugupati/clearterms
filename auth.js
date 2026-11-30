@@ -86,6 +86,28 @@ function createAuth(env = process.env) {
     },
     takeTotal(limit) {
       return count('site-total', { uid: null, kind: 'total', source: 'server' }, limit);
+    },
+    // Monthly AI spending (spend/{YYYY-MM}), for the hard stop at the monthly budget (see ai-service.js).
+    // reserve: sets aside the most a request can cost; false when that could pass the budget.
+    // settle: swaps the reservation for the request's actual cost. Server only; users cannot read it.
+    async reserve(month, usd, budget) {
+      if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+      const ref = db.collection('spend').doc(month);
+      return db.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        const spent = snap.exists ? snap.get('spentUsd') || 0 : 0, reserved = snap.exists ? snap.get('reservedUsd') || 0 : 0;
+        if (spent + reserved + usd > budget) return false;
+        tx.set(ref, { month, spentUsd: spent, reservedUsd: reserved + usd, budgetUsd: budget }, { merge: true });
+        return true;
+      });
+    },
+    async settle(month, reservedUsd, actualUsd) {
+      const ref = db.collection('spend').doc(month);
+      await db.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        const spent = snap.exists ? snap.get('spentUsd') || 0 : 0, reserved = snap.exists ? snap.get('reservedUsd') || 0 : 0;
+        tx.set(ref, { spentUsd: spent + actualUsd, reservedUsd: Math.max(0, reserved - reservedUsd), requests: (snap.exists ? snap.get('requests') || 0 : 0) + 1, updatedAt: new Date() }, { merge: true });
+      });
     }
   };
 

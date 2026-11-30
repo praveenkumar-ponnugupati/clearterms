@@ -16,8 +16,14 @@ The project is on the **Blaze** plan with billing account "My Billing Account". 
 
 - Budget **"ClearTerms clear-terms-512318 monthly": $10 a month**, emails at 50%, 90%, 100% and when the
   forecast passes $10. Credits are excluded, so alerts show real usage. Change it only with the owner's OK.
-- A budget only sends emails; it never stops charges. The hard stop is the app's daily cap
-  `AI_LIMIT_TOTAL` (15 AI requests a day across all visitors).
+- A Google budget only sends emails, and Google's billing data runs hours behind, so it cannot stop
+  charges in time. The hard stop is in ClearTerms: `AI_MONTHLY_BUDGET_USD=10`. Before each AI request the
+  most it can cost is set aside in Firestore (`spend/{YYYY-MM}`); when that would pass $10, the AI pauses
+  until the next month. Afterwards the actual cost from Vertex AI's token counts is recorded. Sign-in,
+  the Library and the quick check keep working. Prices are in `ai-service.js` (`PRICE_SCHEDULE`) or
+  `AI_PRICE_INPUT_PER_M` / `AI_PRICE_OUTPUT_PER_M`; update them when Google's prices change.
+- The meter counts only the site's AI requests. Anything else in the project (for example Firestore, or
+  AI calls made by hand) is covered by the email alerts only.
 - Vertex AI request and response logging is **off** (the default). Keep it off so customers' agreements
   are not stored.
 
@@ -48,7 +54,8 @@ AI_PROVIDER=vertex
 FIREBASE_PROJECT_ID=clear-terms-512318
 FIREBASE_WEB_API_KEY=<from the Firebase web app "ClearTerms web" config>
 FIREBASE_APP_ID=1:722676465295:web:8acf50741536b7ef6fbafa
-AI_LIMIT_TOTAL=15
+AI_MONTHLY_BUDGET_USD=10
+AI_LIMIT_TOTAL=off
 ```
 
 The Firebase web config is meant to be public; Firestore rules protect the data. Start with `npm start`;
@@ -71,4 +78,5 @@ Add any new site address under **Authentication > Settings > Authorized domains*
 | Name and email from Google | Firebase Authentication | Only that user (and the project owner in the console) |
 | Profile and saved agreements | Firestore `users/{uid}` and `users/{uid}/agreements` | Only that user, enforced by `firestore.rules` |
 | Daily AI usage counts | Firestore `usage` | That user can read; only the server can change |
+| Monthly AI spending | Firestore `spend` | Only the server |
 | Agreement text sent for review | Sent to Vertex AI for that request only | Not stored by ClearTerms; Google does not train on it |
