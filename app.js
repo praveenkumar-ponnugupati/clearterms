@@ -118,6 +118,24 @@ function createApp(env = process.env, { port } = {}) {
       } catch (error) { send(res, error.status || 502, { error: error.status ? error.message : 'That link could not be opened.' }); }
       return true;
     }
+    // A review asked for with { stream: true } is sent as it is written, one JSON object per line:
+    // { type: 'summary' }, { type: 'point' } for each checked point, then { type: 'done', review } or { type: 'error' }.
+    // Problems found before anything is sent (limits, keys) are answered with a normal error status.
+    if (kind === 'analyze' && body && body.stream === true) {
+      let started = false;
+      const write = event => {
+        if (!started) {
+          res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' });
+          started = true;
+        }
+        res.write(`${JSON.stringify(event)}\n`);
+      };
+      const result = await ai.handle(kind, { headers: req.headers, body, clientId: clientId(req), user, onEvent: write });
+      if (!started && result.status !== 200) { send(res, result.status, result.body); return true; }
+      write(result.status === 200 ? { type: 'done', review: result.body } : { type: 'error', status: result.status, ...result.body });
+      res.end();
+      return true;
+    }
     const result = await ai.handle(kind, { headers: req.headers, body, clientId: clientId(req), user });
     send(res, result.status, result.body);
     return true;
