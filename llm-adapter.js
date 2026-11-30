@@ -33,6 +33,17 @@
       noKey: true,
       local: true // only reachable when ClearTerms runs on the same computer
     },
+    // The site's own AI on Google Cloud (paid, billed to the site's project). Used only by the server:
+    // the address is built from the project and location, and the key is a short-lived Google Cloud
+    // access token (see google-token.js). Never offered to readers as a "bring your own key" choice.
+    vertex: {
+      label: 'Google Vertex AI',
+      baseURL: '',
+      model: 'google/gemini-3.8-flash',
+      fallbackModels: ['google/gemini-3.5-flash'],
+      jsonMode: 'schema',
+      serverOnly: true
+    },
     openrouter: {
       label: 'OpenRouter',
       baseURL: 'https://openrouter.ai/api/v1',
@@ -79,7 +90,8 @@
 
   const redact = (text, key) => (key ? String(text).split(key).join('[key]') : String(text));
 
-  async function request(config, path, init, timeoutMs, fetchImpl) {
+  // stream: return the open response (after checking it is OK) so the caller can read it as it arrives.
+  async function request(config, path, init, timeoutMs, fetchImpl, stream = false) {
     const doFetch = fetchImpl || fetch;
     let res;
     try {
@@ -96,6 +108,7 @@
       if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) throw new LLMError('The AI took too long to reply.', { kind: 'timeout' });
       throw new LLMError('Could not reach the AI service.', { kind: 'network', detail: redact(err && err.message, config.apiKey) });
     }
+    if (stream && res.ok) return res;
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       // Some providers (Gemini) wrap the error object in an array.
@@ -162,6 +175,66 @@
     return { text, usage: body.usage || null, model: body.model || payload.model, finishReason: choice.finish_reason || null };
   }
 
+  // Read a streamed answer ("data: {...}" lines). onText(textSoFar) is called as each piece arrives.
+  async function readStream(res, onText) {
+    const reader = res.body.getReader(), decoder = new TextDecoder();
+    let buffer = '', text = '', usage = null, model = '', finishReason = null;
+    const take = line => {
+      if (!line.startsWith('data:')) return;
+      const data = line.slice(5).trim();
+      if (!data || data === '[DONE]') return;
+      let chunk;
+      try { chunk = JSON.parse(data); } catch { return; }
+      const choice = (chunk.choices && chunk.choices[0]) || {};
+      const piece = choice.delta && choice.delta.content;
+      if (chunk.usage) usage = chunk.usage;
+      if (chunk.model) model = chunk.model;
+      if (choice.finish_reason) finishReason = choice.finish_reason;
+      if (piece) { text += typeof piece === 'string' ? piece : piece.map(p => p.text || '').join(''); onText(text); }
+    };
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (value) buffer += decoder.decode(value, { stream: true });
+        let end;
+        while ((end = buffer.indexOf('\n')) >= 0) { take(buffer.slice(0, end).trim()); buffer = buffer.slice(end + 1); }
+        if (done) break;
+      }
+      take(buffer.trim());
+    } catch (err) {
+      if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) throw new LLMError('The AI took too long to reply.', { kind: 'timeout' });
+      throw new LLMError('The connection to the AI service was lost.', { kind: 'network', detail: String(err && err.message) });
+    }
+    return { text, usage, model, finishReason };
+  }
+
+  // Like chatCompletion, but sends the answer as it is written: onText(textSoFar) runs for each new piece.
+  // Retries and backup models apply only until the answer starts; a stream that breaks midway is an error.
+  async function streamCompletion(options, onText) {
+    const { messages, schema, maxTokens = 8000, timeoutMs = 120000, fetchImpl, retries = 2, retryDelayMs = 1000 } = options;
+    const config = resolveConfig(options);
+    const payload = { model: config.model, messages, max_tokens: maxTokens, stream: true };
+    const format = responseFormat(config.jsonMode, schema);
+    if (format) payload.response_format = format;
+    const preset = PRESETS[config.provider] || {};
+    const fallbacks = options.fallbackModels || (config.model === preset.model ? preset.fallbackModels || [] : []);
+    const models = [config.model, ...fallbacks.filter(m => m !== config.model)];
+    let res;
+    for (let i = 0; i < models.length; i++) {
+      payload.model = models[i];
+      try {
+        res = await withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl, true), i === 0 ? retries : Math.min(retries, 1), retryDelayMs);
+        break;
+      } catch (err) {
+        const unavailable = err instanceof LLMError && (err.kind === 'provider' || err.status === 404 || err.quotaExhausted);
+        if (!unavailable || i === models.length - 1) throw err;
+      }
+    }
+    const result = await readStream(res, onText);
+    if (!result.text.trim()) throw new LLMError('The AI returned an empty answer.', { kind: 'empty', detail: result.finishReason || '' });
+    return { ...result, model: result.model || payload.model };
+  }
+
   // List model IDs the key can use, to check a preset's default is still available.
   async function listModels(options) {
     const config = resolveConfig({ ...options, model: options.model || 'unused' });
@@ -169,5 +242,5 @@
     return (body.data || []).map(m => String(m.id || '').replace(/^models\//, '')).filter(Boolean).sort();
   }
 
-  return { PRESETS, LLMError, resolveConfig, chatCompletion, listModels };
+  return { PRESETS, LLMError, resolveConfig, chatCompletion, streamCompletion, listModels };
 });
