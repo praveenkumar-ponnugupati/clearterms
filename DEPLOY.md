@@ -46,7 +46,8 @@ on, with the **Team** issuer.
 | `FIREBASE_PROJECT_ID` | `clear-terms-512318` |
 | `FIREBASE_WEB_API_KEY`, `FIREBASE_APP_ID` | From the Firebase web app "ClearTerms web" |
 | `QUOTA_SALT` | Any long random text |
-| `AI_LIMIT_TOTAL` | `15` (the hard daily cap that keeps Vertex AI within the $10 budget) |
+| `AI_MONTHLY_BUDGET_USD` | `10` (hard stop: the AI pauses before the month's Vertex AI spending would pass $10) |
+| `AI_LIMIT_TOTAL` | `off` (no daily count across everyone; the monthly budget is the stop) |
 | Optional | `ANALYZE_LIMIT_PER_CLIENT`, `CHAT_LIMIT_PER_CLIENT`, `VERTEX_LOCATION`, `REQUIRE_SIGNIN_FOR_SITE_AI` |
 
 ```
