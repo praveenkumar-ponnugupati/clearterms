@@ -3,6 +3,7 @@ rules_version = '2';
 //   users/{uid}                    profile (display name, preferred AI provider)
 //   users/{uid}/agreements/{id}    saved agreements and their last review
 //   usage/{uid_day_kind_source}    daily AI counts, written only by the server (admin access bypasses these rules)
+//   spend/{YYYY-MM}                the site's AI spending this month; server only (no rule, so users cannot read it)
 // Users' own AI keys are never stored here; they stay in the browser.
 service cloud.firestore {
   match /databases/{database}/documents {
