@@ -389,7 +389,6 @@
  "Saved to your account": "Salvo na sua conta",
  "Saved to your account and to this browser, with their reviews and questions.": "Salvos na sua conta e neste navegador, com suas revisões e perguntas.",
  "Saved to your account.": "Salvo na sua conta.",
- "Saved with agreement": "Salvo com o contrato",
  "Saved. AI review will use {0}.": "Salvo. A revisão com IA vai usar {0}.",
  "Search saved agreements": "Pesquisar contratos salvos",
  "Security video is kept for a limited time": "O vídeo de segurança é guardado por um tempo limitado",
@@ -938,5 +937,6 @@
  "Sent ✓": "Enviado ✓",
  "Sent from your Gmail to {to}.": "Enviado do seu Gmail para {to}.",
  "Send to {to}?": "Enviar para {to}?",
- "Your ClearTerms review: {name}": "Sua revisão do ClearTerms: {name}"
+ "Your ClearTerms review: {name}": "Sua revisão do ClearTerms: {name}",
+ "Saved in your Library →": "Salvo na sua Biblioteca →"
 }

@@ -389,7 +389,6 @@
  "Saved to your account": "உங்கள் கணக்கில் சேமிக்கப்பட்டது",
  "Saved to your account and to this browser, with their reviews and questions.": "உங்கள் கணக்கிலும் இந்தப் பிரௌசரிலும் சேமிக்கப்பட்டவை, அவற்றின் மதிப்பாய்வுகள் மற்றும் கேள்விகளுடன்.",
  "Saved to your account.": "உங்கள் கணக்கில் சேமிக்கப்பட்டது.",
- "Saved with agreement": "ஒப்பந்தத்துடன் சேமிக்கப்பட்டது",
  "Saved. AI review will use {0}.": "சேமிக்கப்பட்டது. AI மதிப்பாய்வு {0} ஐப் பயன்படுத்தும்.",
  "Search saved agreements": "சேமித்த ஒப்பந்தங்களில் தேடுங்கள்",
  "Security video is kept for a limited time": "பாதுகாப்பு வீடியோ குறிப்பிட்ட காலம் மட்டுமே வைக்கப்படும்",
@@ -938,5 +937,6 @@
  "Sent ✓": "அனுப்பப்பட்டது ✓",
  "Sent from your Gmail to {to}.": "உங்கள் Gmail இலிருந்து {to} க்கு அனுப்பப்பட்டது.",
  "Send to {to}?": "{to} க்கு அனுப்பவா?",
- "Your ClearTerms review: {name}": "உங்கள் ClearTerms மதிப்பாய்வு: {name}"
+ "Your ClearTerms review: {name}": "உங்கள் ClearTerms மதிப்பாய்வு: {name}",
+ "Saved in your Library →": "உங்கள் நூலகத்தில் சேமிக்கப்பட்டது →"
 }

@@ -389,7 +389,6 @@
  "Saved to your account": "Сохранено в вашем аккаунте",
  "Saved to your account and to this browser, with their reviews and questions.": "Сохранены в вашем аккаунте и в этом браузере, с их проверками и вопросами.",
  "Saved to your account.": "Сохранено в вашем аккаунте.",
- "Saved with agreement": "Сохранено с договором",
  "Saved. AI review will use {0}.": "Сохранено. Проверка с ИИ будет использовать {0}.",
  "Search saved agreements": "Поиск по сохранённым договорам",
  "Security video is kept for a limited time": "Видео с камер наблюдения хранится ограниченное время",
@@ -938,5 +937,6 @@
  "Sent ✓": "Отправлено ✓",
  "Sent from your Gmail to {to}.": "Отправлено из вашего Gmail на адрес {to}.",
  "Send to {to}?": "Отправить на {to}?",
- "Your ClearTerms review: {name}": "Ваша проверка ClearTerms: {name}"
+ "Your ClearTerms review: {name}": "Ваша проверка ClearTerms: {name}",
+ "Saved in your Library →": "Сохранено в вашей Библиотеке →"
 }

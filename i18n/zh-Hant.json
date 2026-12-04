@@ -389,7 +389,6 @@
  "Saved to your account": "已儲存到您的帳戶",
  "Saved to your account and to this browser, with their reviews and questions.": "已儲存到您的帳戶和此瀏覽器中，包括審查結果和問題。",
  "Saved to your account.": "已儲存到您的帳戶。",
- "Saved with agreement": "隨合約儲存",
  "Saved. AI review will use {0}.": "已儲存。AI 審查將使用 {0}。",
  "Search saved agreements": "搜尋已儲存的合約",
  "Security video is kept for a limited time": "監控錄影只儲存一段時間",
@@ -938,5 +937,6 @@
  "Sent ✓": "已傳送 ✓",
  "Sent from your Gmail to {to}.": "已從您的 Gmail 傳送至 {to}。",
  "Send to {to}?": "傳送至 {to}？",
- "Your ClearTerms review: {name}": "您的 ClearTerms 審查：{name}"
+ "Your ClearTerms review: {name}": "您的 ClearTerms 審查：{name}",
+ "Saved in your Library →": "已儲存到您的資料庫 →"
 }

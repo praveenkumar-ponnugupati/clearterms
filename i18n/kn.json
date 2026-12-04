@@ -389,7 +389,6 @@
  "Saved to your account": "ನಿಮ್ಮ ಖಾತೆಗೆ ಉಳಿಸಲಾಗಿದೆ",
  "Saved to your account and to this browser, with their reviews and questions.": "ನಿಮ್ಮ ಖಾತೆಗೆ ಮತ್ತು ಈ ಬ್ರೌಸರ್‌ಗೆ ಉಳಿಸಲಾಗಿದೆ, ಅವುಗಳ ಪರಿಶೀಲನೆಗಳು ಮತ್ತು ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ.",
  "Saved to your account.": "ನಿಮ್ಮ ಖಾತೆಗೆ ಉಳಿಸಲಾಗಿದೆ.",
- "Saved with agreement": "ಒಪ್ಪಂದದೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ",
  "Saved. AI review will use {0}.": "ಉಳಿಸಲಾಗಿದೆ. AI ಪರಿಶೀಲನೆ {0} ಬಳಸುತ್ತದೆ.",
  "Search saved agreements": "ಉಳಿಸಿದ ಒಪ್ಪಂದಗಳನ್ನು ಹುಡುಕಿ",
  "Security video is kept for a limited time": "ಭದ್ರತಾ ವಿಡಿಯೋವನ್ನು ಸೀಮಿತ ಸಮಯದವರೆಗೆ ಇಡಲಾಗುತ್ತದೆ",
@@ -938,5 +937,6 @@
  "Sent ✓": "ಕಳುಹಿಸಲಾಗಿದೆ ✓",
  "Sent from your Gmail to {to}.": "ನಿಮ್ಮ Gmail ನಿಂದ {to} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
  "Send to {to}?": "{to} ಗೆ ಕಳುಹಿಸಬೇಕೇ?",
- "Your ClearTerms review: {name}": "ನಿಮ್ಮ ClearTerms ಪರಿಶೀಲನೆ: {name}"
+ "Your ClearTerms review: {name}": "ನಿಮ್ಮ ClearTerms ಪರಿಶೀಲನೆ: {name}",
+ "Saved in your Library →": "ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ →"
 }
