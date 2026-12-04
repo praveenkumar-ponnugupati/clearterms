@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClearTerms</title>
+<style>
+  :root{--ink:#0a0f1a;--muted:#4a5462;--line:#d8dde4;--brand:#047857;--mint:#6ee7b7;--bg:#fff}
+  @media (prefers-color-scheme:dark){:root{--ink:#f1f4f7;--muted:#aab3bf;--line:#2a3441;--bg:#111a2a}}
+  body{margin:0;width:300px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .m{width:28px;height:28px;border-radius:8px;background:#0a0f1a;display:grid;place-items:center}
+  .m svg{width:16px;height:16px}
+  h1{font-size:15px;margin:0}
+  main{padding:14px 16px 16px}
+  p{margin:0 0 12px;color:var(--muted)}
+  #status b{color:var(--ink)}
+  button,a.btn{display:block;width:100%;box-sizing:border-box;text-align:center;font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;text-decoration:none}
+  #review{background:var(--brand);color:#fff}
+  #review:disabled{opacity:.5;cursor:default}
+  a.btn{margin-top:8px;background:transparent;color:var(--brand);border:1px solid var(--line)}
+  small{display:block;margin-top:12px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>ClearTerms</h1></header>
+<main>
+  <p id="status" role="status">Looking for terms on this page…</p>
+  <button id="review" type="button" disabled>Review terms on this page</button>
+  <a class="btn" id="open" href="https://clearterms-brown.vercel.app/#/app" target="_blank" rel="noopener">Open ClearTerms</a>
+  <small>Terms are found on your device. Nothing is sent until you choose Review.</small>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

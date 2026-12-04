@@ -939,5 +939,6 @@
  "Send to {to}?": "发送至 {to}？",
  "Your ClearTerms review: {name}": "您的 ClearTerms 审查：{name}",
  "Saved in your Library →": "已保存到您的资料库 →",
- "View full agreement": "查看完整协议"
+ "View full agreement": "查看完整协议",
+ "Terms received from {site}. Reviewing now.": "已从 {site} 收到条款。正在审查。"
 }

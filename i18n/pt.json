@@ -939,5 +939,6 @@
  "Send to {to}?": "Enviar para {to}?",
  "Your ClearTerms review: {name}": "Sua revisão do ClearTerms: {name}",
  "Saved in your Library →": "Salvo na sua Biblioteca →",
- "View full agreement": "Ver o contrato completo"
+ "View full agreement": "Ver o contrato completo",
+ "Terms received from {site}. Reviewing now.": "Termos recebidos de {site}. Revisando agora."
 }
