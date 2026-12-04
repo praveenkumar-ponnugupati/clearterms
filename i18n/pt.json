@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "Solte um PDF, arquivo do Word ou foto de um contrato de aluguel…",
  "Paste the fine print from any sign-up page…": "Cole as letras miúdas de qualquer página de cadastro…",
  "Basic check done on this device for common risky wording. It can miss terms.": "Verificação básica feita neste dispositivo, buscando frases de risco comuns. Ela pode deixar termos passarem.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "Revisado por {ai}. O ClearTerms não guarda uma cópia.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "Revisado por {ai}. O ClearTerms não guarda o seu texto.",
  "Checked on this device. Nothing is sent.": "Verificado neste dispositivo. Nada é enviado.",
  "Review agreement": "Revisar contrato",
  "Paste the text, drop a file or paste a link.": "Cole o texto, solte um arquivo ou cole um link.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "Grátis, sem cadastro",
  "Files are read on your device": "Os arquivos são lidos no seu dispositivo",
  "PDFs, Word files and photos are turned into text in your browser.": "PDFs, arquivos do Word e fotos são transformados em texto no seu navegador.",
- "No copies kept": "Nenhuma cópia guardada",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "O texto vai para o serviço de IA para a revisão. O ClearTerms não guarda uma cópia.",
+ "Your text isn’t kept": "Seu texto não é guardado",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "O texto vai para o serviço de IA para a revisão. O ClearTerms não guarda o seu texto. As revisões ficam guardadas por 30 dias, bloqueadas com uma chave criada a partir do próprio contrato.",
  "Free to use.": "Grátis para usar.",
  "Sign in to save your library across devices": "Entre para salvar sua biblioteca em todos os dispositivos",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Os arquivos são lidos no seu navegador. Depois, o texto é enviado ao servidor do ClearTerms e ao serviço de IA indicado para a revisão e suas perguntas; o ClearTerms não guarda uma cópia. Se você colar um link, nosso servidor baixa essa página para você. Os contratos salvos vão para sua conta quando você está conectado; caso contrário, ficam neste navegador.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Os arquivos são lidos no seu navegador. Depois, o texto é enviado ao servidor do ClearTerms e ao serviço de IA indicado para a revisão e suas perguntas; o ClearTerms não guarda o seu texto. Para que o mesmo contrato possa ser revisado de novo na hora, a revisão fica guardada por 30 dias, bloqueada com uma chave criada a partir do texto do contrato: só quem enviar o mesmo texto pode abri-la. Se você colar um link, nosso servidor baixa essa página para você. Os contratos salvos vão para sua conta quando você está conectado; caso contrário, ficam neste navegador.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "Cada citação é conferida com o seu texto, e os pontos cujas citações não são encontradas ficam de fora. Mesmo assim, ele pode deixar coisas passarem, então use-o como guia, não como garantia.",
  "No. Sign in with Google only if you want your library saved across devices.": "Não. Entre com o Google só se quiser salvar sua biblioteca em todos os dispositivos.",
  "Free. No account needed.": "Grátis. Não precisa de conta.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "A análise rápida continua funcionando. Seu limite recomeça em {date}.",
  "The quick check still works. A higher plan allows longer documents.": "A análise rápida continua funcionando. Um plano maior aceita documentos mais longos.",
  "See plans": "Ver planos",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Seu plano guarda até {n} contratos. Exclua um ou veja os planos para ter mais."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Seu plano guarda até {n} contratos. Exclua um ou veja os planos para ter mais.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "Esta revisão foi reaproveitada de uma revisão anterior exatamente do mesmo texto, por isso foi instantânea."
 }

@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "ભાડા કરારની PDF, Word ફાઇલ અથવા ફોટો અહીં મૂકો…",
  "Paste the fine print from any sign-up page…": "કોઈ પણ સાઇન-અપ પેજની ઝીણા અક્ષરની શરતો અહીં પેસ્ટ કરો…",
  "Basic check done on this device for common risky wording. It can miss terms.": "સામાન્ય જોખમી શબ્દો માટે આ ડિવાઇસ પર સાદી તપાસ થઈ. તેમાં કેટલીક શરતો ચૂકી જવાય એવું બની શકે.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "{ai} દ્વારા તપાસ થઈ. ClearTerms તેની નકલ રાખતું નથી.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "{ai} દ્વારા તપાસ થઈ. ClearTerms આપનું લખાણ રાખતું નથી.",
  "Checked on this device. Nothing is sent.": "આ ડિવાઇસ પર જ તપાસ થઈ. કંઈ મોકલાતું નથી.",
  "Review agreement": "કરાર તપાસો",
  "Paste the text, drop a file or paste a link.": "લખાણ પેસ્ટ કરો, ફાઇલ મૂકો અથવા લિંક પેસ્ટ કરો.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "મફત, સાઇન-અપની જરૂર નથી",
  "Files are read on your device": "ફાઇલો આપના ડિવાઇસ પર જ વંચાય છે",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF, Word ફાઇલો અને ફોટા આપના બ્રાઉઝરમાં જ લખાણમાં ફેરવાય છે.",
- "No copies kept": "કોઈ નકલ રાખવામાં આવતી નથી",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "તપાસ માટે લખાણ AI સેવાને મોકલાય છે. ClearTerms તેની નકલ રાખતું નથી.",
+ "Your text isn’t kept": "આપનું લખાણ રાખવામાં આવતું નથી",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "તપાસ માટે લખાણ AI સેવાને મોકલાય છે. ClearTerms આપનું લખાણ રાખતું નથી. તપાસ 30 દિવસ રાખવામાં આવે છે, અને કરારમાંથી જ બનાવેલી ચાવીથી લૉક રહે છે.",
  "Free to use.": "વાપરવા માટે મફત.",
  "Sign in to save your library across devices": "આપની લાઇબ્રેરી બધાં ડિવાઇસ પર સાચવવા સાઇન ઇન કરો",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ફાઇલો આપના બ્રાઉઝરમાં વંચાય છે. પછી લખાણ ClearTerms સર્વરને અને ત્યાંથી તપાસ તથા આપના પ્રશ્નો માટે દર્શાવેલી AI સેવાને મોકલાય છે; ClearTerms તેની નકલ રાખતું નથી. જો આપ લિંક પેસ્ટ કરો, તો અમારું સર્વર આપના માટે એ પેજ ડાઉનલોડ કરે છે. આપ સાઇન ઇન હો ત્યારે સાચવેલા કરારો આપના એકાઉન્ટમાં જાય છે, નહીંતર તે આ બ્રાઉઝરમાં જ રહે છે.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ફાઇલો આપના બ્રાઉઝરમાં વંચાય છે. પછી લખાણ ClearTerms સર્વરને અને ત્યાંથી તપાસ તથા આપના પ્રશ્નો માટે દર્શાવેલી AI સેવાને મોકલાય છે; ClearTerms આપનું લખાણ રાખતું નથી. એ જ કરારની ફરી તરત તપાસ થઈ શકે તે માટે તપાસ 30 દિવસ રાખવામાં આવે છે, અને કરારના લખાણમાંથી બનાવેલી ચાવીથી લૉક રહે છે: એ જ લખાણ મોકલનાર જ તેને ખોલી શકે છે. જો આપ લિંક પેસ્ટ કરો, તો અમારું સર્વર આપના માટે એ પેજ ડાઉનલોડ કરે છે. આપ સાઇન ઇન હો ત્યારે સાચવેલા કરારો આપના એકાઉન્ટમાં જાય છે, નહીંતર તે આ બ્રાઉઝરમાં જ રહે છે.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "દરેક અવતરણ આપના લખાણ સાથે મેળવવામાં આવે છે, અને જે મુદ્દાનાં અવતરણ ન મળે તે કાઢી નાખવામાં આવે છે. છતાં તે કંઈક ચૂકી શકે છે, તેથી તેને માર્ગદર્શન તરીકે વાપરો, ગેરંટી તરીકે નહીં.",
  "No. Sign in with Google only if you want your library saved across devices.": "ના. આપની લાઇબ્રેરી બધાં ડિવાઇસ પર સાચવવી હોય તો જ Google વડે સાઇન ઇન કરો.",
  "Free. No account needed.": "મફત. એકાઉન્ટની જરૂર નથી.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "ઝડપી સ્કેન હજુ પણ ચાલે છે. આપની મર્યાદા {date} ના રોજ ફરી શરૂ થશે.",
  "The quick check still works. A higher plan allows longer documents.": "ઝડપી સ્કેન હજુ પણ ચાલે છે. ઊંચા પ્લાનમાં લાંબા દસ્તાવેજો ચાલે છે.",
  "See plans": "પ્લાન જુઓ",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "આપના પ્લાનમાં {n} કરારો સુધી સાચવી શકાય છે. એક ડિલીટ કરો, અથવા વધુ માટે પ્લાન જુઓ."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "આપના પ્લાનમાં {n} કરારો સુધી સાચવી શકાય છે. એક ડિલીટ કરો, અથવા વધુ માટે પ્લાન જુઓ.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "આ તપાસ બરાબર આ જ લખાણની અગાઉની તપાસમાંથી ફરી વાપરવામાં આવી છે, તેથી તે તરત મળી."
 }
