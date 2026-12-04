@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClearTerms: Understand any agreement before you sign</title>
 <meta name="description" content="ClearTerms reads contracts, terms of service, waivers and credit card offers and explains the costs, deadlines and rights in plain English, with the exact wording for every point.">
-<meta name="theme-color" content="#0f6b55">
+<meta name="theme-color" content="#0a0f1a">
 <style>
-:root{--ink:#0e1a17;--ink-2:#34423f;--muted:#64716d;--faint:#66726e;--line:#e3e8e6;--line-2:#d3dad7;--bg:#fff;--bg-2:#f5f7f6;--brand:#0f6b55;--brand-600:#0a5544;--brand-50:#edf6f2;--brand-100:#d3ebe1;--red:#b42318;--red-50:#fef4f3;--red-100:#fde1de;--amber:#93560a;--amber-50:#fff8ec;--amber-100:#fbe7c4;--blue:#2c5c9c;--blue-50:#eff5fd;--r-sm:8px;--r:12px;--r-lg:18px;--r-xl:24px;--shadow-sm:0 1px 2px #0e1a170d;--shadow:0 1px 2px #0e1a170a,0 8px 24px #0e1a170f;--shadow-lg:0 2px 6px #0e1a170d,0 24px 60px #0e1a171f;--ease:cubic-bezier(.2,.8,.2,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--ink:#0a0f1a;--ink-2:#1e2733;--muted:#4a5462;--faint:#56606e;--line:#d8dde4;--line-2:#bfc7d1;--bg:#fff;--bg-2:#f1f4f7;--brand:#047857;--brand-600:#065f46;--brand-50:#e9f8f1;--brand-100:#bfe9d4;--mint:#6ee7b7;--night:#0a0f1a;--night-2:#111a2a;--red:#b42318;--red-50:#fef3f2;--red-100:#fecdca;--amber:#8a4b05;--amber-50:#fffaeb;--amber-100:#fedf89;--blue:#1d4ed8;--blue-50:#eff4ff;--r-sm:8px;--r:12px;--r-lg:16px;--r-xl:22px;--shadow-sm:0 1px 2px #0a0f1a14;--shadow:0 1px 3px #0a0f1a14,0 10px 28px #0a0f1a14;--shadow-lg:0 4px 10px #0a0f1a14,0 30px 70px #0a0f1a2e;--ease:cubic-bezier(.2,.8,.2,1);--font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -556,6 +556,252 @@ h1,h2,h3,p,li,label,summary,.eyebrow,.plan,.lead{overflow-wrap:break-word}
 #coverageNote{margin:-4px 0 0;font-size:12.5px;color:var(--muted)}
 .cost-math .cost-notes{margin-top:12px}
 @media (max-width:360px){.verdict .facts{grid-template-columns:1fr}.fact{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline}.fact b{grid-column:2;grid-row:1 / span 2;text-align:end}.fact .k{grid-column:1}.fact .s{grid-column:1}}
+/* =====================================================================
+   Design v2: high contrast, dark "night" hero and accents, emerald brand.
+   This layer sits after the base styles and overrides them; markup,
+   IDs and translated text are unchanged.
+   ===================================================================== */
+body{font-size:15.5px;color:var(--ink)}
+::selection{background:#a7f3d0;color:var(--night)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+a{color:var(--brand-600);text-underline-offset:3px}
+
+/* Header */
+.top{background:#ffffffeb;border-bottom:1px solid var(--line);box-shadow:0 1px 0 #0a0f1a08}
+.brand{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.mark{width:32px;height:32px;border-radius:10px;background:var(--night);color:var(--mint);box-shadow:inset 0 0 0 1px #ffffff1f,0 2px 6px #0a0f1a33}
+.mark svg{width:17px;height:17px}
+.nav a{color:var(--ink-2);font-weight:600}
+.nav a:hover{background:var(--bg-2);color:var(--ink)}
+.nav a[aria-current=page]{background:var(--night);color:#fff}
+.lang-pick{color:var(--ink);border:1px solid var(--line)}
+.account-btn{border-color:var(--line-2)}
+.avatar{background:var(--night);color:var(--mint)}
+
+/* Buttons */
+.btn{font-weight:650;border-radius:11px}
+.primary{background:var(--brand);color:#fff;box-shadow:inset 0 1px 0 #ffffff2e,0 1px 2px #065f4640,0 6px 16px -6px #04785799}
+.primary:hover{background:var(--brand-600)}
+.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+.secondary:hover{border-color:var(--ink);background:#fff}
+.ghost{color:var(--ink)}
+.ghost:hover{background:var(--bg-2)}
+.btn.lg{height:54px;padding:0 26px;font-size:16.5px;border-radius:14px}
+#openAppBtn,#newReviewBtn{background:var(--night);box-shadow:0 1px 2px #0a0f1a40}
+#openAppBtn:hover,#newReviewBtn:hover{background:#1f2a3c}
+
+/* Home: dark hero */
+.hero{background:radial-gradient(900px 520px at 88% -8%,#0f766e66 0,#0f766e00 62%),radial-gradient(700px 460px at -8% 105%,#04785740 0,#04785700 60%),linear-gradient(180deg,#0a0f1a,#0d1524);color:#fff;padding:104px 0 96px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
+.hero .display{color:#fff;font-weight:800;letter-spacing:-.04em}
+.display em{background:linear-gradient(100deg,#6ee7b7,#34d399 45%,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#d3dbe6}
+.hero .eyebrow{background:#ffffff12;border-color:#ffffff2e;color:#e7fff4;box-shadow:none}
+.hero .eyebrow b{background:var(--mint);color:var(--night)}
+.hero .btn.primary{background:var(--mint);color:var(--night);box-shadow:0 0 0 1px #6ee7b7,0 10px 30px -8px #34d399aa}
+.hero .btn.primary:hover{background:#a7f3d0}
+.hero .btn.secondary{background:transparent;color:#fff;border-color:#ffffff59}
+.hero .btn.secondary:hover{background:#ffffff14;border-color:#fff}
+.hero-note{color:#c3ccd8;font-size:13.5px}
+.hero-note svg{color:var(--mint)}
+.hero-uses{color:#aab5c4}
+.preview{border:1px solid #ffffff26;box-shadow:0 0 0 8px #ffffff0a,0 40px 90px -20px #000000b3;border-radius:20px}
+.preview-bar{background:#f4f6f9}
+.preview-bar i:nth-child(1){background:#ff5f57}.preview-bar i:nth-child(2){background:#febc2e}.preview-bar i:nth-child(3){background:#28c840}
+.preview-bar span{color:var(--ink-2);font-weight:600}
+.pv-summary{background:var(--night);border:1px solid #1f2a3c}
+.pv-summary small{color:var(--mint);opacity:1}
+.pv-item{color:#7a1a12;border-width:1.5px}
+.pv-item.amber{color:#6b3a04}
+.pv-quote{color:var(--ink-2);border-inline-start:3px solid var(--brand)}
+.pv-msg.q{background:var(--night)}
+.pv-msg.a{color:var(--ink);border-color:var(--line-2)}
+
+/* Home: sections */
+.section{padding:104px 0}
+.section.alt{background:var(--bg-2)}
+.kicker{display:inline-block;color:var(--brand-600);background:var(--brand-50);border:1px solid var(--brand-100);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:750;letter-spacing:.06em}
+.h2{font-weight:800;letter-spacing:-.035em;margin:16px 0 14px}
+.section-head p{color:var(--ink-2);font-size:17.5px}
+.step{position:relative;border:1px solid var(--line);border-radius:var(--r-xl);padding:30px 28px;box-shadow:var(--shadow-sm);transition:transform .2s var(--ease),box-shadow .2s}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.step-num{width:44px;height:44px;border-radius:13px;background:var(--night);color:var(--mint);font-size:18px;font-weight:800}
+.step h3,.feature h3,.plan h3,.use h3{font-size:18px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.step p,.feature p,.use p{color:var(--ink-2);font-size:14.5px}
+.features{gap:16px;background:transparent;border:0;border-radius:0;overflow:visible}
+.feature{border:1px solid var(--line);border-radius:var(--r-xl);padding:32px 30px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.feature:hover{border-color:var(--brand-100);box-shadow:var(--shadow)}
+.ficon{width:46px;height:46px;border-radius:13px;background:var(--brand);color:#fff;box-shadow:0 8px 18px -8px #047857}
+.ficon svg{width:22px;height:22px}
+.feature.wide{display:grid;grid-template-columns:46px 1fr;column-gap:20px;align-items:start}
+.feature.wide .ficon{grid-row:1 / span 2;margin:0}
+
+/* Privacy section on night */
+#security{background:var(--night);color:#fff}
+#security .h2{color:#fff}
+#security .lead{color:#d3dbe6}
+#security .kicker{background:#6ee7b71a;border-color:#6ee7b74d;color:var(--mint)}
+#security .checks li{background:#ffffff0a;border:1px solid #ffffff1f;border-radius:14px}
+#security .checks b{color:#fff}
+#security .checks span{color:#c3ccd8}
+#security .checks li svg{color:var(--mint)}
+
+/* Plans */
+.plan{border:1.5px solid var(--line);border-radius:var(--r-xl);padding:32px}
+.plan .price{font-size:40px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.plan .per{color:var(--muted)}
+.plan ul{color:var(--ink-2)}
+.plan.featured{background:var(--night);color:#fff;border-color:var(--night);box-shadow:var(--shadow-lg)}
+.plan.featured h3,.plan.featured .price{color:#fff}
+.plan.featured .per,.plan.featured ul{color:#c3ccd8}
+.plan.featured li svg{color:var(--mint)}
+.plan.featured .btn.primary{background:var(--mint);color:var(--night)}
+.plan.featured .btn.primary:hover{background:#a7f3d0}
+
+.plans{grid-template-columns:repeat(auto-fit,minmax(280px,380px));justify-content:center}
+/* FAQ */
+.faq{border-top:1.5px solid var(--line-2)}
+.faq details{border-bottom:1.5px solid var(--line-2)}
+.faq summary{font-size:17px;font-weight:700;color:var(--ink);padding:22px 4px}
+.faq summary:hover{color:var(--brand-600)}
+.faq summary::after{border-color:var(--ink)}
+.faq p{color:var(--ink-2);font-size:15.5px}
+
+/* CTA */
+.cta{background:var(--bg-2);padding-bottom:104px}
+.cta-box{background:radial-gradient(600px 300px at 92% 0,#34d39959 0,#34d39900 70%),linear-gradient(135deg,#065f46,#047857 55%,#0f766e);border-radius:28px;box-shadow:0 30px 70px -30px #065f46}
+.cta-box h2{font-weight:800}
+.cta-box p{color:#e6fff4}
+.cta-box .btn.light{color:var(--night)}
+
+/* Footer on night */
+.site-foot{background:var(--night);border-top:0;color:#aab5c4}
+.foot-grid h3{color:#fff}
+.foot-grid a{color:#c3ccd8}.foot-grid a:hover{color:#fff}
+.foot-grid a.brand{color:#fff}
+.site-foot .mark{background:#ffffff14}
+.foot-legal{border-top-color:#ffffff1f}
+
+/* ---------- Workspace ---------- */
+.page{background:var(--bg-2)}
+.page-head h1{font-size:32px;font-weight:800;letter-spacing:-.035em}
+.page-head p{color:var(--ink-2);font-size:15px}
+.card{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 1px 2px #0a0f1a0f,0 4px 14px #0a0f1a0a}
+.inputcard{padding:26px;border-radius:var(--r-xl)}
+.cardhead h2,.field-label{color:var(--ink);font-weight:700}
+.quiet,.helper{color:var(--muted)}
+textarea,.name-input,.search input{border:1.5px solid var(--line-2)}
+#agreement{background:#fbfcfd;color:var(--ink);font-size:13px}
+textarea:focus,.name-input:focus,.search input:focus{border-color:var(--brand);box-shadow:0 0 0 4px #0478572e}
+.drop-hint{background:#e9f8f1f2;border-color:var(--brand);color:var(--brand-600)}
+.mode-opt{border:1.5px solid var(--line-2)}
+.mode-opt:has(input:checked){border-color:var(--brand);background:var(--brand-50);box-shadow:0 0 0 3px #0478571f}
+.primary-row #reviewBtn{height:52px;font-size:16px;border-radius:13px}
+.linkbtn,.link-btn{color:var(--brand-600);text-decoration-color:#06574680}
+
+/* Results */
+.title-input{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.rh-meta{color:var(--muted)}
+.tabs{gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:#fff;width:max-content;max-width:100%}
+.tabs button{height:38px;border:0;border-radius:9px;color:var(--ink-2);padding:0 16px}
+.tabs button:hover{background:var(--bg-2);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--night);color:#fff}
+.tabs button[aria-selected=true] .tab-count{background:#ffffff26;border-color:transparent;color:#fff}
+.tab-count{color:var(--ink);border-color:var(--line-2)}
+.short-version{background:radial-gradient(520px 220px at 100% 0,#10b98140 0,#10b98100 70%),linear-gradient(150deg,#0a0f1a,#111d2e);border:1px solid #1f2a3c;padding:26px 28px;border-radius:var(--r-xl);box-shadow:var(--shadow)}
+.short-version p{font-size:19px;line-height:1.45;font-weight:600;letter-spacing:-.015em;color:#fff}
+.fact{background:#ffffff0f;border-color:#ffffff29}
+.fact:hover{background:#ffffff1f}
+.fact .k,.fact .s{color:#c3ccd8}
+.fact b{color:#fff}
+.verdict-legal{color:#c3ccd8}
+.priority-box{border:1px solid var(--line);border-inline-start:5px solid var(--red);border-radius:var(--r-lg);padding:20px 22px}
+.priority-box h2{color:#7a1a12;font-size:16px;font-weight:750}
+.risk-rank{background:var(--red);color:#fff;border-color:var(--red)}
+.risk-item.review .risk-rank{background:var(--amber-50);color:var(--amber);border:1.5px solid #f5b544}
+.risk-head b{font-size:15px;font-weight:700;color:var(--ink)}
+.risk-meaning{color:var(--ink-2);font-size:14px}
+.risk-quote,.quote{border-inline-start:3px solid var(--brand);background:var(--bg-2);color:var(--ink-2)}
+.sev.high,.sev-tag.high{background:var(--red);color:#fff}
+.sev.review,.sev-tag.review{background:var(--amber-100);color:#5c3204}
+.sev.info,.sev-tag.info{background:var(--brand-100);color:var(--brand-600)}
+.cost-card{border:1px solid var(--line);border-top:4px solid var(--brand)}
+.cost-icon,.law-icon{background:var(--night);color:var(--mint)}
+.cost-total{background:var(--brand-50);border:1.5px solid var(--brand-100)}
+.cost-total strong{color:var(--brand-600);font-weight:800}
+.cost-total.worst{background:var(--amber-50);border-color:var(--amber-100)}
+.cost-total .k,.cost-total .s,.cost-line .when{color:var(--ink-2)}
+.cost-line{border-color:var(--line-2)}
+.law-card{border:1px solid var(--line);border-top:4px solid var(--blue)}
+.law-title h2,.law-place,.law-inline b{color:#1e3a8a}
+.law-note{border-inline-start-color:var(--blue);background:#fafbff}
+.terms-card,.todo{border-top:4px solid var(--night)}
+.term-row dt{color:var(--ink-2)}
+.notice{border:1.5px solid var(--amber-100);color:#5c3204}
+.chip{border:1.5px solid var(--line-2);color:var(--ink);font-weight:650}
+.chip[aria-pressed=true]{background:var(--night);border-color:var(--night)}
+.review-group h2,.review-group h3{font-weight:750}
+.section-item b{color:var(--ink);font-weight:700}
+.section-item span,.review-group li{color:var(--ink-2)}
+.chat-log{background:var(--bg-2);border:1px solid var(--line)}
+.chat-message.user{background:var(--night)}
+.chat-message.assistant{border-color:var(--line-2);color:var(--ink)}
+.doc pre{color:var(--ink)}
+.doc mark{background:#fde68a;box-shadow:0 0 0 2px #fde68a}
+.disclaimer,.about{color:var(--muted)}
+
+/* Library */
+.lib-card{border-radius:var(--r-xl);padding:22px;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+.lib-card:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:var(--shadow)}
+.lib-card h3{font-size:17px;font-weight:750}
+.lib-summary{color:var(--ink-2)}
+.lib-banner{border:1px solid var(--brand-100);background:var(--brand-50)}
+.where.cloud{background:var(--brand-100);color:var(--brand-600)}
+
+/* Toast, dialogs, menus */
+.toast{background:var(--night)}
+.dialog{border-radius:22px;border:1px solid var(--line)}
+.dialog::backdrop{background:#0a0f1a8c}
+.dialog h2{font-weight:800;letter-spacing:-.03em}
+.dialog p{color:var(--ink-2)}
+.account-menu,.more-menu{border-color:var(--line-2)}
+
+/* Mobile tab bar */
+.tabbar a{color:var(--ink-2)}
+.tabbar a[aria-current=page]{background:var(--night);color:#fff}
+
+@media(max-width:700px){.section{padding:72px 0}.hero{padding:64px 0 64px}.feature.wide{grid-template-columns:1fr}.feature.wide .ficon{grid-row:auto;margin-bottom:18px}.tabs{width:100%}}
+@media(prefers-reduced-motion:reduce){.step:hover,.lib-card:hover{transform:none}}
+@media(prefers-contrast:more){:root{--line:#8b96a3;--line-2:#5f6b78;--muted:#2b3440;--ink-2:#0a0f1a}.hero .lead,.hero-note,#security .checks span{color:#fff}}
+@media print{.hero,#security,.site-foot,.short-version{background:#fff!important;color:#000!important}.hero .display,.short-version p{color:#000!important}}
+/* Results v2: verdict level, calm top points, in your favor, scenarios */
+.verdict-level{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:750;letter-spacing:.01em;padding:6px 12px 6px 10px;border-radius:99px;margin-bottom:12px;background:#ffffff14;border:1px solid #ffffff2e;color:#fff}
+.verdict-level .dot{width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px #34d39933}
+.verdict-level.watch .dot{background:#fbbf24;box-shadow:0 0 0 4px #fbbf2433}
+.verdict-level.careful .dot{background:#f87171;box-shadow:0 0 0 4px #f8717133}
+.priority-box{border-inline-start:1px solid var(--line);border-top:4px solid var(--night)}
+.priority-box h2{color:var(--ink)}
+.risk-rank,.risk-item.review .risk-rank{background:var(--night);color:#fff;border:0}
+.risk-item.odd .risk-rank{background:var(--red)}
+.risk-head{align-items:center}
+.norm-tag{font-size:11.5px;font-weight:650;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.norm-tag.odd{color:#fff;background:var(--red);border-color:var(--red)}
+.risk-avoid{margin:2px 0 6px;padding:8px 12px;border-radius:10px;background:var(--brand-50);border:1px solid var(--brand-100);font-size:13.5px;line-height:1.45;color:var(--ink)}
+.risk-avoid b{color:var(--brand-600)}
+.favor-card,.scen-card{padding:20px 22px}
+.favor-card{border-top:4px solid var(--brand)}
+.scen-card{border-top:4px solid var(--amber)}
+.favor-card h2,.scen-card h2{font-size:16px;font-weight:750;letter-spacing:-.01em;margin:0 0 10px}
+.favor-list,.scen-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.favor-list li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:14px}
+.favor-list svg{width:18px;height:18px;padding:2px;border-radius:50%;background:var(--brand);color:#fff;margin-top:2px}
+.favor-list b,.scen-list b{font-weight:650;color:var(--ink)}
+.scen-list li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
+.scen-list summary{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.scen-if{color:var(--ink-2)}
+.scen-arrow{color:var(--muted);font-weight:700}
+.cost-total.calm{background:var(--bg-2);border-color:var(--line)}
+.cost-total.calm strong{color:var(--ink)}
 </style>
 </head>
 <body data-view="home">
@@ -686,10 +932,10 @@ h1,h2,h3,p,li,label,summary,.eyebrow,.plan,.lead{overflow-wrap:break-word}
 <button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true" data-tab="summary">Summary</button><button type="button" role="tab" id="tab-points" aria-controls="panel-points" aria-selected="false" tabindex="-1" data-tab="points">All points <span class="tab-count" id="pointsCount"></span></button><button type="button" role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="false" tabindex="-1" data-tab="ask" hidden>Ask</button><button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1" data-tab="text">Agreement text</button>
 </div>
 <div class="tabpanel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
-<section class="short-version verdict" id="shortVersion" aria-labelledby="verdictTitle"><h2 id="verdictTitle" class="sr-only">The short version</h2><p id="shortSummary"></p><div class="facts" id="verdictFacts" hidden></div><details class="verdict-legal" id="resultsDisclaimer"><summary>Not legal advice. ClearTerms can miss terms.</summary><p>ClearTerms is an automated tool, not a lawyer. It can miss terms, misread scanned pages, and its local law notes cover only some places and rules. Check each point against the full agreement. Before signing anything with large costs, a long commitment, or rights you give up, talk to a lawyer or a free consumer advice service.</p></details></section>
+<section class="short-version verdict" id="shortVersion" aria-labelledby="verdictTitle"><h2 id="verdictTitle" class="sr-only">The short version</h2><div class="verdict-level" id="verdictLevel" hidden></div><p id="shortSummary"></p><div class="facts" id="verdictFacts" hidden></div><details class="verdict-legal" id="resultsDisclaimer"><summary>Not legal advice. ClearTerms can miss terms.</summary><p>ClearTerms is an automated tool, not a lawyer. It can miss terms, misread scanned pages, and its local law notes cover only some places and rules. Check each point against the full agreement. Before signing anything with large costs, a long commitment, or rights you give up, talk to a lawyer or a free consumer advice service.</p></details></section>
 <div class="about" id="coverageNote" hidden></div>
 <div class="notice warn" id="textWarnings" hidden><b>Check the text before relying on this review</b><ul id="textWarningList"></ul></div>
-<section id="priorityBox" class="priority-box" hidden><h2>Top risks</h2><div id="priorityFindings"></div><button class="linkbtn more-link" type="button" data-tab="points" id="allPointsLink">See all points →</button></section><div class="pair"><section class="cost-card" id="costBox" aria-labelledby="costTitle" hidden></section><section class="card terms-card" id="termsBox" aria-labelledby="termsTitle" hidden></section></div>
+<section id="priorityBox" class="priority-box" hidden><h2>What matters most</h2><div id="priorityFindings"></div><button class="linkbtn more-link" type="button" data-tab="points" id="allPointsLink">See all points →</button></section><div class="pair"><section class="card favor-card" id="favorBox" hidden></section><section class="card scen-card" id="scenBox" hidden></section></div><div class="pair"><section class="cost-card" id="costBox" aria-labelledby="costTitle" hidden></section><section class="card terms-card" id="termsBox" aria-labelledby="termsTitle" hidden></section></div>
 
 <div class="notice ai-action" id="aiAction" hidden><b id="aiActionTitle"></b><span id="aiActionText"></span><div class="ai-action-buttons"><button class="btn primary" id="aiActionSignIn" type="button">Sign in with Google</button><button class="btn secondary" id="aiActionKey" type="button">Add my own API key</button></div></div>
 <div class="pair"><section class="law-card" id="lawBox" aria-labelledby="lawTitle" hidden></section><section class="card todo" id="todoBox" aria-labelledby="todoTitle" hidden><h2 id="todoTitle">Before you sign</h2><div id="optoutFound"></div><ul class="checklist steps" id="todoChecklist"></ul><div class="ask-head"><h3>Ask the company</h3><button class="linkbtn" id="copyAsk" type="button">Copy all questions</button></div><ol id="todoQuestions"></ol></section></div>
@@ -817,7 +1063,19 @@ const bySeverity=items=>items.map((x,i)=>({x,i,s:severity(x)})).sort((a,b)=>b.s-
 const firstSentence=s=>{const m=String(s||'').match(/^.*?[.!?](?=\s|$)/);return (m?m[0]:String(s||'')).trim()};
 const tidyQuote=q=>{q=String(q||'').replace(/\s+/g,' ').trim();if(q.startsWith('…'))q='…'+q.slice(1).replace(/^[^\s]*\s+/,'');return q};
 const clip=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s};
-function riskMarkup(x,i){return `<article class="risk-item ${x.level}"><div class="risk-rank">${i+1}</div><div><div class="risk-head"><span class="sev ${x.level}">${esc(t(LEVEL_LABELS[x.level]||'Also check'))}</span><b>${esc(t(x.title))}</b></div><p class="risk-meaning">${esc(firstSentence(t(x.desc)))}</p><button class="link-btn" type="button" data-jump="${esc(x.title)}">${esc(t('See exact words and a question'))} →</button></div></article>`}
+function riskMarkup(x,i){const tag=x.typical===false?`<span class="norm-tag odd">${esc(t('Unusual'))}</span>`:x.typical===true?`<span class="norm-tag">${esc(t('Normal for this kind of agreement'))}</span>`:'';return `<article class="risk-item ${x.level}${x.typical===false?' odd':''}"><div class="risk-rank">${i+1}</div><div><div class="risk-head"><b>${esc(t(x.title))}</b>${tag}</div><p class="risk-meaning">${esc(firstSentence(t(x.desc)))}</p>${x.avoid?`<p class="risk-avoid"><b>${esc(t('How to avoid it:'))}</b> ${esc(t(x.avoid))}</p>`:''}<button class="link-btn" type="button" data-jump="${esc(x.title)}">${esc(t('See exact words and a question'))} →</button></div></article>`}
+// The quick check on this device: a verdict level, practical tips and terms in the reader's favor, found by wording.
+// The AI review returns the same parts itself (see contract-analysis.js).
+const SEVERE_RX=/indemnif|legal costs|injury claims|right to sue|personal guarantee|perjury|pay for someone/i;
+function localVerdict(items){if(!items.length)return null;const s=x=>[x.title,x.desc].join(' ');return{level:items.some(x=>SEVERE_RX.test(s(x)))?'careful':items.some(x=>x.level==='high'||x.level==='review')?'watch':'standard',headline:''}}
+const AVOID_RULES=[[/cash advance/i,'Don’t use the card for cash, such as at ATMs.'],[/balance transfer|moving debt|transferred balance/i,'Pay off moved balances before the low rate ends.'],[/minimum payment|smallest amount/i,'Pay the full balance by the due date each month.'],[/renew|free or low-cost trial|\btrial\b/i,'Set a reminder to cancel before the renewal or trial ends.'],[/late (?:fee|payment|charge)|missed payment|missing a payment|default/i,'Pay on time, for example with automatic payments.'],[/arbitrat/i,'Check whether you can opt out within the stated time.']];
+const withAvoid=items=>items.map(x=>{if(x.avoid)return x;const s=[x.title,x.desc].join(' '),r=AVOID_RULES.find(([rx])=>rx.test(s));return r?{...x,avoid:r[1]}:x});
+const FAVOR_RULES=[[/annual fee:?\s*(?:none|\$0(?:\.00)?\b)|no annual fee/i,'No annual fee'],[/0% (?:intro(?:ductory)?|promotional) (?:apr|rate)|(?:intro(?:ductory)?|promotional) (?:apr|rate) of 0%/i,'0% introductory rate for a limited time'],[/(?:not|never) charge you interest on (?:new )?purchases/i,'No interest on purchases if you pay in full by the due date'],[/you (?:may|can) cancel[^.\n]{0,40}any ?time|cancel at any time without/i,'You can cancel at any time'],[/full refund|money.?back guarantee|refund in full/i,'A refund is mentioned'],[/no (?:cancellation|early termination) fee/i,'No cancellation fee']];
+function localFavor(text){const out=[];for(const [rx,label] of FAVOR_RULES){const m=rx.exec(text);if(m)out.push({text:label,quote:sentenceFor(text,m)})}return out.slice(0,4)}
+const VERDICT_LABELS={standard:'Standard terms',watch:'A few things to watch',careful:'Read carefully before signing'};
+function renderExtras(extra){const v=extra.verdict,el=$('verdictLevel');el.hidden=!v;el.className='verdict-level '+(v?v.level:'');el.innerHTML=v?`<span class="dot" aria-hidden="true"></span>${esc(t(VERDICT_LABELS[v.level]))}`:'';if(v&&v.headline)$('shortSummary').textContent=v.headline;
+const fav=extra.inYourFavor||[],fb=$('favorBox');fb.hidden=!fav.length;fb.innerHTML=fav.length?`<h2>${esc(t('In your favor'))}</h2><ul class="favor-list">${fav.map(f=>`<li><svg aria-hidden="true"><use href="#i-check"/></svg><details class="term-fold"><summary><b>${esc(t(f.text))}</b></summary><blockquote class="risk-quote" translate="no">“${esc(f.quote)}”</blockquote></details></li>`).join('')}</ul>`:'';
+const sc=extra.scenarios||[],sb=$('scenBox');sb.hidden=!sc.length;sb.innerHTML=sc.length?`<h2>${esc(t('Depending on what you do'))}</h2><ul class="scen-list">${sc.map(x=>`<li><details class="term-fold"><summary><span class="scen-if">${esc(x.situation)}</span><span class="scen-arrow" aria-hidden="true">→</span><b>${esc(x.outcome)}</b></summary><blockquote class="risk-quote" translate="no">“${esc(x.quote)}”</blockquote></details></li>`).join('')}</ul>`:''}
 function agreementType(t){if(/credit card|annual percentage rate|APR for|minimum payment|cardmember/i.test(t))return 'Credit or payment terms';if(/release of liability|waiver and release|release and waiver|assumption of risk|participant release/i.test(t))return 'Waiver or release';if(/subscription|auto.?renew|recurring payment|free trial/i.test(t))return 'Subscription or service';if(/\bleases?\b|tenant|landlord|rental agreement/i.test(t))return 'Lease or rental';if(/employment|employee|job offer|non.?compete/i.test(t))return 'Work or employment';return 'General agreement'}
 // Library: saved agreements with their last review and chat. Signed in, they go to the user's Firestore
 // (users/{uid}/agreements, see firestore.rules; the chat is kept inside the review map). Signed out, they stay in this browser.
@@ -828,7 +1086,7 @@ function getSaved(){try{return JSON.parse(localStorage.getItem(savedKey)||'[]').
 function putSaved(items){localStorage.setItem(savedKey,JSON.stringify(items.slice(0,MAX_LOCAL).map(({source,...x})=>x)))}
 // Firestore rejects undefined values; a JSON round trip drops them.
 const plain=v=>v==null?null:JSON.parse(JSON.stringify(v));
-function reviewRecord(){const r=lib.result,chat=aiState.history.slice(-MAX_CHAT);if(!r&&!chat.length)return null;return plain({...(r?{summary:r.summary,note:r.note||'',countLabel:r.countLabel,items:r.items.map(({law,...x})=>x),...(r.costs?{costs:r.costs}:{})}:{}),chat})}
+function reviewRecord(){const r=lib.result,chat=aiState.history.slice(-MAX_CHAT);if(!r&&!chat.length)return null;return plain({...(r?{summary:r.summary,note:r.note||'',countLabel:r.countLabel,items:r.items.map(({law,...x})=>x),...(r.costs?{costs:r.costs}:{}),...(r.extra?{extra:r.extra}:{})}:{}),chat})}
 async function cloudCol(){if(!lib.db){if(!firebase.firestore)await loadLibrary(FIREBASE_SDK+'firebase-firestore-compat.js');lib.db=firebase.firestore()}return lib.db.collection('users').doc(authState.user.uid).collection('agreements')}
 async function loadCloud(){lib.cloud=[];lib.cloudError=false;if(!authState.user){renderLibrary();return}
 try{const snap=await (await cloudCol()).orderBy('updatedAt','desc').limit(100).get();lib.cloud=snap.docs.map(d=>{const x=d.data();return {id:d.id,source:'cloud',name:x.name,text:x.text||'',review:x.review||null,reviewSource:x.reviewSource||null,updatedAt:x.updatedAt?x.updatedAt.toMillis():Date.now()}})}catch(err){console.warn('Library could not be loaded.',err);lib.cloudError=true}renderLibrary()}
@@ -848,7 +1106,7 @@ function autosave(){const c=lib.current;if(!c||lib.restoring||box.value.trim()!=
 function updateSaveState(){const c=lib.current,edited=c&&(box.value.trim()!==c.text||$('agreementName').value.trim()!==c.name);$('saveAgreement').textContent=c?(edited?'Save changes':'Saved'):authState.user?'Save to account':'Save';$('saveState').textContent=!c?'Not saved yet':edited?'Unsaved changes':c.source==='cloud'?'Saved to your account':'Saved in this browser';$('chatSaved').hidden=!(c&&!edited)}
 function detachSaved(){lib.current=null;lib.result=null;updateSaveState()}
 function openSaved(x){go('app');lib.current={source:x.source,id:x.id,text:x.text.trim(),name:x.name};box.value=x.text;$('agreementName').value=x.name;updateCount();hideAiAction();resetChat();const r=x.review;
-if(r&&Array.isArray(r.items)){lib.restoring=true;hasReviewed=true;showResults(r.items,r.summary,r.note,r.countLabel,x.reviewSource||'basic',r.costs);lib.restoring=false}
+if(r&&Array.isArray(r.items)){lib.restoring=true;hasReviewed=true;showResults(r.items,r.summary,r.note,r.countLabel,x.reviewSource||'basic',r.costs,r.extra);lib.restoring=false}
 else{lib.result=null;hasReviewed=false;setStage('input')}
 if(r&&Array.isArray(r.chat)){aiState.history=r.chat.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string');aiState.history.forEach(m=>addChat(m.role,m.content))}
 updatePrivacy();updateSaveState();toast(`Opened “${x.name}”.`)}
@@ -897,13 +1155,13 @@ if(/\b(?:see|in|under|per)\s+(?:the\s+)?(?:attached|separate|accompanying)\s+(?:
 if(source==='basic'){const en=(lower.slice(0,30000).match(/\b(?:the|and|of|to|you|your|is|in|that|for|be|will|or)\b/g)||[]).length;if(words>=40&&en/Math.min(words,5000)<0.08)w.push(t('This text doesn’t look like English. The basic check only understands English.'))}
 return w}
 function showWarnings(text,source,found=0){const w=textWarnings(text,source,found);$('textWarningList').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('');$('textWarnings').hidden=!w.length}
-function hideExtras(){$('lawBox').hidden=true;$('costBox').hidden=true;for(const id of ['todoBox','textWarnings','termsBox','verdictFacts'])$(id).hidden=true}
+function hideExtras(){$('lawBox').hidden=true;$('costBox').hidden=true;for(const id of ['todoBox','textWarnings','termsBox','verdictFacts','verdictLevel','favorBox','scenBox'])$(id).hidden=true}
 function deadlineFindings(text){const out=[],rules=[{rx:/(?:report|notify|tell).{0,70}(?:injur|accident).{0,100}(?:before (?:you )?leav(?:e|ing)|same day|immediately|within\s+\d+\s+days?)/i,title:'Report an injury by the stated deadline',question:'How and to whom must an injury be reported?'},{rx:/(?:(?:security|surveillance|camera|video)\s+(?:video|footage|recording)|recordings?).{0,100}(?:kept|stored|retained|available).{0,50}\d+\s+days?/i,title:'Security video is kept for a limited time',question:'How long is video kept, and how can I request a copy?'},{rx:/(?:(?:opt.?out|reject).{0,100}(?:within|no later than|by)\s*\d+\s+(?:calendar\s+|business\s+)?days?|(?:within|no later than|before).{0,45}\d+\s+(?:calendar\s+|business\s+)?days?.{0,70}(?:notice|report|claim|injur|cancel|respond|submit|opt.?out|reject))/i,title:'A time limit applies to an action',question:'What exact date is the deadline, and how must I complete this step?'}];for(const r of rules){const e=excerpt(text,r.rx);if(e)out.push({title:r.title,desc:e.quote.replace(/^…|…$/g,'').slice(0,240),quote:e.quote,line:e.line,section:e.section,question:r.question,level:'info'})}return out}function buildCoverageNote(text){const kind=agreementType(text),sets=kind==='Waiver or release'?[['people covered',/participant|child|minor|named herein|on behalf of/i],['injury or liability rules',/negligence|release|waiv\w*|liability/i],['dispute process',/arbitrat|court|jury|dispute/i],['other policies or attachments',/incorporat|privacy policy|terms of service|addendum|exhibit|attached/i]]:kind==='Credit or payment terms'?[['rates and payment costs',/apr|interest|fee|payment|balance/i],['deadlines and promotional terms',/due date|within \d+|days? after|introductory|promotional/i],['missed payment or default rules',/default|late fee|late payment|accelerat/i],['other agreements or policies',/customer agreement|privacy policy|incorporat|subject to/i]]:kind==='Subscription or service'?[['repeat charges or renewal',/renew|recurring|subscription|billing cycle/i],['ending or cancelling',/cancel|termination|end the agreement/i],['price or refund rules',/price|fee|refund|increase/i],['data or privacy rules',/privacy|personal data|information|collect/i]]:[['duties and responsibilities',/you agree|must |shall |responsible for/i],['costs or payment duties',/pay|fee|cost|price|refund/i],['ending or changing terms',/terminat|cancel|modify|amend|change the terms/i],['disputes or legal responsibility',/arbitrat|claim|liabilit|indemnif|court/i],['other documents or attachments',/incorporat|subject to|privacy policy|addendum|exhibit|schedule/i]];const missing=sets.filter(([label,rx])=>!rx.test(text)).map(([label])=>label),pages=[...text.matchAll(/--- PAGE (\d+)(?: \(PHOTO\))? ---/gi)],n=new Set(pages.map(x=>x[1])).size;return (n?t('Page markers found: {n}. Compare extracted page text with the original, especially scans and photos.',{n})+' ':'')+(missing.length?t('No matching text found for: {topics}. This does not mean these terms are absent; check the full agreement and all attachments.',{topics:missing.map(x=>t(x)).join('; ')}):t('Common topics were found; still check the complete original and attachments.'))}const isLink=t=>/^(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?:[\/?#]\S*)?$/i.test(t);
 // A name from the first short line, skipping the "--- PAGE n ---" markers added by file reading.
 function autoName(text){let line=text.split('\n').map(s=>s.trim().replace(/^--- (.+) ---$/,(m,f)=>/^PAGE \d/i.test(f)?'':f.replace(/\.[a-z0-9]{2,5}$/i,''))).find(s=>s.length>=4&&s.length<=80);line=line?line.replace(/\s+/g,' '):'';const letters=line.match(/\p{L}/gu)||[];return letters.length>=6&&letters.filter(c=>c!==c.toLowerCase()).length/letters.length>0.7?line.toLowerCase().replace(/(^|[\s(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):line}
 function runReview(){const text=box.value.trim();if(!text){toast('Paste agreement text or try the sample first.');box.focus();return}if(isLink(text))return fetchLink(text);if(!$('agreementName').value.trim())$('agreementName').value=autoName(text);if(text.length>2000000){toast(t('This text is too long to review at once. Split it into parts of up to 2,000,000 characters.'));return}hasReviewed=true;if(!(lib.current&&lib.current.text===text))resetChat();if(aiEnabled()&&text.length>AI_MAX_CHARS){runBasicReview(text,t('This agreement is too long for the AI review at once (over 200,000 characters, about 60 pages), so a basic check was done on this device instead. To get the full review, review it in parts. '));return}if(aiEnabled())return runAiReview(text);runBasicReview(text)}
 function runBasicReview(text,lead=''){const items=review(text);showResults(items,makeShortSummary(items),lead.trim()||t('Basic check done on this device for common risky wording. It can miss terms.'),`${items.length} points found by the basic check`)}
-function showResults(items,summary,note,countLabel,source='basic',costs){costs=costsFor(box.value,costs);lib.result={items,summary,note,countLabel,source,costs};items=bySeverity(items);lib.shown=items;$('coverageNote').hidden=!note;$('coverageNote').textContent=note||'';$('shortVersion').classList.remove('loading');const quotes=[],norm=q=>String(q||'').toLowerCase().replace(/[^a-z0-9]+/g,''),priority=items.filter(x=>{if(x.level==='info')return false;const q=norm(x.quote||x.title),k=q.slice(0,50);if(quotes.some(o=>o.includes(k)||q.includes(o.slice(0,50))))return false;quotes.push(q);return true}).slice(0,3);$('shortSummary').textContent=t(summary);$('priorityBox').hidden=!priority.length;$('priorityFindings').innerHTML=priority.map(riskMarkup).join('');$('allPointsLink').textContent=t('See all {n} points →',{n:items.length});showWarnings(box.value,source,items.length);renderTodo(items,box.value);$('findingCount').textContent=countLabel;$('findings').innerHTML=renderSections(items);$('pointsCount').textContent=items.length||'';$('expandAll').textContent='Expand all';document.querySelectorAll('.chip[data-level]').forEach(c=>{if(c.dataset.level==='all')return;const n=items.filter(x=>(LEVEL_LABELS[x.level]?x.level:'review')===c.dataset.level).length;c.hidden=!n;c.querySelector('span').textContent=n});filterPoints('all');$('resultMeta').textContent=[agreementType(box.value)!=='General agreement'?t(agreementType(box.value)):'',t(source==='ai'?'AI review':'Basic check')].filter(Boolean).join(' · ');setStage('results');showTab('summary');setCosts(costs);lib.terms=keyTerms(box.value,cost.data);renderTerms(lib.terms);renderVerdict(items);autosave();refreshLocalLaw();askLocationOnce()}function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
+function showResults(items,summary,note,countLabel,source='basic',costs,extra){costs=costsFor(box.value,costs);items=withAvoid(items);if(!extra)extra=source==='ai'?{}:{verdict:localVerdict(items),inYourFavor:localFavor(box.value),scenarios:[]};lib.result={items,summary,note,countLabel,source,costs,extra};items=bySeverity(items);lib.shown=items;$('coverageNote').hidden=!note;$('coverageNote').textContent=note||'';$('shortVersion').classList.remove('loading');const quotes=[],norm=q=>String(q||'').toLowerCase().replace(/[^a-z0-9]+/g,''),priority=items.filter(x=>{if(x.level==='info')return false;const q=norm(x.quote||x.title),k=q.slice(0,50);if(quotes.some(o=>o.includes(k)||q.includes(o.slice(0,50))))return false;quotes.push(q);return true}).slice(0,3);$('shortSummary').textContent=t(summary);$('priorityBox').hidden=!priority.length;$('priorityFindings').innerHTML=priority.map(riskMarkup).join('');$('allPointsLink').textContent=t('See all {n} points →',{n:items.length});showWarnings(box.value,source,items.length);renderTodo(items,box.value);$('findingCount').textContent=countLabel;$('findings').innerHTML=renderSections(items);$('pointsCount').textContent=items.length||'';$('expandAll').textContent='Expand all';document.querySelectorAll('.chip[data-level]').forEach(c=>{if(c.dataset.level==='all')return;const n=items.filter(x=>(LEVEL_LABELS[x.level]?x.level:'review')===c.dataset.level).length;c.hidden=!n;c.querySelector('span').textContent=n});filterPoints('all');$('resultMeta').textContent=[agreementType(box.value)!=='General agreement'?t(agreementType(box.value)):'',t(source==='ai'?'AI review':'Basic check')].filter(Boolean).join(' · ');setStage('results');showTab('summary');setCosts(costs);lib.terms=keyTerms(box.value,cost.data);renderTerms(lib.terms);renderVerdict(items);renderExtras(extra);autosave();refreshLocalLaw();askLocationOnce()}function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
 function clearReview(){detachSaved();resetChat();hideAiAction();hideExtras();box.value='';$('agreementName').value='';$('fileStatus').textContent=FILE_HINT;hasReviewed=false;updateCount();setStage('input');box.focus()}function markEdited(){updateCount();updateSaveState();if(!hasReviewed)return;lib.result=null;resetChat();hideExtras();hasReviewed=false;$('backToResults').hidden=true}document.getElementById('saveAgreement').addEventListener('click',saveAgreement);$('libraryList').addEventListener('click',libraryClick);$('librarySearch').addEventListener('input',renderLibrary);$('librarySignIn').addEventListener('click',()=>signIn());$('priorityFindings').addEventListener('click',e=>{const button=e.target.closest('[data-jump]');if(!button)return;filterPoints('all');showTab('points');const target=[...document.querySelectorAll('.section-item')].find(item=>item.dataset.title===button.dataset.jump);if(!target){toast('Could not locate this point in the review.');return}const details=target.querySelector('details');if(details)details.open=true;target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('jump-highlight');setTimeout(()=>target.classList.remove('jump-highlight'),2200)});box.addEventListener('input',markEdited);$('sampleBtn').addEventListener('click',()=>{detachSaved();$('agreementName').value=t('Credit card application (sample)');box.value=sample;updateCount();runReview()});$('clearBtn').addEventListener('click',clearReview);$('reviewBtn').addEventListener('click',runReview);async function loadLibrary(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load a document reader. Check your internet connection and try again.'));document.head.appendChild(s)})}
 // Review screen: step 1 adds and checks the text, step 2 shows the review in tabs.
 function setStage(s){$('appView').dataset.stage=s;$('inputStage').hidden=s!=='input';$('resultsStage').hidden=s!=='results';$('backToResults').hidden=!(s==='input'&&lib.result&&hasReviewed);window.scrollTo(0,0)}
@@ -992,7 +1250,7 @@ async function postAi(path,body,fallback){const headers=await aiHeaders(),r=awai
 const AI_ACTIONS={signin_required:['Sign in to use the free AI review',['signin','key']],signin_invalid:['Please sign in again',['signin']],site_limit_reached:['Today’s free AI reviews are used up',['key']],no_site_ai:['This site has no free AI review',['key']],site_ai_busy:['The free AI review is busy',['key']],key_missing:['Your API key is missing',['settings']],key_invalid:['Check your API key',['settings']],key_rejected:['Your API key was not accepted',['settings']],key_busy:['Your AI account is busy or out of quota',['settings']]};
 function showAiAction(err,anchor){const action=AI_ACTIONS[err.code];if(!action){hideAiAction();return}const [title,offers]=action,el=$('aiAction'),signedIn=Boolean(authState.user);el.dataset.code=err.code;anchor.after(el);$('aiActionTitle').textContent=title;$('aiActionText').textContent=err.message;$('aiActionSignIn').hidden=!offers.includes('signin')||!authState.enabled||signedIn;$('aiActionKey').hidden=!offers.includes('key')&&!offers.includes('settings');$('aiActionKey').textContent=offers.includes('settings')?'Open AI settings':'Add my own API key';el.hidden=false}
 function hideAiAction(){$('aiAction').hidden=true}
-function aiItem(c){return{title:c.title,desc:c.plainEnglish,why:c.whyItMatters,quote:c.quote,section:c.section||'Agreement text',page:c.page,question:c.question,level:c.risk,categoryIndex:AI_CATEGORY_INDEX[c.category]??6}}
+function aiItem(c){return{title:c.title,desc:c.plainEnglish,why:c.whyItMatters,quote:c.quote,section:c.section||'Agreement text',page:c.page,question:c.question,level:c.risk,typical:c.typical??null,avoid:c.avoid||null,categoryIndex:AI_CATEGORY_INDEX[c.category]??6}}
 function showLive(items){const sorted=bySeverity(items),top=sorted.filter(x=>x.level!=='info').slice(0,3),count=items.length===1?t('1 point so far…'):t('{n} points so far…',{n:items.length});$('priorityBox').hidden=!top.length;$('priorityFindings').innerHTML=top.map(riskMarkup).join('');$('allPointsLink').textContent=count;$('findingCount').textContent=count;$('findings').innerHTML=renderSections(sorted);$('pointsCount').textContent=items.length}
 async function streamAi(path,body,onEvent,fallback){const headers=await aiHeaders(),r=await fetch(path,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok||!/ndjson/.test(r.headers.get('content-type')||'')||!r.body){const data=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(data.error||fallback),{code:data.code||(r.status===401&&headers.Authorization?'signin_invalid':'')});return data}const reader=r.body.getReader(),dec=new TextDecoder();let buf='',review=null;const take=line=>{if(!line.trim())return;let ev;try{ev=JSON.parse(line)}catch{return}if(ev.type==='done')review=ev.review;else if(ev.type==='error')throw Object.assign(new Error(ev.error||fallback),{code:ev.code||''});else onEvent(ev)};for(;;){const{value,done}=await reader.read();if(value)buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){take(buf.slice(0,i));buf=buf.slice(i+1)}if(done)break}take(buf);if(!review)throw new Error(fallback);return review}
 async function runAiReview(text){const btn=$('reviewBtn');btn.disabled=true;hideAiAction();$('priorityBox').hidden=true;$('coverageNote').hidden=true;setStage('results');showTab('summary');$('shortVersion').classList.add('loading');$('resultMeta').textContent='AI review in progress';$('pointsCount').textContent='';$('shortSummary').textContent='Reviewing with AI. Long agreements can take a minute.';$('findingCount').textContent='AI is reading the agreement…';$('findings').innerHTML='<div class="card empty">Reviewing with AI…</div>';hideExtras();
@@ -1000,7 +1258,7 @@ const live=[],onEvent=ev=>{if(box.value.trim()!==text)return;if(ev.type==='summa
 try{const data=await streamAi('/api/analyze',{agreement:text,language:lang,stream:true},onEvent,'The AI review failed.');if(box.value.trim()!==text)return;
 const order={high:0,review:1,info:2},items=data.clauses.map(aiItem).sort((a,b)=>order[a.level]-order[b.level]);
 const notes=[`Reviewed by AI (${aiName()}, ${data.meta.model}). Every quote below was checked against your text.`];if(data.unverifiedClauses.length)notes.push(`${data.unverifiedClauses.length} point${data.unverifiedClauses.length>1?'s were':' was'} left out because the quoted words could not be found in the agreement.`);if(data.notAddressed.length)notes.push(`Not mentioned in the text: ${data.notAddressed.join('; ')}.`);notes.push('The AI can still miss or misread terms.');
-showResults(items,data.summary||'The AI found the points below.',notes.map(tr).join(' '),`${items.length} points found by AI`,'ai',data.costs);refreshUsage()}
+showResults(items,data.summary||'The AI found the points below.',notes.map(tr).join(' '),`${items.length} points found by AI`,'ai',data.costs,{verdict:data.verdict||null,inYourFavor:data.inYourFavor||[],scenarios:data.scenarios||[]});refreshUsage()}
 catch(err){if(box.value.trim()!==text)return;if(err.code==='signin_invalid')await signOut(true);runBasicReview(text,'The AI review isn’t available right now, so this is a basic check done on this device. ');showAiAction(err,$('shortVersion'));toast('AI review unavailable. Showing a basic check.')}
 finally{btn.disabled=false}}
 function addChat(cls,text){const el=document.createElement('div');el.className='chat-message '+cls;el.textContent=text;$('chatLog').append(el);$('chatLog').scrollTop=$('chatLog').scrollHeight;return el}
@@ -1161,10 +1419,10 @@ el.hidden=false;el.innerHTML=`<div class="cost-head"><span class="cost-icon" ari
 <div id="costDyn"></div>`;renderCostNumbers()}
 function renderCostNumbers(){const c=cost.data;if(!c)return;const r=ClearTermsCost.computeCost(c,cost.months,cost.skip),cur=r.currency;cost.months=r.months;
 $('costMonths').value=r.months;$('costMonthsOut').textContent=unitText('month',r.months);$('costMonths').setAttribute('aria-valuetext',unitText('month',r.months));document.querySelectorAll('[data-cost-months]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.costMonths)===r.months)));
-const extrasOn=r.extras.filter(e=>e.counted),extraSum=extrasOn.reduce((s,e)=>s+e.amount,0);
+const extrasOn=r.extras.filter(e=>e.counted);
 const hero=r.hasRegular?`<div class="cost-total"><span class="k">${esc(t('If you keep it {months}',{months:unitText('month',r.months)}))}</span><strong>${esc(money(r.expected,cur))}</strong><span class="s">${esc(t('About {amount} a month on average',{amount:money(r.perMonth,cur)}))}</span></div>`+(extrasOn.length?`<div class="cost-total worst"><span class="k">${esc(t('Worst case'))}</span><strong>${esc(money(r.worst,cur))}</strong><span class="s">${esc(extrasOn.length===1?t('If the extra fee below is charged once'):t('If each of the {n} extra fees below is charged once',{n:extrasOn.length}))}</span></div>`:'')
-:`<div class="cost-total"><span class="k">${esc(t('Regular price'))}</span><strong>${esc(t('Not found'))}</strong><span class="s">${esc(t('No regular price was found in the text. Check the agreement or ask the company.'))}</span></div>`+(extrasOn.length?`<div class="cost-total worst"><span class="k">${esc(t('Extra fees that could apply'))}</span><strong>${esc(money(extraSum,cur))}</strong><span class="s">${esc(t('If each one is charged once'))}</span></div>`:'');
-const notes=[];if((c.notes||[]).some(n=>n.type==='interest'))notes.push(t('This agreement mentions interest ({rate}%). Interest is not included in these totals.',{rate:c.notes.find(n=>n.type==='interest').rate}));if(r.deposits.length)notes.push(t('Deposits are not counted, because they may be returned.'));if(r.otherCurrency.length)notes.push(t('Amounts in another currency are not added: {list}.',{list:r.otherCurrency.map(x=>money(x.amount,x.currency)+(x.currency&&!/^[A-Z]{3}$/.test(x.currency)?'':'')).join(', ')}));if(c.dropped)notes.push(c.dropped===1?t('1 amount was left out because it could not be found in the quoted words.'):t('{n} amounts were left out because they could not be found in the quoted words.',{n:c.dropped}));notes.push(t('Taxes are not included unless the agreement includes them in the price.'));notes.push(c.source==='ai'?t('The AI only copied the amounts; ClearTerms checked each one against the agreement and did the math. Untick anything that does not apply to you.'):t('Found by the basic check on this device. It can miss or misread prices, so check each amount against the agreement. Untick anything that does not apply to you.'));
+:(extrasOn.length?`<div class="cost-total calm"><span class="k">${esc(t('Possible extra fees'))}</span><strong>${extrasOn.length}</strong><span class="s">${esc(extrasOn.length===1?t('1 fee that applies only in some cases'):t('{n} fees that apply only in some cases',{n:extrasOn.length}))}</span></div>`:'');
+const notes=[];if((c.notes||[]).some(n=>n.type==='interest'))notes.push(t('This agreement mentions interest ({rate}%). Interest is not included in these totals.',{rate:c.notes.find(n=>n.type==='interest').rate}));if(r.deposits.length)notes.push(t('Deposits are not counted, because they may be returned.'));if(r.otherCurrency.length)notes.push(t('Amounts in another currency are not added: {list}.',{list:r.otherCurrency.map(x=>money(x.amount,x.currency)+(x.currency&&!/^[A-Z]{3}$/.test(x.currency)?'':'')).join(', ')}));if(c.dropped)notes.push(c.dropped===1?t('1 amount was left out because it could not be found in the quoted words.'):t('{n} amounts were left out because they could not be found in the quoted words.',{n:c.dropped}));if(!r.hasRegular)notes.unshift(t('No regular price was found in the text. Check the agreement or ask the company.'));notes.push(t('Taxes are not included unless the agreement includes them in the price.'));notes.push(c.source==='ai'?t('The AI only copied the amounts; ClearTerms checked each one against the agreement and did the math. Untick anything that does not apply to you.'):t('Found by the basic check on this device. It can miss or misread prices, so check each amount against the agreement. Untick anything that does not apply to you.'));
 const group=(title,list,regular)=>list.length?`<h3 class="cost-group">${esc(title)}</h3><ul class="cost-lines">${list.map(x=>costLine(x,cur,regular)).join('')}</ul>`:'';
 const focusId=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#costDyn')?document.activeElement.id:'',wasOpen=$('costMath')?$('costMath').open:false;
 $('costDyn').innerHTML=`<div class="cost-hero" aria-live="polite">${hero}</div><details class="cost-math" id="costMath"${wasOpen?' open':''}><summary>${esc(t('Show the math'))}</summary>${group(t('What you pay'),r.lines,true)}${group(t('Only in some cases'),r.extras,false)}${group(t('Paid up front, may be returned'),r.deposits,false)}<ul class="cost-notes">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></details>`;
@@ -1214,7 +1472,6 @@ document.addEventListener('click',e=>{if(e.target.id!=='termsCal')return;const v
 // The verdict: three facts, each a shortcut to its card.
 function renderVerdict(items){const tiles=[];if(cost.data&&window.ClearTermsCost){const r=ClearTermsCost.computeCost(cost.data,cost.months,[]);if(r.hasRegular)tiles.push(['costBox',t('Total cost'),money(r.expected,r.currency),t('over {months}',{months:unitText('month',r.months)})])}
 const cancel=(lib.terms||[]).find(r=>r.key==='cancel'),notice=(lib.terms||[]).find(r=>r.key==='notice');tiles.push([cancel?'termsBox':'priorityBox',t('How to cancel'),cancel?cancel.value:t('Not stated'),notice?notice.value:'']);
-const high=items.filter(x=>x.level==='high').length;tiles.push(['priorityBox',t('Important risks'),String(high),t('{n} points in total',{n:items.length})]);
 $('verdictFacts').innerHTML=tiles.map(([go,k,v,sub])=>`<button class="fact" type="button" data-go-box="${go}"><span class="k">${esc(k)}</span><b>${esc(v)}</b>${sub?`<span class="s">${esc(sub)}</span>`:''}</button>`).join('');$('verdictFacts').hidden=false}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go-box]');if(!b)return;const el=$(b.dataset.goBox);if(!el||el.hidden)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const h=el.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}});
 // Skip link: move focus to the main content of whichever view is showing.
