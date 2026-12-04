@@ -122,7 +122,7 @@ function createApp(env = process.env, { port, parallelMaxChars } = {}) {
     // A review asked for with { stream: true } is sent as it is written, one JSON object per line:
     // { type: 'summary' }, { type: 'point' } for each checked point, then { type: 'done', review } or { type: 'error' }.
     // Problems found before anything is sent (limits, keys) are answered with a normal error status.
-    if (kind === 'analyze' && body && body.stream === true) {
+    if ((kind === 'analyze' || kind === 'chat') && body && body.stream === true) {
       let started = false;
       const write = event => {
         if (!started) {
