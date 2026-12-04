@@ -5,7 +5,7 @@
 // HTTP plumbing (origins, body parsing) stays in the caller; these functions take plain values and
 // return { status, body }.
 const { PRESETS, LLMError, chatCompletion, streamCompletion, resolveConfig } = require('./llm-adapter');
-const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
+const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, GLANCE_SCHEMA, buildGlanceMessages, parseGlance, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
 const { createLocalLaw } = require('./local-law');
 const { createGoogleToken, vertexBaseURL } = require('./google-token');
 const { createReviewCache, cacheMaterial } = require('./review-cache');
@@ -63,6 +63,19 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     server: { analyze: Number(env.ANALYZE_LIMIT_PER_CLIENT || 20), chat: Number(env.CHAT_LIMIT_PER_CLIENT || 60), total: env.AI_LIMIT_TOTAL === 'off' ? Infinity : Number(env.AI_LIMIT_TOTAL || 200) },
     user: { analyze: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300), chat: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300) }
   };
+  // Speed: the full review thinks at "medium" (enough for careful reading of the terms), the quick first look
+  // at "low". The quick look is always sent alongside a streamed review.
+  const reasoningEffort = 'medium';
+  const quickLook = true;
+  // Timings and token counts of each request, for finding what makes reviews slow. Never the agreement text
+  // or who asked. Kept in Firestore (reviewMetrics, deleted after 90 days) and written to the log.
+  async function recordMetric(m) {
+    console.log(`[metrics] ${JSON.stringify(m)}`);
+    if (quotaStore && quotaStore.recordMetric) {
+      try { await quotaStore.recordMetric(m); } catch (err) { console.error(`Metrics could not be saved: ${err.message}`); }
+    }
+  }
+
   // Locked review cache (review-cache.js): a repeat of the same review is answered without the AI.
   // REVIEW_CACHE=off turns it off. Only the site's AI is cached; reviews with a reader's own key are not.
   const reviewCache = createReviewCache({
@@ -164,7 +177,8 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     const chars = (typeof body.agreement === 'string' ? body.agreement.length : 0) + (kind === 'chat' ? 20_000 : 0);
     const input = chars + 4_000;
     if (kind === 'chat') return (input * prices.input + 2_000 * prices.output) / 1e6;
-    return ((input * 2 + 20_000) * prices.input + 32_000 * prices.output) / 1e6;
+    const look = quickLook ? (input * prices.input + 2_500 * prices.output) / 1e6 : 0;
+    return ((input * 2 + 20_000) * prices.input + 32_000 * prices.output) / 1e6 + look;
   }
   // Collects the token counts of every AI call made for one request.
   function spendTracker() {
@@ -264,23 +278,44 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
   // once, then { type: 'point', clause } for each point whose quote was found in the agreement.
   async function analyze(config, agreement, language = 'en', onEvent = null, spend = null) {
     const messages = buildAnalyzeMessages(agreement, language);
-    const started = Date.now();
-    const options = { ...config, messages, schema: ANALYSIS_SCHEMA, maxTokens: 16000, timeoutMs: 180_000 };
-    let result;
-    if (onEvent) {
-      const doc = normalize(agreement);
-      let summarySent = false, seen = 0;
-      result = await streamCompletion(options, text => {
-        const partial = readPartial(text);
-        if (!summarySent && partial.summary) { summarySent = true; onEvent({ type: 'summary', summary: cleanDashes(partial.summary), agreementType: partial.agreementType ? cleanDashes(partial.agreementType) : null }); }
-        for (; seen < Math.min(partial.clauses.length, 40); seen++) {
-          const clause = checkClause(partial.clauses[seen], doc);
-          if (clause && clause.quoteVerified) onEvent({ type: 'point', clause });
-        }
-      });
-    } else {
-      result = await chatCompletion(options);
+    const started = Date.now(), timing = {};
+    const since = () => Date.now() - started;
+    const options = { ...config, messages, schema: ANALYSIS_SCHEMA, maxTokens: 16000, timeoutMs: 180_000, reasoningEffort };
+    let result, finished = false, look = null;
+    if (onEvent && quickLook) {
+      // Sent at the same time as the review. Its answer is shown only while the review is still being written,
+      // and the review waits for it at the end so its cost is always counted.
+      look = chatCompletion({ ...config, messages: buildGlanceMessages(agreement, language), schema: GLANCE_SCHEMA, maxTokens: 2500, timeoutMs: 30_000, retries: 0, reasoningEffort: 'low' })
+        .then(r => {
+          if (spend) spend.add(r.usage);
+          timing.quickLookMs = since();
+          timing.quickLookUsage = r.usage || null;
+          const glance = parseGlance(r.text, agreement);
+          if (!finished && (glance.verdict || glance.topics.length)) onEvent({ type: 'glance', ...glance });
+        })
+        .catch(err => { console.error(`Quick look failed: ${err.message}`); });
     }
+    try {
+      if (onEvent) {
+        const doc = normalize(agreement);
+        let summarySent = false, seen = 0;
+        result = await streamCompletion(options, text => {
+          timing.firstTextMs ??= since();
+          const partial = readPartial(text);
+          if (!summarySent && partial.summary) { summarySent = true; timing.summaryMs = since(); onEvent({ type: 'summary', summary: cleanDashes(partial.summary), agreementType: partial.agreementType ? cleanDashes(partial.agreementType) : null }); }
+          for (; seen < Math.min(partial.clauses.length, 40); seen++) {
+            const clause = checkClause(partial.clauses[seen], doc);
+            if (clause && clause.quoteVerified) { timing.firstPointMs ??= since(); onEvent({ type: 'point', clause }); }
+          }
+        });
+      } else {
+        result = await chatCompletion(options);
+      }
+    } finally {
+      finished = true;
+      if (look) await look;
+    }
+    timing.reviewMs = since();
     if (spend) spend.add(result.usage);
     let analysis;
     try {
@@ -295,7 +330,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       try { analysis = parseAnalysis(result.text, agreement); }
       catch (err2) { throw new LLMError('The AI answer could not be read.', { kind: 'provider', detail: `${err2.message} finish_reason=${result.finishReason}` }); }
     }
-    return { ...analysis, meta: { provider: config.provider, model: result.model, ms: Date.now() - started, usage: result.usage } };
+    return { ...analysis, meta: { provider: config.provider, model: result.model, ms: Date.now() - started, usage: result.usage, timing } };
   }
 
   async function chat(config, body, spend = null) {
@@ -351,6 +386,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
           }
           hit.localLaw = body.region ? localLaw.notesFor({ region: body.region, clauses: hit.clauses, agreement, language }) : null;
           hit.meta = { ...(hit.meta || {}), cached: true, ms: Date.now() - started };
+          await recordMetric({ kind, cached: true, ms: hit.meta.ms, chars: agreement.length, language, model: hit.meta.model || null, points: hit.clauses.length, plan: plan ? plan.id : null });
           return { status: 200, body: hit };
         }
       }
@@ -395,6 +431,19 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       result = await run();
       return result;
     } finally {
+      if (ai.source === 'server') {
+        const meta = result && result.status === 200 && result.body && result.body.meta, usage = meta && meta.usage, t = (meta && meta.timing) || {};
+        const details = (usage && usage.completion_tokens_details) || {};
+        await recordMetric({
+          kind, cached: false, status: result ? result.status : 500, stream: Boolean(onEvent), model: (meta && meta.model) || ai.config.model,
+          chars: typeof body.agreement === 'string' ? body.agreement.length : 0, language: resolveLanguage(body.language), plan: plan ? plan.id : null,
+          ms: meta ? meta.ms : null, firstTextMs: t.firstTextMs ?? null, summaryMs: t.summaryMs ?? null, firstPointMs: t.firstPointMs ?? null, quickLookMs: t.quickLookMs ?? null,
+          inputTokens: usage ? usage.prompt_tokens ?? null : null, outputTokens: usage ? usage.completion_tokens ?? null : null, thinkingTokens: details.reasoning_tokens ?? null,
+          quickLookOutputTokens: t.quickLookUsage ? t.quickLookUsage.completion_tokens ?? null : null,
+          points: result && result.body && Array.isArray(result.body.clauses) ? result.body.clauses.length : null,
+          costUsd: spend ? spend.cost() : null, reasoningEffort: kind === 'analyze' ? reasoningEffort : null
+        });
+      }
       // A review or answer that failed does not use up the reader's allowance.
       if (plan && (!result || result.status !== 200)) await refundPlan(user, kind, month);
       // Actual cost from the AI's token counts; if a count is missing, the whole reservation counts as spent.

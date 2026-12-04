@@ -119,6 +119,12 @@ function createAuth(env = process.env) {
       const [a, c] = await Promise.all(['analyze', 'chat'].map(kind => db.collection('usage').doc(`${uid}_${month}_${kind}`).get()));
       return { analyze: a.exists ? a.get('count') || 0 : 0, chat: c.exists ? c.get('count') || 0 : 0 };
     },
+    // Timings and token counts per request (see ai-service.js): no agreement text and no account. Deleted after
+    // 90 days by a Firestore TTL policy on expiresAt.
+    async recordMetric(m) {
+      if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+      await db.collection('reviewMetrics').add({ ...m, at: new Date(), expiresAt: new Date(Date.now() + 90 * 86_400_000) });
+    },
     // Locked review cache (see review-cache.js): encrypted reviews by id, never the agreement text.
     async cacheGet(id) {
       if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');

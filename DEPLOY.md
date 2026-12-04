@@ -51,6 +51,7 @@ on, with the **Team** issuer.
 | `PLANS_ENABLED` | `true` turns on subscription plans (plans.js): the site's AI then needs a Google account, and each account gets its plan's monthly allowance and page limit instead of the daily per-person limit. Leave unset to keep the daily limits. |
 | `PLAN_OVERRIDES` | Optional, for testing: `<account id>:<plan>` pairs, comma separated (e.g. `abc123:pro`). Account ids only, never email addresses. |
 | `REVIEW_CACHE`, `REVIEW_CACHE_DAYS`, `REVIEW_CACHE_SECRET` | Optional. The locked review cache (review-cache.js) is on by default: a repeat of the same review is answered without the AI, for 30 days. `REVIEW_CACHE=off` turns it off. The secret defaults to `QUOTA_SALT`; changing it empties the cache. Firestore deletes expired entries through a TTL policy: `gcloud firestore fields ttls update expiresAt --collection-group=reviewCache --enable-ttl --project=clear-terms-512318` (already set). |
+| Metrics | Each request's timings and token counts (no text, no account) go to the log as `[metrics]` and to Firestore `reviewMetrics`, deleted after 90 days by a TTL policy on `expiresAt` (already set). |
 | Optional | `ANALYZE_LIMIT_PER_CLIENT`, `CHAT_LIMIT_PER_CLIENT`, `VERTEX_LOCATION`, `REQUIRE_SIGNIN_FOR_SITE_AI` |
 
 ```
