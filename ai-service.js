@@ -8,6 +8,7 @@ const { PRESETS, LLMError, chatCompletion, streamCompletion, resolveConfig } = r
 const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
 const { createLocalLaw } = require('./local-law');
 const { createGoogleToken, vertexBaseURL } = require('./google-token');
+const { PLANS, parseOverrides, effectivePlan, maxChars, monthOf, resetsOn, publicPlans, CHARS_PER_PAGE } = require('./plans');
 
 const MODEL_PATTERN = /^[\w.:\/@-]{1,100}$/;
 
@@ -61,6 +62,65 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     server: { analyze: Number(env.ANALYZE_LIMIT_PER_CLIENT || 20), chat: Number(env.CHAT_LIMIT_PER_CLIENT || 60), total: env.AI_LIMIT_TOTAL === 'off' ? Infinity : Number(env.AI_LIMIT_TOTAL || 200) },
     user: { analyze: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300), chat: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300) }
   };
+  // Subscription plans (plans.js), on when PLANS_ENABLED=true. The site's AI then needs a signed-in account,
+  // and each account gets its plan's monthly allowance instead of the daily per-person limit. The daily total
+  // across everyone and the monthly budget below still apply. A reader's own key is not affected.
+  const plansEnabled = env.PLANS_ENABLED === 'true';
+  const planOverrides = parseOverrides(env.PLAN_OVERRIDES);
+  const memoryMonthly = new Map();
+  async function planOf(user) {
+    if (planOverrides.has(user.id)) return PLANS[planOverrides.get(user.id)];
+    if (quotaStore && quotaStore.getPlan) {
+      try { return effectivePlan(await quotaStore.getPlan(user.id)); }
+      catch (err) { console.error(`Plan could not be read, using Free: ${err.message}`); }
+    }
+    return PLANS.free;
+  }
+  async function takePlan(user, kind, plan, month) {
+    if (quotaStore && quotaStore.takeMonthly) {
+      try { return await quotaStore.takeMonthly(user.id, kind, month, plan[kind]); }
+      catch (err) { console.error(`${err.message}; counting plan use in memory instead.`); }
+    }
+    const key = `${user.id}|${month}|${kind}`, used = memoryMonthly.get(key) || 0;
+    if (used >= plan[kind]) return { ok: false, used };
+    memoryMonthly.set(key, used + 1);
+    return { ok: true, used: used + 1 };
+  }
+  async function refundPlan(user, kind, month) {
+    if (quotaStore && quotaStore.refundMonthly) {
+      try { await quotaStore.refundMonthly(user.id, kind, month); return; }
+      catch (err) { console.error(`Plan use could not be given back: ${err.message}`); }
+    }
+    const key = `${user.id}|${month}|${kind}`;
+    memoryMonthly.set(key, Math.max(0, (memoryMonthly.get(key) || 0) - 1));
+  }
+  async function planUsage(user, month) {
+    if (quotaStore && quotaStore.monthlyUsage) {
+      try { return await quotaStore.monthlyUsage(user.id, month); }
+      catch (err) { console.error(`Plan use could not be read: ${err.message}`); }
+    }
+    return { analyze: memoryMonthly.get(`${user.id}|${month}|analyze`) || 0, chat: memoryMonthly.get(`${user.id}|${month}|chat`) || 0 };
+  }
+  // For GET /api/plan: the plans, and the reader's plan and use this month when signed in.
+  async function planStatus(user) {
+    const month = monthOf();
+    const out = { enabled: plansEnabled, plans: publicPlans(), charsPerPage: CHARS_PER_PAGE, month, resetsOn: resetsOn(), current: null, usage: null };
+    if (user) { out.current = (await planOf(user)).id; out.usage = await planUsage(user, month); }
+    return out;
+  }
+  async function takeSiteTotal() {
+    if (!Number.isFinite(limits.server.total)) return true;
+    if (quotaStore) {
+      try { return await quotaStore.takeTotal(limits.server.total); }
+      catch (err) { console.error(`${err.message}; counting in memory instead.`); }
+    }
+    const day = new Date().toISOString().slice(0, 10);
+    if (usage.day !== day) Object.assign(usage, { day, serverTotal: 0, clients: new Map() });
+    if (usage.serverTotal >= limits.server.total) return false;
+    usage.serverTotal++;
+    return true;
+  }
+
   // In-memory fallback, per process: resets at midnight UTC or on restart.
   const usage = { day: '', serverTotal: 0, clients: new Map() };
 
@@ -253,37 +313,62 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     let ai;
     try { ai = resolveRequestAI(headers); }
     catch (err) { return errorResult(err, 'user', ''); }
-    if (ai.source === 'server' && requireSignInForSiteAI && !user) {
-      return { status: 401, body: { error: 'Sign in to use the free AI review, or add your own API key in settings.', code: 'signin_required' } };
+    const usePlan = ai.source === 'server' && plansEnabled;
+    if (ai.source === 'server' && (requireSignInForSiteAI || usePlan) && !user) {
+      return { status: 401, body: { error: usePlan ? 'Sign in with Google to use the AI review. A free account includes 3 AI reviews a month.' : 'Sign in to use the free AI review, or add your own API key in settings.', code: 'signin_required' } };
+    }
+    // The plan's longest document, checked before anything is counted.
+    let plan = null;
+    const month = new Date().toISOString().slice(0, 7);
+    if (usePlan) {
+      plan = await planOf(user);
+      const length = typeof body.agreement === 'string' ? body.agreement.trim().length : 0;
+      if (length > maxChars(plan)) {
+        return { status: 413, body: { error: `This agreement is longer than the ${plan.name} plan allows (about ${plan.pages} pages). The quick check still works.`, code: 'plan_page_limit', plan: plan.id, pages: plan.pages } };
+      }
     }
     // Fetched before counting, so a credentials problem on the site's side never uses up a reader's review.
     if (ai.source === 'server' && siteToken) {
       try { ai.config = { ...ai.config, apiKey: await googleAccess() }; }
       catch (err) { return errorResult(err, 'server', ai.config.provider); }
     }
-    if (!(await takeQuota(clientId, user, kind, ai.source))) {
+    if (plan) {
+      const taken = await takePlan(user, kind, plan, month);
+      if (!taken.ok) {
+        const what = kind === 'analyze' ? `${plan.analyze} AI reviews` : `${plan.chat} AI questions`;
+        return { status: 429, body: { error: `You have used the ${what} in your ${plan.name} plan this month. The quick check still works. Your allowance starts again on ${resetsOn()}.`, code: 'plan_limit_reached', plan: plan.id, kind, resetsOn: resetsOn() } };
+      }
+      if (!(await takeSiteTotal())) {
+        await refundPlan(user, kind, month);
+        return { status: 429, body: { error: 'The AI review is very busy today. The quick check still works. Please try again tomorrow.', code: 'site_ai_busy' } };
+      }
+    } else if (!(await takeQuota(clientId, user, kind, ai.source))) {
       return { status: 429, body: ai.source === 'server'
         ? { error: 'You have used today’s free AI reviews. Add your own API key in settings to keep going, or try again tomorrow.', code: 'site_limit_reached' }
         : { error: 'Too many requests today from this device. Try again tomorrow.', code: 'device_limit_reached' } };
     }
     // Monthly budget for the site's AI: set aside this request's most possible cost, or refuse.
     let reserved = 0, spend = null;
-    const month = new Date().toISOString().slice(0, 7);
     if (ai.source === 'server' && monthlyBudget > 0) {
-      try { readAgreement(body); } catch (err) { return errorResult(err, ai.source, ai.config.provider); }
+      try { readAgreement(body); } catch (err) { if (plan) await refundPlan(user, kind, month); return errorResult(err, ai.source, ai.config.provider); }
       reserved = maxCost(kind, body);
       let ok;
       try { ok = await spendStore.reserve(month, reserved, monthlyBudget); }
       catch (err) { console.error(`Monthly AI budget could not be checked: ${err.message}`); ok = false; }
       if (!ok) {
         console.error(`AI paused: the monthly budget of $${monthlyBudget} for ${month} is used up.`);
+        if (plan) await refundPlan(user, kind, month);
         return { status: 503, body: { error: 'AI reviews are paused for now. The quick check still works. Please try again later.', code: 'site_budget_reached' } };
       }
       spend = spendTracker();
     }
+    let result;
     try {
-      return await run();
+      result = await run();
+      return result;
     } finally {
+      // A review or answer that failed does not use up the reader's allowance.
+      if (plan && (!result || result.status !== 200)) await refundPlan(user, kind, month);
       // Actual cost from the AI's token counts; if a count is missing, the whole reservation counts as spent.
       if (spend) {
         const cost = spend.cost();
@@ -322,6 +407,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     return {
       ready: Boolean(config),
       serverAI: config ? { provider: serverAI.provider, model: config.model, requiresSignIn: requireSignInForSiteAI } : null,
+      plans: { enabled: plansEnabled },
       limits: { siteKey: { analyze: limits.server.analyze, chat: limits.server.chat }, ownKey: { analyze: limits.user.analyze, chat: limits.user.chat } },
       providers: providersOffered(),
       // Backwards-compatible fields used by the current page.
@@ -337,7 +423,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       : 'No site AI key set (users can still bring their own key). To add one, copy .env.example to .env (see README.md).';
   }
 
-  return { handle, health, describe, resolveRequestAI };
+  return { handle, health, describe, resolveRequestAI, planStatus };
 }
 
 module.exports = { createAIService };

@@ -87,6 +87,38 @@ function createAuth(env = process.env) {
     takeTotal(limit) {
       return count('site-total', { uid: null, kind: 'total', source: 'server' }, limit);
     },
+    // Plans (see plans.js): the stored plan record for an account (plans/{uid}), or null.
+    async getPlan(uid) {
+      if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+      const snap = await db.collection('plans').doc(uid).get();
+      return snap.exists ? snap.data() : null;
+    },
+    // Monthly plan allowances: one document per account, month and kind (usage/{uid}_{YYYY-MM}_{kind}).
+    // Counted in a transaction like the daily limits. Returns { ok, used } with the count after this request.
+    async takeMonthly(uid, kind, month, limit) {
+      if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+      const ref = db.collection('usage').doc(`${uid}_${month}_${kind}`);
+      return db.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        const used = snap.exists ? snap.get('count') || 0 : 0;
+        if (used >= limit) return { ok: false, used };
+        tx.set(ref, { uid, kind, month, source: 'plan', count: used + 1 });
+        return { ok: true, used: used + 1 };
+      });
+    },
+    // Gives back a counted request that never reached the AI (for example, the monthly budget stop).
+    async refundMonthly(uid, kind, month) {
+      const ref = db.collection('usage').doc(`${uid}_${month}_${kind}`);
+      await db.runTransaction(async tx => {
+        const snap = await tx.get(ref);
+        if (snap.exists) tx.set(ref, { count: Math.max(0, (snap.get('count') || 0) - 1) }, { merge: true });
+      });
+    },
+    async monthlyUsage(uid, month) {
+      if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+      const [a, c] = await Promise.all(['analyze', 'chat'].map(kind => db.collection('usage').doc(`${uid}_${month}_${kind}`).get()));
+      return { analyze: a.exists ? a.get('count') || 0 : 0, chat: c.exists ? c.get('count') || 0 : 0 };
+    },
     // Monthly AI spending (spend/{YYYY-MM}), for the hard stop at the monthly budget (see ai-service.js).
     // reserve: sets aside the most a request can cost; false when that could pass the budget.
     // settle: swaps the reservation for the request's actual cost. Server only; users cannot read it.
@@ -116,6 +148,7 @@ function createAuth(env = process.env) {
     if (!(await checkServerAccess())) throw fail(503, 'Account deletion is not set up on this server (no Google Cloud credentials).');
     try {
       await db.recursiveDelete(db.collection('users').doc(userId));
+      await db.collection('plans').doc(userId).delete();
       const usage = await db.collection('usage').where('uid', '==', userId).get();
       const writer = db.bulkWriter();
       usage.forEach(doc => writer.delete(doc.ref));
