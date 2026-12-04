@@ -61,7 +61,7 @@ function createApp(env = process.env, { port } = {}) {
     return true;
   }
 
-  const routes = { 'POST /api/regions/locate': 'locate', 'POST /api/local-law': 'local-law', 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'POST /api/fetch-url': 'fetch-url', 'GET /api/me': 'me', 'DELETE /api/account': 'delete-account' };
+  const routes = { 'POST /api/regions/locate': 'locate', 'POST /api/local-law': 'local-law', 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'POST /api/fetch-url': 'fetch-url', 'GET /api/me': 'me', 'GET /api/plan': 'plan', 'DELETE /api/account': 'delete-account' };
 
   // Returns true when it answered the request, false when the path is not one of these routes.
   async function handle(req, res) {
@@ -81,6 +81,7 @@ function createApp(env = process.env, { port } = {}) {
     try { user = await auth.userFromRequest(req.headers); }
     catch (error) { send(res, error.status || 401, { error: error.message }); return true; }
 
+    if (kind === 'plan') { send(res, 200, await ai.planStatus(user)); return true; }
     if (kind === 'me') { user ? send(res, 200, { user }) : send(res, 401, { error: 'Not signed in.' }); return true; }
     if (kind === 'delete-account') {
       if (!user) { send(res, 401, { error: 'Sign in to delete your account.' }); return true; }
