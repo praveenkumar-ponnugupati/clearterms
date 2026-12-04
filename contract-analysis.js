@@ -275,8 +275,8 @@ Return only JSON that matches the required format.`;
     return { verdict, topics, inYourFavor };
   }
 
-  // Parallel review (for agreements up to about 15 pages): 7 topic requests and 1 overview request at the same
-  // time, merged into one review. All 8 start with the same instructions and agreement text, and differ only in
+  // Parallel review (for agreements up to about 15 pages): 7 topic requests plus verdict and details parts at the same
+  // time, merged into one review. All 9 start with the same instructions and agreement text, and differ only in
   // the task after it, so the AI service can reuse what it has already read.
   const TOPIC_TASKS = {
     must_do: 'what the reader must do: duties, rules to follow, information to provide, supervision, signing for others',
@@ -300,16 +300,16 @@ Return only JSON that matches the required format.`;
       }
     }
   };
-  const OVERVIEW_KEYS = ['agreement_type', 'summary', 'verdict', 'in_your_favor', 'scenarios', 'not_addressed', 'costs', 'how_to_cancel'];
-  const OVERVIEW_SCHEMA = {
-    name: 'agreement_overview',
-    schema: {
-      type: 'object',
-      additionalProperties: false,
-      required: OVERVIEW_KEYS,
-      properties: Object.fromEntries(OVERVIEW_KEYS.map(k => [k, ANALYSIS_SCHEMA.schema.properties[k]]))
-    }
-  };
+  // The overview is two small parts so neither holds up the review: the verdict part (shown first) and the
+  // details part (costs, scenarios, what is not mentioned, how to cancel).
+  const partSchema = (name, keys) => ({
+    name,
+    schema: { type: 'object', additionalProperties: false, required: keys, properties: Object.fromEntries(keys.map(k => [k, ANALYSIS_SCHEMA.schema.properties[k]])) }
+  });
+  const VERDICT_KEYS = ['agreement_type', 'summary', 'verdict', 'in_your_favor'];
+  const DETAIL_KEYS = ['scenarios', 'not_addressed', 'costs', 'how_to_cancel'];
+  const VERDICT_SCHEMA = partSchema('agreement_verdict', VERDICT_KEYS);
+  const DETAILS_SCHEMA = partSchema('agreement_details', DETAIL_KEYS);
   function sharedMessages(agreement, language) {
     return [
       { role: 'system', content: SYSTEM_PROMPT + languageRule(language) },
@@ -319,8 +319,11 @@ Return only JSON that matches the required format.`;
   function buildTopicMessages(agreement, language, topic) {
     return [...sharedMessages(agreement, language), { role: 'user', content: `TASK: Review only this topic: ${TOPIC_TASKS[topic]}. status: "unusual" for unusual or one sided terms, "watch" for terms worth checking, "normal" for ordinary terms, "not_mentioned" when the agreement says nothing about this topic. answer: at most 8 plain words. clauses: at most 5 about this topic only, most important first, following the rules above; empty when not_mentioned. Return only JSON in this task's format.` }];
   }
-  function buildOverviewMessages(agreement, language) {
-    return [...sharedMessages(agreement, language), { role: 'user', content: 'TASK: Give the overview only: agreement_type, summary, verdict, in_your_favor, scenarios, not_addressed, costs and how_to_cancel, following the rules above. Do not list clauses. Return only JSON in this task\'s format.' }];
+  function buildVerdictMessages(agreement, language) {
+    return [...sharedMessages(agreement, language), { role: 'user', content: 'TASK: Give only agreement_type, summary, verdict and in_your_favor, following the rules above. Do not list clauses. Return only JSON in this task\'s format.' }];
+  }
+  function buildDetailsMessages(agreement, language) {
+    return [...sharedMessages(agreement, language), { role: 'user', content: 'TASK: Give only scenarios, not_addressed, costs and how_to_cancel, following the rules above. Do not list clauses. Return only JSON in this task\'s format.' }];
   }
   // One topic's answer, every quote checked. Its points get the topic as their category.
   function parseTopic(rawText, agreement, topic) {
@@ -335,13 +338,18 @@ Return only JSON that matches the required format.`;
     }
     return { topic, status: data.status, answer: data.status === 'not_mentioned' ? '' : str(data.answer, 80), clauses: verified, unverifiedClauses: unverified };
   }
-  function parseOverview(rawText, agreement) {
+  // A verdict or details part, read and checked the same way as a full review; keys picks the fields it owns.
+  function parsePart(rawText, agreement, keys) {
     let data;
     try { data = JSON.parse(stripCodeFence(rawText)); }
     catch { throw new Error('The overview was not valid JSON.'); }
     if (!data || typeof data !== 'object') throw new Error('The overview did not match the expected format.');
-    return parseAnalysis(JSON.stringify({ ...data, clauses: [] }), agreement);
+    const all = parseAnalysis(JSON.stringify({ ...data, clauses: [] }), agreement);
+    const own = { agreement_type: 'agreementType', summary: 'summary', verdict: 'verdict', in_your_favor: 'inYourFavor', scenarios: 'scenarios', not_addressed: 'notAddressed', costs: 'costs', how_to_cancel: 'howToCancel' };
+    return Object.fromEntries(keys.map(k => [own[k], all[own[k]]]));
   }
+  const parseVerdictPart = (text, agreement) => parsePart(text, agreement, VERDICT_KEYS);
+  const parseDetailsPart = (text, agreement) => parsePart(text, agreement, DETAIL_KEYS);
   // One review from the overview and the topics: points most serious first, and a point that two topics both
   // found (for example an early cancellation fee under costs and cancelling) is kept once.
   function mergeReview(overview, topics) {
@@ -591,5 +599,5 @@ Return only JSON that matches the required format.`;
     return out;
   }
 
-  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, VERDICTS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, GLANCE_SCHEMA, TOPIC_STATUSES, buildGlanceMessages, parseGlance, DRAFT_TYPES, DRAFT_SCHEMA, buildDraftMessages, parseDraft, TOPIC_TASKS, TOPIC_SCHEMA, OVERVIEW_SCHEMA, buildTopicMessages, buildOverviewMessages, parseTopic, parseOverview, mergeReview, parseAnalysis, parseCosts, checkClause, readPartial, normalize, cleanDashes };
+  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, VERDICTS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, GLANCE_SCHEMA, TOPIC_STATUSES, buildGlanceMessages, parseGlance, DRAFT_TYPES, DRAFT_SCHEMA, buildDraftMessages, parseDraft, TOPIC_TASKS, TOPIC_SCHEMA, VERDICT_SCHEMA, DETAILS_SCHEMA, buildTopicMessages, buildVerdictMessages, buildDetailsMessages, parseTopic, parseVerdictPart, parseDetailsPart, mergeReview, parseAnalysis, parseCosts, checkClause, readPartial, normalize, cleanDashes };
 });
