@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "లీజు ఒప్పందం యొక్క PDF, Word ఫైల్ లేదా ఫోటోను ఇక్కడ వేయండి…",
  "Paste the fine print from any sign-up page…": "ఏదైనా సైన్ అప్ పేజీలోని చిన్న అక్షరాల నిబంధనలను పేస్ట్ చేయండి…",
  "Basic check done on this device for common risky wording. It can miss terms.": "సాధారణంగా ప్రమాదకరమైన పదాల కోసం ఈ పరికరంలోనే ప్రాథమిక తనిఖీ జరిగింది. ఇది కొన్ని నిబంధనలను గుర్తించకపోవచ్చు.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "{ai} సమీక్షించింది. ClearTerms ఎలాంటి కాపీని ఉంచుకోదు.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "{ai} సమీక్షించింది. ClearTerms మీ టెక్స్ట్‌ను ఉంచుకోదు.",
  "Checked on this device. Nothing is sent.": "ఈ పరికరంలోనే తనిఖీ చేశాం. ఏదీ పంపలేదు.",
  "Review agreement": "ఒప్పందాన్ని సమీక్షించు",
  "Paste the text, drop a file or paste a link.": "టెక్స్ట్‌ను పేస్ట్ చేయండి, ఫైల్ వేయండి లేదా లింక్ పేస్ట్ చేయండి.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "ఉచితం, సైన్ అప్ అవసరం లేదు",
  "Files are read on your device": "ఫైళ్లు మీ పరికరంలోనే చదవబడతాయి",
  "PDFs, Word files and photos are turned into text in your browser.": "PDFలు, Word ఫైళ్లు మరియు ఫోటోలు మీ బ్రౌజర్‌లోనే టెక్స్ట్‌గా మారుతాయి.",
- "No copies kept": "కాపీలు ఉంచుకోము",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "సమీక్ష కోసం టెక్స్ట్ AI సేవకు వెళ్తుంది. ClearTerms ఎలాంటి కాపీని ఉంచుకోదు.",
+ "Your text isn’t kept": "మీ టెక్స్ట్‌ను ఉంచుకోము",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "సమీక్ష కోసం టెక్స్ట్ AI సేవకు వెళ్తుంది. ClearTerms మీ టెక్స్ట్‌ను ఉంచుకోదు. సమీక్షలు 30 రోజులు ఉంచబడతాయి, ఒప్పందం నుంచే తయారైన ఒక కీతో లాక్ చేయబడి ఉంటాయి.",
  "Free to use.": "ఉపయోగించడానికి ఉచితం.",
  "Sign in to save your library across devices": "అన్ని పరికరాల్లో మీ లైబ్రరీని సేవ్ చేయడానికి సైన్ ఇన్ చేయండి",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ఫైళ్లు మీ బ్రౌజర్‌లో చదవబడతాయి. తర్వాత సమీక్ష మరియు మీ ప్రశ్నల కోసం టెక్స్ట్ ClearTerms సర్వర్‌కు, అక్కడి నుంచి పేర్కొన్న AI సేవకు పంపబడుతుంది; ClearTerms ఎలాంటి కాపీని ఉంచుకోదు. మీరు లింక్ పేస్ట్ చేస్తే, మా సర్వర్ ఆ పేజీని మీ కోసం డౌన్‌లోడ్ చేస్తుంది. మీరు సైన్ ఇన్ అయి ఉంటే సేవ్ చేసిన ఒప్పందాలు మీ ఖాతాకు వెళ్తాయి, లేకపోతే ఈ బ్రౌజర్‌లోనే ఉంటాయి.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ఫైళ్లు మీ బ్రౌజర్‌లో చదవబడతాయి. తర్వాత సమీక్ష మరియు మీ ప్రశ్నల కోసం టెక్స్ట్ ClearTerms సర్వర్‌కు, అక్కడి నుంచి పేర్కొన్న AI సేవకు పంపబడుతుంది; ClearTerms మీ టెక్స్ట్‌ను ఉంచుకోదు. అదే ఒప్పందాన్ని వెంటనే మళ్లీ సమీక్షించగలిగేలా, సమీక్షను 30 రోజులు ఉంచుతాము, అది ఒప్పందం టెక్స్ట్ నుంచి తయారైన ఒక కీతో లాక్ చేయబడి ఉంటుంది: అదే టెక్స్ట్‌ను పంపినవారు మాత్రమే దాన్ని తెరవగలరు. మీరు లింక్ పేస్ట్ చేస్తే, మా సర్వర్ ఆ పేజీని మీ కోసం డౌన్‌లోడ్ చేస్తుంది. మీరు సైన్ ఇన్ అయి ఉంటే సేవ్ చేసిన ఒప్పందాలు మీ ఖాతాకు వెళ్తాయి, లేకపోతే ఈ బ్రౌజర్‌లోనే ఉంటాయి.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "ప్రతి కోట్‌ను మీ టెక్స్ట్‌తో సరిచూస్తాం, కోట్ కనిపించని అంశాలను వదిలేస్తాం. అయినా ఇది కొన్ని విషయాలను గుర్తించకపోవచ్చు, కాబట్టి దీన్ని హామీగా కాకుండా మార్గదర్శిగా ఉపయోగించండి.",
  "No. Sign in with Google only if you want your library saved across devices.": "లేదు. అన్ని పరికరాల్లో మీ లైబ్రరీ సేవ్ కావాలనుకుంటే మాత్రమే Google తో సైన్ ఇన్ చేయండి.",
  "Free. No account needed.": "ఉచితం. ఖాతా అవసరం లేదు.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "త్వరిత తనిఖీ ఇంకా పని చేస్తుంది. మీ పరిమితి {date} న మళ్లీ మొదలవుతుంది.",
  "The quick check still works. A higher plan allows longer documents.": "త్వరిత తనిఖీ ఇంకా పని చేస్తుంది. పై ప్లాన్‌లో పెద్ద డాక్యుమెంట్లు వాడవచ్చు.",
  "See plans": "ప్లాన్‌లు చూడండి",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "మీ ప్లాన్‌లో {n} ఒప్పందాల వరకు సేవ్ చేయవచ్చు. ఒకదాన్ని తొలగించండి, లేదా ఎక్కువ కోసం ప్లాన్‌లు చూడండి."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "మీ ప్లాన్‌లో {n} ఒప్పందాల వరకు సేవ్ చేయవచ్చు. ఒకదాన్ని తొలగించండి, లేదా ఎక్కువ కోసం ప్లాన్‌లు చూడండి.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "ఈ సమీక్షను సరిగ్గా ఇదే టెక్స్ట్ యొక్క మునుపటి సమీక్ష నుంచి మళ్లీ వాడాము, అందుకే ఇది వెంటనే వచ్చింది."
 }

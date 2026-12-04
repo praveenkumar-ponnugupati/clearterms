@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "Lage yon PDF, yon fichye Word oswa yon foto yon kontra lwaye…",
  "Paste the fine print from any sign-up page…": "Kole ti ekriti yo nan nenpòt paj enskripsyon…",
  "Basic check done on this device for common risky wording. It can miss terms.": "Yon tchèk debaz fèt sou aparèy sa a pou mo ki souvan riske. Li ka rate kèk kondisyon.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "Revize pa {ai}. ClearTerms pa kenbe okenn kopi.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "Revize pa {ai}. ClearTerms pa kenbe tèks ou.",
  "Checked on this device. Nothing is sent.": "Tcheke sou aparèy sa a. Anyen pa voye.",
  "Review agreement": "Revize akò a",
  "Paste the text, drop a file or paste a link.": "Kole tèks la, lage yon fichye oswa kole yon lyen.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "Gratis, pa bezwen enskri",
  "Files are read on your device": "Fichye yo li sou aparèy ou",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF, fichye Word ak foto yo tounen tèks nan navigatè w la.",
- "No copies kept": "Nou pa kenbe kopi",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "Tèks la ale nan sèvis AI a pou revizyon an. ClearTerms pa kenbe okenn kopi.",
+ "Your text isn’t kept": "Nou pa kenbe tèks ou",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "Tèks la ale nan sèvis AI a pou revizyon an. ClearTerms pa kenbe tèks ou. Revizyon yo kenbe pandan 30 jou, fèmen ak yon kle ki fèt ak akò a menm.",
  "Free to use.": "Gratis pou itilize.",
  "Sign in to save your library across devices": "Konekte pou sove bibliyotèk ou sou tout aparèy ou",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Fichye yo li nan navigatè w la. Apre sa, tèks la ale sou sèvè ClearTerms la epi nan sèvis AI ki nonmen an pou revizyon an ak kesyon ou yo; ClearTerms pa kenbe okenn kopi. Si ou kole yon lyen, sèvè nou an telechaje paj sa a pou ou. Akò ou sove yo ale nan kont ou lè ou konekte, sinon yo rete nan navigatè sa a.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Fichye yo li nan navigatè w la. Apre sa, tèks la ale sou sèvè ClearTerms la epi nan sèvis AI ki nonmen an pou revizyon an ak kesyon ou yo; ClearTerms pa kenbe tèks ou. Pou yo ka revize menm akò a ankò touswit, revizyon an kenbe pandan 30 jou, fèmen ak yon kle ki fèt ak tèks akò a: se sèlman yon moun ki voye menm tèks la ki ka louvri l. Si ou kole yon lyen, sèvè nou an telechaje paj sa a pou ou. Akò ou sove yo ale nan kont ou lè ou konekte, sinon yo rete nan navigatè sa a.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "Nou tcheke chak sitasyon ak tèks ou a, epi nou retire pwen ki gen sitasyon nou pa ka jwenn. Li ka toujou rate kèk bagay, kidonk sèvi avè l kòm yon gid, pa kòm yon garanti.",
  "No. Sign in with Google only if you want your library saved across devices.": "Non. Konekte ak Google sèlman si ou vle sove bibliyotèk ou sou tout aparèy ou.",
  "Free. No account needed.": "Gratis. Pa bezwen kont.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "Tchèk rapid la toujou mache. Limit ou rekòmanse {date}.",
  "The quick check still works. A higher plan allows longer documents.": "Tchèk rapid la toujou mache. Yon plan ki pi wo aksepte dokiman ki pi long.",
  "See plans": "Wè plan yo",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Plan ou a kenbe jiska {n} akò sove. Efase youn, oswa gade plan yo pou plis."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Plan ou a kenbe jiska {n} akò sove. Efase youn, oswa gade plan yo pou plis.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "Revizyon sa a soti nan yon revizyon anvan sou egzakteman menm tèks la, se pou sa li te fèt touswit."
 }

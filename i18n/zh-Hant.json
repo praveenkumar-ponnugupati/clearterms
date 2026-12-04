@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "拖入租約的 PDF、Word 檔案或照片……",
  "Paste the fine print from any sign-up page…": "貼上任何註冊頁面上的細則……",
  "Basic check done on this device for common risky wording. It can miss terms.": "已在此裝置上針對常見風險用語做了基礎檢查。可能會漏掉一些條款。",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "由 {ai} 審查。ClearTerms 不保留副本。",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "由 {ai} 審查。ClearTerms 不保留您的文字。",
  "Checked on this device. Nothing is sent.": "已在此裝置上檢查。不會發送任何內容。",
  "Review agreement": "審查合約",
  "Paste the text, drop a file or paste a link.": "貼上文字、拖入檔案或貼上連結。",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "免費，無需註冊",
  "Files are read on your device": "檔案在您的裝置上讀取",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF、Word 檔案和照片會在您的瀏覽器中轉換為文字。",
- "No copies kept": "不保留副本",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "文字會發送給 AI 服務進行審查。ClearTerms 不保留副本。",
+ "Your text isn’t kept": "不保留您的文字",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "文字會發送給 AI 服務進行審查。ClearTerms 不保留您的文字。審查結果會保留 30 天，並用由合約本身產生的金鑰鎖定。",
  "Free to use.": "免費使用。",
  "Sign in to save your library across devices": "登入後可在多台裝置上儲存您的資料庫",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "檔案在您的瀏覽器中讀取。之後文字會發送到 ClearTerms 伺服器，再轉給所列的 AI 服務，用於審查和回答您的問題；ClearTerms 不保留副本。如果您貼上連結，我們的伺服器會替您下載該網頁。登入後，儲存的合約會存到您的帳戶；否則只儲存在此瀏覽器中。",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "檔案在您的瀏覽器中讀取。之後文字會發送到 ClearTerms 伺服器，再轉給所列的 AI 服務，用於審查和回答您的問題；ClearTerms 不保留您的文字。為了讓同一份合約可以立即再次審查，審查結果會保留 30 天，並用由合約文字產生的金鑰鎖定：只有傳送相同文字的人才能開啟。如果您貼上連結，我們的伺服器會替您下載該網頁。登入後，儲存的合約會存到您的帳戶；否則只儲存在此瀏覽器中。",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "每條引文都會與您的文字核對，找不到引文的要點會被省略。它仍可能漏掉內容，所以請把它當作參考，而不是保證。",
  "No. Sign in with Google only if you want your library saved across devices.": "不需要。只有在您想在多台裝置上儲存資料庫時，才需要用 Google 登入。",
  "Free. No account needed.": "免費。無需帳戶。",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "快速掃描仍可使用。您的額度將於 {date} 重新開始。",
  "The quick check still works. A higher plan allows longer documents.": "快速掃描仍可使用。更高的方案支援更長的文件。",
  "See plans": "查看方案",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "您的方案最多可儲存 {n} 份合約。請刪除一份，或查看方案以取得更多空間。"
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "您的方案最多可儲存 {n} 份合約。請刪除一份，或查看方案以取得更多空間。",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "這次審查沿用了之前對完全相同文字的審查，所以是即時完成的。"
 }

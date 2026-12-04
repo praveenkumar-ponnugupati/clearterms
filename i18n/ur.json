@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "کرائے کے معاہدے کی PDF، Word فائل یا تصویر یہاں ڈالیں…",
  "Paste the fine print from any sign-up page…": "کسی بھی سائن اپ صفحے کی باریک شرائط یہاں پیسٹ کریں…",
  "Basic check done on this device for common risky wording. It can miss terms.": "عام خطرناک الفاظ کے لیے اس ڈیوائس پر بنیادی جانچ ہو گئی۔ اس میں کچھ شرائط رہ سکتی ہیں۔",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "{ai} نے جائزہ لیا۔ ClearTerms اس کی کاپی نہیں رکھتا۔",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "{ai} نے جائزہ لیا۔ ClearTerms آپ کا متن نہیں رکھتا۔",
  "Checked on this device. Nothing is sent.": "اسی ڈیوائس پر جانچا گیا۔ کچھ بھی بھیجا نہیں جاتا۔",
  "Review agreement": "معاہدے کا جائزہ لیں",
  "Paste the text, drop a file or paste a link.": "متن پیسٹ کریں، فائل ڈالیں یا لنک پیسٹ کریں۔",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "مفت، سائن اپ کی ضرورت نہیں",
  "Files are read on your device": "فائلیں آپ کی ڈیوائس پر ہی پڑھی جاتی ہیں",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF، Word فائلیں اور تصاویر آپ کے براؤزر میں ہی متن میں بدلی جاتی ہیں۔",
- "No copies kept": "کوئی کاپی نہیں رکھی جاتی",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "جائزے کے لیے متن AI سروس کو بھیجا جاتا ہے۔ ClearTerms اس کی کاپی نہیں رکھتا۔",
+ "Your text isn’t kept": "آپ کا متن نہیں رکھا جاتا",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "جائزے کے لیے متن AI سروس کو بھیجا جاتا ہے۔ ClearTerms آپ کا متن نہیں رکھتا۔ جائزے 30 دن تک رکھے جاتے ہیں، اور خود معاہدے سے بنی ایک کلید سے لاک ہوتے ہیں۔",
  "Free to use.": "استعمال کے لیے مفت۔",
  "Sign in to save your library across devices": "اپنی لائبریری تمام ڈیوائسز پر محفوظ کرنے کے لیے سائن ان کریں",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "فائلیں آپ کے براؤزر میں پڑھی جاتی ہیں۔ پھر متن ClearTerms سرور کو اور وہاں سے جائزے اور آپ کے سوالات کے لیے بتائی گئی AI سروس کو بھیجا جاتا ہے؛ ClearTerms اس کی کاپی نہیں رکھتا۔ اگر آپ لنک پیسٹ کریں تو ہمارا سرور آپ کے لیے وہ صفحہ ڈاؤن لوڈ کرتا ہے۔ جب آپ سائن ان ہوں تو محفوظ کیے گئے معاہدے آپ کے اکاؤنٹ میں جاتے ہیں، ورنہ وہ اسی براؤزر میں رہتے ہیں۔",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "فائلیں آپ کے براؤزر میں پڑھی جاتی ہیں۔ پھر متن ClearTerms سرور کو اور وہاں سے جائزے اور آپ کے سوالات کے لیے بتائی گئی AI سروس کو بھیجا جاتا ہے؛ ClearTerms آپ کا متن نہیں رکھتا۔ تاکہ اسی معاہدے کا فوراً دوبارہ جائزہ لیا جا سکے، جائزہ 30 دن تک رکھا جاتا ہے اور معاہدے کے متن سے بنی ایک کلید سے لاک ہوتا ہے: صرف وہی شخص اسے کھول سکتا ہے جو وہی متن بھیجے۔ اگر آپ لنک پیسٹ کریں تو ہمارا سرور آپ کے لیے وہ صفحہ ڈاؤن لوڈ کرتا ہے۔ جب آپ سائن ان ہوں تو محفوظ کیے گئے معاہدے آپ کے اکاؤنٹ میں جاتے ہیں، ورنہ وہ اسی براؤزر میں رہتے ہیں۔",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "ہر اقتباس کو آپ کے متن سے ملایا جاتا ہے، اور جن نکات کے اقتباس نہ ملیں وہ نکال دیے جاتے ہیں۔ پھر بھی اس سے کچھ رہ سکتا ہے، اس لیے اسے رہنمائی سمجھیں، ضمانت نہیں۔",
  "No. Sign in with Google only if you want your library saved across devices.": "نہیں۔ Google سے سائن ان صرف تب کریں جب آپ اپنی لائبریری تمام ڈیوائسز پر محفوظ رکھنا چاہیں۔",
  "Free. No account needed.": "مفت۔ اکاؤنٹ کی ضرورت نہیں۔",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "فوری اسکین اب بھی کام کرتا ہے۔ آپ کی حد {date} کو دوبارہ شروع ہوگی۔",
  "The quick check still works. A higher plan allows longer documents.": "فوری اسکین اب بھی کام کرتا ہے۔ بڑے پلان میں لمبی دستاویزات چل سکتی ہیں۔",
  "See plans": "پلان دیکھیں",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "آپ کا پلان {n} معاہدے تک محفوظ رکھتا ہے۔ ایک ڈیلیٹ کریں، یا زیادہ کے لیے پلان دیکھیں۔"
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "آپ کا پلان {n} معاہدے تک محفوظ رکھتا ہے۔ ایک ڈیلیٹ کریں، یا زیادہ کے لیے پلان دیکھیں۔",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "یہ جائزہ بالکل اسی متن کے پہلے والے جائزے سے دوبارہ استعمال کیا گیا، اس لیے یہ فوراً مل گیا۔"
 }

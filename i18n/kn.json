@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "ಬಾಡಿಗೆ ಒಪ್ಪಂದದ PDF, Word ಫೈಲ್ ಅಥವಾ ಫೋಟೋ ಇಲ್ಲಿ ಹಾಕಿ…",
  "Paste the fine print from any sign-up page…": "ಯಾವುದೇ ಸೈನ್ ಅಪ್ ಪುಟದ ಸಣ್ಣ ಅಕ್ಷರದ ನಿಯಮಗಳನ್ನು ಅಂಟಿಸಿ…",
  "Basic check done on this device for common risky wording. It can miss terms.": "ಸಾಮಾನ್ಯ ಅಪಾಯಕಾರಿ ಪದಗಳಿಗಾಗಿ ಈ ಸಾಧನದಲ್ಲೇ ಮೂಲ ಪರಿಶೀಲನೆ ಮಾಡಲಾಗಿದೆ. ಇದು ಕೆಲವು ನಿಯಮಗಳನ್ನು ತಪ್ಪಿಸಬಹುದು.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "{ai} ಪರಿಶೀಲಿಸಿದೆ. ClearTerms ಯಾವುದೇ ಪ್ರತಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "{ai} ಪರಿಶೀಲಿಸಿದೆ. ClearTerms ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ.",
  "Checked on this device. Nothing is sent.": "ಈ ಸಾಧನದಲ್ಲೇ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
  "Review agreement": "ಒಪ್ಪಂದವನ್ನು ಪರಿಶೀಲಿಸಿ",
  "Paste the text, drop a file or paste a link.": "ಪಠ್ಯವನ್ನು ಅಂಟಿಸಿ, ಫೈಲ್ ಹಾಕಿ ಅಥವಾ ಲಿಂಕ್ ಅಂಟಿಸಿ.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "ಉಚಿತ, ಸೈನ್ ಅಪ್ ಬೇಡ",
  "Files are read on your device": "ಫೈಲ್‌ಗಳನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF, Word ಫೈಲ್‌ಗಳು ಮತ್ತು ಫೋಟೋಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಪಠ್ಯವಾಗಿ ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ.",
- "No copies kept": "ಯಾವುದೇ ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "ಪರಿಶೀಲನೆಗಾಗಿ ಪಠ್ಯ AI ಸೇವೆಗೆ ಹೋಗುತ್ತದೆ. ClearTerms ಯಾವುದೇ ಪ್ರತಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ.",
+ "Your text isn’t kept": "ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "ಪರಿಶೀಲನೆಗಾಗಿ ಪಠ್ಯ AI ಸೇವೆಗೆ ಹೋಗುತ್ತದೆ. ClearTerms ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ. ಪರಿಶೀಲನೆಗಳನ್ನು 30 ದಿನ ಇಡಲಾಗುತ್ತದೆ, ಒಪ್ಪಂದದಿಂದಲೇ ತಯಾರಿಸಿದ ಕೀಲಿಯಿಂದ ಲಾಕ್ ಮಾಡಲಾಗಿರುತ್ತದೆ.",
  "Free to use.": "ಬಳಸಲು ಉಚಿತ.",
  "Sign in to save your library across devices": "ನಿಮ್ಮ ಲೈಬ್ರರಿಯನ್ನು ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ಉಳಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ಫೈಲ್‌ಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ. ನಂತರ ಪಠ್ಯವನ್ನು ClearTerms ಸರ್ವರ್‌ಗೆ ಮತ್ತು ಅಲ್ಲಿಂದ ಹೆಸರಿಸಿದ AI ಸೇವೆಗೆ ಪರಿಶೀಲನೆ ಮತ್ತು ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ; ClearTerms ಯಾವುದೇ ಪ್ರತಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ. ನೀವು ಲಿಂಕ್ ಅಂಟಿಸಿದರೆ, ನಮ್ಮ ಸರ್ವರ್ ಆ ಪುಟವನ್ನು ನಿಮಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದರೆ ಉಳಿಸಿದ ಒಪ್ಪಂದಗಳು ನಿಮ್ಮ ಖಾತೆಗೆ ಹೋಗುತ್ತವೆ, ಇಲ್ಲದಿದ್ದರೆ ಅವು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ಫೈಲ್‌ಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ. ನಂತರ ಪಠ್ಯವನ್ನು ClearTerms ಸರ್ವರ್‌ಗೆ ಮತ್ತು ಅಲ್ಲಿಂದ ಹೆಸರಿಸಿದ AI ಸೇವೆಗೆ ಪರಿಶೀಲನೆ ಮತ್ತು ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ; ClearTerms ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ. ಅದೇ ಒಪ್ಪಂದವನ್ನು ತಕ್ಷಣ ಮತ್ತೆ ಪರಿಶೀಲಿಸಲು, ಪರಿಶೀಲನೆಯನ್ನು 30 ದಿನ ಇಡಲಾಗುತ್ತದೆ, ಒಪ್ಪಂದದ ಪಠ್ಯದಿಂದ ತಯಾರಿಸಿದ ಕೀಲಿಯಿಂದ ಲಾಕ್ ಮಾಡಲಾಗಿರುತ್ತದೆ: ಅದೇ ಪಠ್ಯವನ್ನು ಕಳುಹಿಸುವವರು ಮಾತ್ರ ಅದನ್ನು ತೆರೆಯಬಹುದು. ನೀವು ಲಿಂಕ್ ಅಂಟಿಸಿದರೆ, ನಮ್ಮ ಸರ್ವರ್ ಆ ಪುಟವನ್ನು ನಿಮಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದರೆ ಉಳಿಸಿದ ಒಪ್ಪಂದಗಳು ನಿಮ್ಮ ಖಾತೆಗೆ ಹೋಗುತ್ತವೆ, ಇಲ್ಲದಿದ್ದರೆ ಅವು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "ಪ್ರತಿ ಉಲ್ಲೇಖವನ್ನು ನಿಮ್ಮ ಪಠ್ಯದೊಂದಿಗೆ ಹೋಲಿಸಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಉಲ್ಲೇಖ ಸಿಗದ ಅಂಶಗಳನ್ನು ಬಿಡಲಾಗುತ್ತದೆ. ಆದರೂ ಇದು ಕೆಲವು ವಿಷಯಗಳನ್ನು ತಪ್ಪಿಸಬಹುದು, ಆದ್ದರಿಂದ ಇದನ್ನು ಖಾತರಿಯಾಗಿ ಅಲ್ಲ, ಮಾರ್ಗದರ್ಶಿಯಾಗಿ ಬಳಸಿ.",
  "No. Sign in with Google only if you want your library saved across devices.": "ಇಲ್ಲ. ನಿಮ್ಮ ಲೈಬ್ರರಿಯನ್ನು ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ಉಳಿಸಬೇಕಾದರೆ ಮಾತ್ರ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
  "Free. No account needed.": "ಉಚಿತ. ಖಾತೆ ಬೇಕಾಗಿಲ್ಲ.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "ತ್ವರಿತ ಸ್ಕ್ಯಾನ್ ಈಗಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನಿಮ್ಮ ಮಿತಿ {date} ರಂದು ಮತ್ತೆ ಆರಂಭವಾಗುತ್ತದೆ.",
  "The quick check still works. A higher plan allows longer documents.": "ತ್ವರಿತ ಸ್ಕ್ಯಾನ್ ಈಗಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಮೇಲಿನ ಪ್ಲಾನ್‌ನಲ್ಲಿ ದೊಡ್ಡ ದಾಖಲೆಗಳನ್ನು ಬಳಸಬಹುದು.",
  "See plans": "ಪ್ಲಾನ್‌ಗಳನ್ನು ನೋಡಿ",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "ನಿಮ್ಮ ಪ್ಲಾನ್‌ನಲ್ಲಿ {n} ಒಪ್ಪಂದಗಳವರೆಗೆ ಉಳಿಸಬಹುದು. ಒಂದನ್ನು ಅಳಿಸಿ, ಅಥವಾ ಹೆಚ್ಚಿನದಕ್ಕಾಗಿ ಪ್ಲಾನ್‌ಗಳನ್ನು ನೋಡಿ."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "ನಿಮ್ಮ ಪ್ಲಾನ್‌ನಲ್ಲಿ {n} ಒಪ್ಪಂದಗಳವರೆಗೆ ಉಳಿಸಬಹುದು. ಒಂದನ್ನು ಅಳಿಸಿ, ಅಥವಾ ಹೆಚ್ಚಿನದಕ್ಕಾಗಿ ಪ್ಲಾನ್‌ಗಳನ್ನು ನೋಡಿ.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "ಈ ಪರಿಶೀಲನೆಯನ್ನು ಇದೇ ಪಠ್ಯದ ಹಿಂದಿನ ಪರಿಶೀಲನೆಯಿಂದ ಮತ್ತೆ ಬಳಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಇದು ತಕ್ಷಣ ಸಿಕ್ಕಿತು."
 }

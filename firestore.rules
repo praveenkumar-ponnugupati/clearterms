@@ -5,6 +5,7 @@ rules_version = '2';
 //   usage/{uid_day_kind_source}    daily AI counts, written only by the server (admin access bypasses these rules)
 //   usage/{uid_YYYY-MM_kind}       monthly plan counts, written only by the server
 //   plans/{uid}                    the account's plan, written only by the server (no rule, so nobody can change it)
+//   reviewCache/{id}               encrypted reviews for 30 days (review-cache.js); server only, never the agreement text
 //   spend/{YYYY-MM}                the site's AI spending this month; server only (no rule, so users cannot read it)
 // Users' own AI keys are never stored here; they stay in the browser.
 service cloud.firestore {

@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "ਕਿਰਾਏ ਦੇ ਇਕਰਾਰਨਾਮੇ ਦੀ PDF, Word ਫਾਈਲ ਜਾਂ ਫੋਟੋ ਇੱਥੇ ਛੱਡੋ…",
  "Paste the fine print from any sign-up page…": "ਕਿਸੇ ਵੀ ਸਾਈਨ-ਅੱਪ ਪੰਨੇ ਦੀ ਬਰੀਕ ਲਿਖਤ ਪੇਸਟ ਕਰੋ…",
  "Basic check done on this device for common risky wording. It can miss terms.": "ਆਮ ਜੋਖਮ ਵਾਲੇ ਸ਼ਬਦਾਂ ਲਈ ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਮੁੱਢਲੀ ਜਾਂਚ ਕੀਤੀ ਗਈ। ਇਸ ਵਿੱਚ ਕੁਝ ਸ਼ਰਤਾਂ ਰਹਿ ਸਕਦੀਆਂ ਹਨ।",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "{ai} ਨੇ ਸਮੀਖਿਆ ਕੀਤੀ। ClearTerms ਕੋਈ ਕਾਪੀ ਨਹੀਂ ਰੱਖਦਾ।",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "{ai} ਨੇ ਸਮੀਖਿਆ ਕੀਤੀ। ClearTerms ਤੁਹਾਡੀ ਲਿਖਤ ਨਹੀਂ ਰੱਖਦਾ।",
  "Checked on this device. Nothing is sent.": "ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਜਾਂਚਿਆ ਗਿਆ। ਕੁਝ ਵੀ ਭੇਜਿਆ ਨਹੀਂ ਜਾਂਦਾ।",
  "Review agreement": "ਇਕਰਾਰਨਾਮੇ ਦੀ ਸਮੀਖਿਆ ਕਰੋ",
  "Paste the text, drop a file or paste a link.": "ਲਿਖਤ ਪੇਸਟ ਕਰੋ, ਕੋਈ ਫਾਈਲ ਛੱਡੋ ਜਾਂ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "ਮੁਫ਼ਤ, ਸਾਈਨ-ਅੱਪ ਦੀ ਲੋੜ ਨਹੀਂ",
  "Files are read on your device": "ਫਾਈਲਾਂ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਉੱਤੇ ਹੀ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ ਹਨ",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF, Word ਫਾਈਲਾਂ ਅਤੇ ਫੋਟੋਆਂ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਲਿਖਤ ਵਿੱਚ ਬਦਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
- "No copies kept": "ਕੋਈ ਕਾਪੀ ਨਹੀਂ ਰੱਖੀ ਜਾਂਦੀ",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "ਸਮੀਖਿਆ ਲਈ ਲਿਖਤ AI ਸੇਵਾ ਕੋਲ ਜਾਂਦੀ ਹੈ। ClearTerms ਕੋਈ ਕਾਪੀ ਨਹੀਂ ਰੱਖਦਾ।",
+ "Your text isn’t kept": "ਤੁਹਾਡੀ ਲਿਖਤ ਨਹੀਂ ਰੱਖੀ ਜਾਂਦੀ",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "ਸਮੀਖਿਆ ਲਈ ਲਿਖਤ AI ਸੇਵਾ ਕੋਲ ਜਾਂਦੀ ਹੈ। ClearTerms ਤੁਹਾਡੀ ਲਿਖਤ ਨਹੀਂ ਰੱਖਦਾ। ਸਮੀਖਿਆਵਾਂ 30 ਦਿਨ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਕਰਾਰਨਾਮੇ ਤੋਂ ਹੀ ਬਣੀ ਇੱਕ ਚਾਬੀ ਨਾਲ ਲਾਕ ਕਰਕੇ।",
  "Free to use.": "ਵਰਤਣ ਲਈ ਮੁਫ਼ਤ।",
  "Sign in to save your library across devices": "ਸਾਰੀਆਂ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਸੇਵ ਰੱਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ਫਾਈਲਾਂ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਫਿਰ ਸਮੀਖਿਆ ਅਤੇ ਤੁਹਾਡੇ ਸਵਾਲਾਂ ਲਈ ਲਿਖਤ ClearTerms ਸਰਵਰ ਨੂੰ ਅਤੇ ਅੱਗੇ ਦੱਸੀ ਗਈ AI ਸੇਵਾ ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ; ClearTerms ਕੋਈ ਕਾਪੀ ਨਹੀਂ ਰੱਖਦਾ। ਜੇ ਤੁਸੀਂ ਲਿੰਕ ਪੇਸਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਸਾਡਾ ਸਰਵਰ ਤੁਹਾਡੇ ਲਈ ਉਹ ਪੰਨਾ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ। ਸਾਈਨ ਇਨ ਹੋਣ ਉੱਤੇ ਸੇਵ ਕੀਤੇ ਇਕਰਾਰਨਾਮੇ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਜਾਂਦੇ ਹਨ, ਨਹੀਂ ਤਾਂ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ਫਾਈਲਾਂ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਫਿਰ ਸਮੀਖਿਆ ਅਤੇ ਤੁਹਾਡੇ ਸਵਾਲਾਂ ਲਈ ਲਿਖਤ ClearTerms ਸਰਵਰ ਨੂੰ ਅਤੇ ਅੱਗੇ ਦੱਸੀ ਗਈ AI ਸੇਵਾ ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ; ClearTerms ਤੁਹਾਡੀ ਲਿਖਤ ਨਹੀਂ ਰੱਖਦਾ। ਤਾਂ ਜੋ ਉਹੀ ਇਕਰਾਰਨਾਮਾ ਤੁਰੰਤ ਦੁਬਾਰਾ ਜਾਂਚਿਆ ਜਾ ਸਕੇ, ਸਮੀਖਿਆ 30 ਦਿਨ ਰੱਖੀ ਜਾਂਦੀ ਹੈ, ਇਕਰਾਰਨਾਮੇ ਦੀ ਲਿਖਤ ਤੋਂ ਬਣੀ ਇੱਕ ਚਾਬੀ ਨਾਲ ਲਾਕ ਕਰਕੇ: ਸਿਰਫ਼ ਉਹੀ ਵਿਅਕਤੀ ਇਸਨੂੰ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ ਜੋ ਉਹੀ ਲਿਖਤ ਭੇਜੇ। ਜੇ ਤੁਸੀਂ ਲਿੰਕ ਪੇਸਟ ਕਰਦੇ ਹੋ, ਤਾਂ ਸਾਡਾ ਸਰਵਰ ਤੁਹਾਡੇ ਲਈ ਉਹ ਪੰਨਾ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ। ਸਾਈਨ ਇਨ ਹੋਣ ਉੱਤੇ ਸੇਵ ਕੀਤੇ ਇਕਰਾਰਨਾਮੇ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਜਾਂਦੇ ਹਨ, ਨਹੀਂ ਤਾਂ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "ਹਰ ਹਵਾਲਾ ਤੁਹਾਡੀ ਲਿਖਤ ਨਾਲ ਮਿਲਾ ਕੇ ਦੇਖਿਆ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਜਿਨ੍ਹਾਂ ਨੁਕਤਿਆਂ ਦੇ ਹਵਾਲੇ ਨਹੀਂ ਮਿਲਦੇ ਉਹ ਛੱਡ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਫਿਰ ਵੀ ਕੁਝ ਰਹਿ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਗਾਈਡ ਵਜੋਂ ਵਰਤੋ, ਗਾਰੰਟੀ ਵਜੋਂ ਨਹੀਂ।",
  "No. Sign in with Google only if you want your library saved across devices.": "ਨਹੀਂ। Google ਨਾਲ ਸਾਈਨ ਇਨ ਸਿਰਫ਼ ਤਾਂ ਕਰੋ ਜੇ ਤੁਸੀਂ ਸਾਰੀਆਂ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਸੇਵ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ।",
  "Free. No account needed.": "ਮੁਫ਼ਤ। ਕੋਈ ਖਾਤਾ ਨਹੀਂ ਚਾਹੀਦਾ।",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "ਤੁਰੰਤ ਸਕੈਨ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ। ਤੁਹਾਡੀ ਸੀਮਾ {date} ਨੂੰ ਮੁੜ ਸ਼ੁਰੂ ਹੋਵੇਗੀ।",
  "The quick check still works. A higher plan allows longer documents.": "ਤੁਰੰਤ ਸਕੈਨ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ। ਉੱਚੇ ਪਲਾਨ ਵਿੱਚ ਲੰਬੇ ਦਸਤਾਵੇਜ਼ ਚੱਲਦੇ ਹਨ।",
  "See plans": "ਪਲਾਨ ਦੇਖੋ",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "ਤੁਹਾਡੇ ਪਲਾਨ ਵਿੱਚ {n} ਇਕਰਾਰਨਾਮਿਆਂ ਤੱਕ ਸੇਵ ਹੋ ਸਕਦੇ ਹਨ। ਇੱਕ ਮਿਟਾਓ, ਜਾਂ ਹੋਰ ਲਈ ਪਲਾਨ ਦੇਖੋ।"
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "ਤੁਹਾਡੇ ਪਲਾਨ ਵਿੱਚ {n} ਇਕਰਾਰਨਾਮਿਆਂ ਤੱਕ ਸੇਵ ਹੋ ਸਕਦੇ ਹਨ। ਇੱਕ ਮਿਟਾਓ, ਜਾਂ ਹੋਰ ਲਈ ਪਲਾਨ ਦੇਖੋ।",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "ਇਹ ਸਮੀਖਿਆ ਬਿਲਕੁਲ ਇਸੇ ਲਿਖਤ ਦੀ ਪਹਿਲਾਂ ਹੋਈ ਸਮੀਖਿਆ ਤੋਂ ਦੁਬਾਰਾ ਵਰਤੀ ਗਈ ਹੈ, ਇਸ ਲਈ ਇਹ ਤੁਰੰਤ ਮਿਲ ਗਈ।"
 }

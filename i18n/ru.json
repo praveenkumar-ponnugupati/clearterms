@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "Перетащите PDF, файл Word или фото договора аренды…",
  "Paste the fine print from any sign-up page…": "Вставьте мелкий шрифт с любой страницы регистрации…",
  "Basic check done on this device for common risky wording. It can miss terms.": "На этом устройстве выполнена базовая проверка на типичные рискованные формулировки. Она может пропустить условия.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "Проверено: {ai}. ClearTerms не хранит копию.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "Проверено: {ai}. ClearTerms не хранит ваш текст.",
  "Checked on this device. Nothing is sent.": "Проверено на этом устройстве. Ничего не отправляется.",
  "Review agreement": "Проверить договор",
  "Paste the text, drop a file or paste a link.": "Вставьте текст, перетащите файл или вставьте ссылку.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "Бесплатно, без регистрации",
  "Files are read on your device": "Файлы читаются на вашем устройстве",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF, файлы Word и фото превращаются в текст прямо в браузере.",
- "No copies kept": "Копии не хранятся",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "Текст отправляется в сервис ИИ для проверки. ClearTerms не хранит копию.",
+ "Your text isn’t kept": "Ваш текст не хранится",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "Текст отправляется в сервис ИИ для проверки. ClearTerms не хранит ваш текст. Проверки хранятся 30 дней и закрыты ключом, созданным из самого договора.",
  "Free to use.": "Пользоваться бесплатно.",
  "Sign in to save your library across devices": "Войдите, чтобы ваша библиотека была доступна на всех устройствах",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Файлы читаются в вашем браузере. Затем текст отправляется на сервер ClearTerms и дальше в указанный сервис ИИ для проверки и ответов на ваши вопросы; ClearTerms не хранит копию. Если вы вставите ссылку, наш сервер скачает эту страницу за вас. Сохранённые договоры попадают в ваш аккаунт, если вы вошли; иначе они остаются в этом браузере.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Файлы читаются в вашем браузере. Затем текст отправляется на сервер ClearTerms и дальше в указанный сервис ИИ для проверки и ответов на ваши вопросы; ClearTerms не хранит ваш текст. Чтобы тот же договор можно было мгновенно проверить снова, проверка хранится 30 дней и закрыта ключом, созданным из текста договора: открыть её может только тот, кто отправит тот же текст. Если вы вставите ссылку, наш сервер скачает эту страницу за вас. Сохранённые договоры попадают в ваш аккаунт, если вы вошли; иначе они остаются в этом браузере.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "Каждая цитата сверяется с вашим текстом, а пункты, цитаты которых не найдены, не показываются. Проверка всё равно может что-то пропустить, поэтому используйте её как подсказку, а не гарантию.",
  "No. Sign in with Google only if you want your library saved across devices.": "Нет. Входите через Google, только если хотите, чтобы библиотека была доступна на всех устройствах.",
  "Free. No account needed.": "Бесплатно. Аккаунт не нужен.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "Быстрая проверка по-прежнему работает. Лимит обновится {date}.",
  "The quick check still works. A higher plan allows longer documents.": "Быстрая проверка по-прежнему работает. Более высокий тариф позволяет проверять документы длиннее.",
  "See plans": "Посмотреть тарифы",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Ваш тариф позволяет хранить до {n} договоров. Удалите один или посмотрите тарифы, чтобы хранить больше."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Ваш тариф позволяет хранить до {n} договоров. Удалите один или посмотрите тарифы, чтобы хранить больше.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "Эта проверка взята из более ранней проверки точно такого же текста, поэтому она готова мгновенно."
 }

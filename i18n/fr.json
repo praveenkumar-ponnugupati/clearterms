@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "Déposez un PDF, un fichier Word ou une photo d’un bail…",
  "Paste the fine print from any sign-up page…": "Collez les petits caractères de n’importe quelle page d’inscription…",
  "Basic check done on this device for common risky wording. It can miss terms.": "Vérification de base faite sur cet appareil, à la recherche de formulations risquées courantes. Elle peut manquer des clauses.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "Analysé par {ai}. ClearTerms n’en garde pas de copie.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "Analysé par {ai}. ClearTerms ne conserve pas votre texte.",
  "Checked on this device. Nothing is sent.": "Vérifié sur cet appareil. Rien n’est envoyé.",
  "Review agreement": "Analyser le contrat",
  "Paste the text, drop a file or paste a link.": "Collez le texte, déposez un fichier ou collez un lien.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "Gratuit, sans inscription",
  "Files are read on your device": "Les fichiers sont lus sur votre appareil",
  "PDFs, Word files and photos are turned into text in your browser.": "Les PDF, fichiers Word et photos sont transformés en texte dans votre navigateur.",
- "No copies kept": "Aucune copie gardée",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "Le texte est envoyé au service d’IA pour l’analyse. ClearTerms n’en garde pas de copie.",
+ "Your text isn’t kept": "Votre texte n’est pas conservé",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "Le texte est envoyé au service d’IA pour l’analyse. ClearTerms ne conserve pas votre texte. Les analyses sont conservées 30 jours, verrouillées par une clé créée à partir du contrat lui-même.",
  "Free to use.": "Gratuit.",
  "Sign in to save your library across devices": "Connectez-vous pour retrouver votre bibliothèque sur tous vos appareils",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Les fichiers sont lus dans votre navigateur. Le texte est ensuite envoyé au serveur ClearTerms puis au service d’IA indiqué pour l’analyse et vos questions ; ClearTerms n’en garde pas de copie. Si vous collez un lien, notre serveur télécharge cette page pour vous. Les contrats enregistrés vont dans votre compte quand vous êtes connecté ; sinon, ils restent dans ce navigateur.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "Les fichiers sont lus dans votre navigateur. Le texte est ensuite envoyé au serveur ClearTerms puis au service d’IA indiqué pour l’analyse et vos questions ; ClearTerms ne conserve pas votre texte. Pour qu’un même contrat puisse être analysé de nouveau instantanément, l’analyse est conservée 30 jours, verrouillée par une clé créée à partir du texte du contrat : seule une personne qui envoie le même texte peut l’ouvrir. Si vous collez un lien, notre serveur télécharge cette page pour vous. Les contrats enregistrés vont dans votre compte quand vous êtes connecté ; sinon, ils restent dans ce navigateur.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "Chaque citation est comparée à votre texte, et les points dont la citation est introuvable sont écartés. L’outil peut quand même manquer des choses, alors servez-vous-en comme d’un guide, pas d’une garantie.",
  "No. Sign in with Google only if you want your library saved across devices.": "Non. Connectez-vous avec Google seulement si vous voulez retrouver votre bibliothèque sur tous vos appareils.",
  "Free. No account needed.": "Gratuit. Aucun compte nécessaire.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "La vérification rapide fonctionne toujours. Votre quota repart le {date}.",
  "The quick check still works. A higher plan allows longer documents.": "La vérification rapide fonctionne toujours. Un forfait supérieur accepte des documents plus longs.",
  "See plans": "Voir les forfaits",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Votre forfait conserve jusqu’à {n} contrats enregistrés. Supprimez-en un, ou consultez les forfaits pour en avoir plus."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "Votre forfait conserve jusqu’à {n} contrats enregistrés. Supprimez-en un, ou consultez les forfaits pour en avoir plus.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "Cette analyse a été reprise d’une analyse précédente exactement du même texte, elle a donc été instantanée."
 }
