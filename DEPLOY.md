@@ -48,6 +48,8 @@ on, with the **Team** issuer.
 | `QUOTA_SALT` | Any long random text |
 | `AI_MONTHLY_BUDGET_USD` | `10` (hard stop: the AI pauses before the month's Vertex AI spending would pass $10) |
 | `AI_LIMIT_TOTAL` | `off` (no daily count across everyone; the monthly budget is the stop) |
+| `PLANS_ENABLED` | `true` turns on subscription plans (plans.js): the site's AI then needs a Google account, and each account gets its plan's monthly allowance and page limit instead of the daily per-person limit. Leave unset to keep the daily limits. |
+| `PLAN_OVERRIDES` | Optional, for testing: `<account id>:<plan>` pairs, comma separated (e.g. `abc123:pro`). Account ids only, never email addresses. |
 | Optional | `ANALYZE_LIMIT_PER_CLIENT`, `CHAT_LIMIT_PER_CLIENT`, `VERTEX_LOCATION`, `REQUIRE_SIGNIN_FOR_SITE_AI` |
 
 ```
