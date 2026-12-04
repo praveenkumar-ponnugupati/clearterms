@@ -389,7 +389,6 @@
  "Saved to your account": "آپ کے اکاؤنٹ میں محفوظ",
  "Saved to your account and to this browser, with their reviews and questions.": "آپ کے اکاؤنٹ اور اس براؤزر میں محفوظ، ان کے جائزوں اور سوالات کے ساتھ۔",
  "Saved to your account.": "آپ کے اکاؤنٹ میں محفوظ ہو گیا۔",
- "Saved with agreement": "معاہدے کے ساتھ محفوظ",
  "Saved. AI review will use {0}.": "محفوظ ہو گیا۔ AI جائزہ {0} استعمال کرے گا۔",
  "Search saved agreements": "محفوظ معاہدے تلاش کریں",
  "Security video is kept for a limited time": "سیکیورٹی ویڈیو محدود وقت کے لیے رکھی جاتی ہے",
@@ -938,5 +937,6 @@
  "Sent ✓": "بھیج دیا ✓",
  "Sent from your Gmail to {to}.": "آپ کے Gmail سے {to} کو بھیج دیا گیا۔",
  "Send to {to}?": "{to} کو بھیجیں؟",
- "Your ClearTerms review: {name}": "آپ کا ClearTerms جائزہ: {name}"
+ "Your ClearTerms review: {name}": "آپ کا ClearTerms جائزہ: {name}",
+ "Saved in your Library →": "آپ کی لائبریری میں محفوظ ہے ←"
 }

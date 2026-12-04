@@ -389,7 +389,6 @@
  "Saved to your account": "आपल्या अकाउंटमध्ये जतन झाले",
  "Saved to your account and to this browser, with their reviews and questions.": "आपल्या अकाउंटमध्ये आणि या ब्राउझरमध्ये जतन केलेले, त्यांच्या रिव्ह्यू आणि प्रश्नांसह.",
  "Saved to your account.": "आपल्या अकाउंटमध्ये जतन झाले.",
- "Saved with agreement": "करारासोबत जतन केलेले",
  "Saved. AI review will use {0}.": "जतन झाले. AI रिव्ह्यूसाठी {0} वापरले जाईल.",
  "Search saved agreements": "जतन केलेले करार शोधा",
  "Security video is kept for a limited time": "सुरक्षा व्हिडिओ मर्यादित काळासाठी ठेवला जातो",
@@ -938,5 +937,6 @@
  "Sent ✓": "पाठवले ✓",
  "Sent from your Gmail to {to}.": "आपल्या Gmail मधून {to} वर पाठवले.",
  "Send to {to}?": "{to} वर पाठवायचे?",
- "Your ClearTerms review: {name}": "आपला ClearTerms रिव्ह्यू: {name}"
+ "Your ClearTerms review: {name}": "आपला ClearTerms रिव्ह्यू: {name}",
+ "Saved in your Library →": "आपल्या लायब्ररीत जतन झाले →"
 }
