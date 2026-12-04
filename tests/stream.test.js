@@ -47,7 +47,7 @@ const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', ()
 async function withServers(run) {
   const ai = fakeAI();
   const aiPort = await listen(ai);
-  const app = createApp({ AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: `http://127.0.0.1:${aiPort}` }, { port: 1 });
+  const app = createApp({ AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: `http://127.0.0.1:${aiPort}` }, { port: 1, parallelMaxChars: 0 });
   const site = http.createServer(async (req, res) => { if (!(await app.handle(req, res))) app.send(res, 404, {}); });
   const port = await listen(site);
   try { await run(body => fetch(`http://127.0.0.1:${port}/api/analyze`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:1' }, body: JSON.stringify(body) })); }
