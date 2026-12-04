@@ -225,7 +225,9 @@ textarea{width:100%;resize:vertical;border:1px solid var(--line-2);border-radius
 .findings{display:grid;gap:10px}
 .empty{padding:40px 24px;text-align:center;color:var(--muted);font-size:14px}
 .empty b{color:var(--ink-2)}
-.review-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+/* Two stacked columns: each card sits right under the one above it, so a short card next to a long one leaves no gap. */
+.review-groups{columns:2 340px;column-gap:12px}
+.review-groups>.review-group{break-inside:avoid;margin:0 0 12px}
 .review-group{padding:18px}
 .review-group h2,.review-group h3{font-size:15px;font-weight:650;letter-spacing:-.01em;margin:0 0 10px}
 .review-group ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
