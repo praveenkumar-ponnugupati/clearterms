@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "குத்தகை ஒப்பந்தத்தின் PDF, Word கோப்பு அல்லது புகைப்படத்தை இங்கே போடுங்கள்…",
  "Paste the fine print from any sign-up page…": "எந்தப் பதிவுப் பக்கத்தின் சிறிய எழுத்து விதிகளையும் ஒட்டுங்கள்…",
  "Basic check done on this device for common risky wording. It can miss terms.": "பொதுவான ஆபத்தான சொற்களுக்காக இந்தச் சாதனத்திலேயே அடிப்படைச் சோதனை செய்யப்பட்டது. இது சில விதிகளைத் தவறவிடலாம்.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "{ai} மூலம் மதிப்பாய்வு செய்யப்பட்டது. ClearTerms நகல் எதையும் வைத்துக்கொள்வதில்லை.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "{ai} மூலம் மதிப்பாய்வு செய்யப்பட்டது. ClearTerms உங்கள் உரையை வைத்துக்கொள்வதில்லை.",
  "Checked on this device. Nothing is sent.": "இந்தச் சாதனத்திலேயே சோதிக்கப்பட்டது. எதுவும் அனுப்பப்படவில்லை.",
  "Review agreement": "ஒப்பந்தத்தை மதிப்பாய்வு செய்",
  "Paste the text, drop a file or paste a link.": "உரையை ஒட்டுங்கள், கோப்பைப் போடுங்கள் அல்லது இணைப்பை ஒட்டுங்கள்.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "இலவசம், பதிவு தேவையில்லை",
  "Files are read on your device": "கோப்புகள் உங்கள் சாதனத்திலேயே படிக்கப்படுகின்றன",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF, Word கோப்புகள் மற்றும் புகைப்படங்கள் உங்கள் பிரௌசரிலேயே உரையாக மாற்றப்படுகின்றன.",
- "No copies kept": "நகல்கள் வைக்கப்படுவதில்லை",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "மதிப்பாய்வுக்காக உரை AI சேவைக்குச் செல்கிறது. ClearTerms நகல் எதையும் வைத்துக்கொள்வதில்லை.",
+ "Your text isn’t kept": "உங்கள் உரை வைக்கப்படுவதில்லை",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "மதிப்பாய்வுக்காக உரை AI சேவைக்குச் செல்கிறது. ClearTerms உங்கள் உரையை வைத்துக்கொள்வதில்லை. மதிப்பாய்வுகள் 30 நாட்கள் வைக்கப்படும், ஒப்பந்தத்திலிருந்தே உருவாக்கப்பட்ட ஒரு சாவியால் பூட்டப்பட்டிருக்கும்.",
  "Free to use.": "பயன்படுத்த இலவசம்.",
  "Sign in to save your library across devices": "எல்லாச் சாதனங்களிலும் உங்கள் நூலகத்தைச் சேமிக்க உள்நுழையுங்கள்",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "கோப்புகள் உங்கள் பிரௌசரில் படிக்கப்படுகின்றன. பிறகு மதிப்பாய்வுக்கும் உங்கள் கேள்விகளுக்கும் உரை ClearTerms சர்வருக்கும், அங்கிருந்து குறிப்பிடப்பட்ட AI சேவைக்கும் அனுப்பப்படுகிறது; ClearTerms நகல் எதையும் வைத்துக்கொள்வதில்லை. நீங்கள் இணைப்பை ஒட்டினால், எங்கள் சர்வர் அந்தப் பக்கத்தை உங்களுக்காகப் பதிவிறக்கும். நீங்கள் உள்நுழைந்திருந்தால் சேமித்த ஒப்பந்தங்கள் உங்கள் கணக்கில் சேமிக்கப்படும், இல்லையெனில் இந்தப் பிரௌசரிலேயே இருக்கும்.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "கோப்புகள் உங்கள் பிரௌசரில் படிக்கப்படுகின்றன. பிறகு மதிப்பாய்வுக்கும் உங்கள் கேள்விகளுக்கும் உரை ClearTerms சர்வருக்கும், அங்கிருந்து குறிப்பிடப்பட்ட AI சேவைக்கும் அனுப்பப்படுகிறது; ClearTerms உங்கள் உரையை வைத்துக்கொள்வதில்லை. அதே ஒப்பந்தத்தை உடனே மீண்டும் மதிப்பாய்வு செய்ய, மதிப்பாய்வு 30 நாட்கள் வைக்கப்படும், ஒப்பந்த உரையிலிருந்து உருவாக்கப்பட்ட ஒரு சாவியால் பூட்டப்பட்டிருக்கும்: அதே உரையை அனுப்புபவர் மட்டுமே அதைத் திறக்க முடியும். நீங்கள் இணைப்பை ஒட்டினால், எங்கள் சர்வர் அந்தப் பக்கத்தை உங்களுக்காகப் பதிவிறக்கும். நீங்கள் உள்நுழைந்திருந்தால் சேமித்த ஒப்பந்தங்கள் உங்கள் கணக்கில் சேமிக்கப்படும், இல்லையெனில் இந்தப் பிரௌசரிலேயே இருக்கும்.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "ஒவ்வொரு மேற்கோளும் உங்கள் உரையுடன் சரிபார்க்கப்படுகிறது, மேற்கோள் கிடைக்காத குறிப்புகள் விடப்படுகின்றன. இருந்தாலும் இது சிலவற்றைத் தவறவிடலாம், எனவே இதை உத்தரவாதமாக அல்ல, வழிகாட்டியாகப் பயன்படுத்துங்கள்.",
  "No. Sign in with Google only if you want your library saved across devices.": "இல்லை. எல்லாச் சாதனங்களிலும் உங்கள் நூலகம் சேமிக்கப்பட வேண்டும் என்றால் மட்டும் Google மூலம் உள்நுழையுங்கள்.",
  "Free. No account needed.": "இலவசம். கணக்கு தேவையில்லை.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "விரைவுச் சோதனை இன்னும் வேலை செய்யும். உங்கள் அளவு {date} அன்று மீண்டும் தொடங்கும்.",
  "The quick check still works. A higher plan allows longer documents.": "விரைவுச் சோதனை இன்னும் வேலை செய்யும். உயர்ந்த திட்டத்தில் நீளமான ஆவணங்களைப் பயன்படுத்தலாம்.",
  "See plans": "திட்டங்களைப் பார்க்கவும்",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "உங்கள் திட்டத்தில் {n} ஒப்பந்தங்கள் வரை சேமிக்கலாம். ஒன்றை நீக்குங்கள், அல்லது கூடுதலாகப் பெற திட்டங்களைப் பார்க்கவும்."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "உங்கள் திட்டத்தில் {n} ஒப்பந்தங்கள் வரை சேமிக்கலாம். ஒன்றை நீக்குங்கள், அல்லது கூடுதலாகப் பெற திட்டங்களைப் பார்க்கவும்.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "இந்த மதிப்பாய்வு, இதே உரையின் முந்தைய மதிப்பாய்விலிருந்து மீண்டும் பயன்படுத்தப்பட்டது, அதனால் உடனே கிடைத்தது."
 }

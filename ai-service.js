@@ -8,6 +8,7 @@ const { PRESETS, LLMError, chatCompletion, streamCompletion, resolveConfig } = r
 const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
 const { createLocalLaw } = require('./local-law');
 const { createGoogleToken, vertexBaseURL } = require('./google-token');
+const { createReviewCache, cacheMaterial } = require('./review-cache');
 const { PLANS, parseOverrides, effectivePlan, maxChars, monthOf, resetsOn, publicPlans, CHARS_PER_PAGE } = require('./plans');
 
 const MODEL_PATTERN = /^[\w.:\/@-]{1,100}$/;
@@ -62,6 +63,13 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     server: { analyze: Number(env.ANALYZE_LIMIT_PER_CLIENT || 20), chat: Number(env.CHAT_LIMIT_PER_CLIENT || 60), total: env.AI_LIMIT_TOTAL === 'off' ? Infinity : Number(env.AI_LIMIT_TOTAL || 200) },
     user: { analyze: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300), chat: Number(env.USER_KEY_LIMIT_PER_CLIENT || 300) }
   };
+  // Locked review cache (review-cache.js): a repeat of the same review is answered without the AI.
+  // REVIEW_CACHE=off turns it off. Only the site's AI is cached; reviews with a reader's own key are not.
+  const reviewCache = createReviewCache({
+    store: quotaStore, secret: env.REVIEW_CACHE_SECRET || env.QUOTA_SALT || env.FIREBASE_PROJECT_ID || 'clearterms-local',
+    ttlDays: Number(env.REVIEW_CACHE_DAYS) || 30, enabled: env.REVIEW_CACHE !== 'off'
+  });
+
   // Subscription plans (plans.js), on when PLANS_ENABLED=true. The site's AI then needs a signed-in account,
   // and each account gets its plan's monthly allowance instead of the daily per-person limit. The daily total
   // across everyone and the monthly budget below still apply. A reader's own key is not affected.
@@ -327,6 +335,26 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
         return { status: 413, body: { error: `This agreement is longer than the ${plan.name} plan allows (about ${plan.pages} pages). The quick check still works.`, code: 'plan_page_limit', plan: plan.id, pages: plan.pages } };
       }
     }
+    // A review of exactly this text, language, model and instructions in the last 30 days: answered from the
+    // cache, without the AI, the allowance or the budget.
+    let cacheKey = null;
+    if (kind === 'analyze' && ai.source === 'server' && reviewCache.enabled) {
+      const agreement = typeof body.agreement === 'string' ? body.agreement.trim() : '';
+      if (agreement && agreement.length <= MAX_AGREEMENT_CHARS) {
+        const language = readLanguage(body), started = Date.now();
+        cacheKey = cacheMaterial(ai.config.model, buildAnalyzeMessages(agreement, language), ANALYSIS_SCHEMA);
+        const hit = await reviewCache.get(cacheKey);
+        if (hit && Array.isArray(hit.clauses)) {
+          if (onEvent) {
+            onEvent({ type: 'summary', summary: hit.summary, agreementType: hit.agreementType || null });
+            for (const clause of hit.clauses) onEvent({ type: 'point', clause });
+          }
+          hit.localLaw = body.region ? localLaw.notesFor({ region: body.region, clauses: hit.clauses, agreement, language }) : null;
+          hit.meta = { ...(hit.meta || {}), cached: true, ms: Date.now() - started };
+          return { status: 200, body: hit };
+        }
+      }
+    }
     // Fetched before counting, so a credentials problem on the site's side never uses up a reader's review.
     if (ai.source === 'server' && siteToken) {
       try { ai.config = { ...ai.config, apiKey: await googleAccess() }; }
@@ -382,6 +410,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       if (kind === 'analyze') {
         const agreement = readAgreement(body), language = readLanguage(body);
         const review = await analyze(ai.config, agreement, language, onEvent, spend);
+        if (cacheKey) await reviewCache.set(cacheKey, review);
         // Notes about consumer law where the reader lives (body.region, e.g. "US-CA"), when the page sends one.
         review.localLaw = body.region ? localLaw.notesFor({ region: body.region, clauses: review.clauses, agreement, language }) : null;
         return { status: 200, body: review };

@@ -119,6 +119,16 @@ function createAuth(env = process.env) {
       const [a, c] = await Promise.all(['analyze', 'chat'].map(kind => db.collection('usage').doc(`${uid}_${month}_${kind}`).get()));
       return { analyze: a.exists ? a.get('count') || 0 : 0, chat: c.exists ? c.get('count') || 0 : 0 };
     },
+    // Locked review cache (see review-cache.js): encrypted reviews by id, never the agreement text.
+    async cacheGet(id) {
+      if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+      const snap = await db.collection('reviewCache').doc(id).get();
+      return snap.exists ? snap.data() : null;
+    },
+    async cacheSet(id, doc) {
+      if (!(await checkServerAccess())) throw new Error('No server credentials for Firestore');
+      await db.collection('reviewCache').doc(id).set(doc);
+    },
     // Monthly AI spending (spend/{YYYY-MM}), for the hard stop at the monthly budget (see ai-service.js).
     // reserve: sets aside the most a request can cost; false when that could pass the budget.
     // settle: swaps the reservation for the request's actual cost. Server only; users cannot read it.

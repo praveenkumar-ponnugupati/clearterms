@@ -27,7 +27,7 @@ async function withFakeAI(run) {
 
 const service = (url, budget, extra = {}) => createAIService({
   AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_MONTHLY_BUDGET_USD: String(budget),
-  AI_PRICE_INPUT_PER_M: '0.75', AI_PRICE_OUTPUT_PER_M: '3.75', AI_LIMIT_TOTAL: 'off', ANALYZE_LIMIT_PER_CLIENT: '1000', ...extra
+  AI_PRICE_INPUT_PER_M: '0.75', AI_PRICE_OUTPUT_PER_M: '3.75', AI_LIMIT_TOTAL: 'off', ANALYZE_LIMIT_PER_CLIENT: '1000', REVIEW_CACHE: 'off', ...extra
 });
 const review = (ai, id = 'a') => ai.handle('analyze', { headers: {}, body: { agreement: AGREEMENT }, clientId: id });
 

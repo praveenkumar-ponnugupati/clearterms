@@ -12,7 +12,7 @@
  "Drop a PDF, Word file or photo of a lease…": "വാടക കരാറിന്റെ PDF, Word ഫയൽ അല്ലെങ്കിൽ ഫോട്ടോ ഇവിടെ ഇടുക…",
  "Paste the fine print from any sign-up page…": "ഏതെങ്കിലും സൈൻ അപ്പ് പേജിലെ ചെറിയ അക്ഷരത്തിലുള്ള നിബന്ധനകൾ പേസ്റ്റ് ചെയ്യുക…",
  "Basic check done on this device for common risky wording. It can miss terms.": "അപകടസാധ്യതയുള്ള സാധാരണ വാക്കുകൾക്കായി ഈ ഉപകരണത്തിൽ തന്നെ ചെയ്ത അടിസ്ഥാന പരിശോധന. ചില നിബന്ധനകൾ വിട്ടുപോയേക്കാം.",
- "Reviewed by {ai}. ClearTerms doesn’t keep a copy.": "{ai} പരിശോധിച്ചത്. ClearTerms ഒരു പകർപ്പും സൂക്ഷിക്കുന്നില്ല.",
+ "Reviewed by {ai}. ClearTerms doesn’t keep your text.": "{ai} പരിശോധിച്ചത്. ClearTerms നിങ്ങളുടെ ടെക്സ്റ്റ് സൂക്ഷിക്കുന്നില്ല.",
  "Checked on this device. Nothing is sent.": "ഈ ഉപകരണത്തിൽ തന്നെ പരിശോധിച്ചു. ഒന്നും അയയ്ക്കുന്നില്ല.",
  "Review agreement": "കരാർ പരിശോധിക്കുക",
  "Paste the text, drop a file or paste a link.": "ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്യുക, ഫയൽ ഇടുക, അല്ലെങ്കിൽ ലിങ്ക് പേസ്റ്റ് ചെയ്യുക.",
@@ -30,11 +30,11 @@
  "Free, no sign-up": "സൗജന്യം, സൈൻ അപ്പ് വേണ്ട",
  "Files are read on your device": "ഫയലുകൾ നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ വായിക്കുന്നു",
  "PDFs, Word files and photos are turned into text in your browser.": "PDF, Word ഫയലുകളും ഫോട്ടോകളും നിങ്ങളുടെ ബ്രൗസറിൽ തന്നെ ടെക്സ്റ്റ് ആക്കി മാറ്റുന്നു.",
- "No copies kept": "പകർപ്പുകൾ സൂക്ഷിക്കുന്നില്ല",
- "The text goes to the AI service for the review. ClearTerms doesn’t keep a copy.": "പരിശോധനയ്ക്കായി ടെക്സ്റ്റ് AI സേവനത്തിലേക്ക് പോകുന്നു. ClearTerms ഒരു പകർപ്പും സൂക്ഷിക്കുന്നില്ല.",
+ "Your text isn’t kept": "നിങ്ങളുടെ ടെക്സ്റ്റ് സൂക്ഷിക്കുന്നില്ല",
+ "The text goes to the AI service for the review. ClearTerms doesn’t keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself.": "പരിശോധനയ്ക്കായി ടെക്സ്റ്റ് AI സേവനത്തിലേക്ക് പോകുന്നു. ClearTerms നിങ്ങളുടെ ടെക്സ്റ്റ് സൂക്ഷിക്കുന്നില്ല. പരിശോധനകൾ 30 ദിവസം സൂക്ഷിക്കും, കരാറിൽ നിന്നുതന്നെ ഉണ്ടാക്കിയ ഒരു കീ ഉപയോഗിച്ച് ലോക്ക് ചെയ്താണ് സൂക്ഷിക്കുന്നത്.",
  "Free to use.": "ഉപയോഗിക്കാൻ സൗജന്യം.",
  "Sign in to save your library across devices": "ഉപകരണങ്ങളിലുടനീളം നിങ്ങളുടെ ലൈബ്രറി സേവ് ചെയ്യാൻ സൈൻ ഇൻ ചെയ്യുക",
- "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep a copy. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ഫയലുകൾ നിങ്ങളുടെ ബ്രൗസറിൽ വായിക്കുന്നു. തുടർന്ന് പരിശോധനയ്ക്കും നിങ്ങളുടെ ചോദ്യങ്ങൾക്കുമായി ടെക്സ്റ്റ് ClearTerms സെർവറിലേക്കും അവിടെ നിന്ന് പേര് പറഞ്ഞിട്ടുള്ള AI സേവനത്തിലേക്കും അയയ്ക്കുന്നു; ClearTerms ഒരു പകർപ്പും സൂക്ഷിക്കുന്നില്ല. നിങ്ങൾ ഒരു ലിങ്ക് പേസ്റ്റ് ചെയ്താൽ, ഞങ്ങളുടെ സെർവർ ആ പേജ് നിങ്ങൾക്കായി ഡൗൺലോഡ് ചെയ്യും. നിങ്ങൾ സൈൻ ഇൻ ചെയ്തിട്ടുണ്ടെങ്കിൽ സേവ് ചെയ്ത കരാറുകൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് പോകും, അല്ലെങ്കിൽ അവ ഈ ബ്രൗസറിൽ തന്നെ നിൽക്കും.",
+ "Files are read in your browser. The text is then sent to the ClearTerms server and on to the named AI service for the review and your questions; ClearTerms doesn’t keep your text. So the same agreement can be reviewed again instantly, the review is kept for 30 days, locked with a key made from the agreement text: only someone who sends the same text can open it. If you paste a link, our server downloads that page for you. Saved agreements go to your account when you’re signed in, otherwise they stay in this browser.": "ഫയലുകൾ നിങ്ങളുടെ ബ്രൗസറിൽ വായിക്കുന്നു. തുടർന്ന് പരിശോധനയ്ക്കും നിങ്ങളുടെ ചോദ്യങ്ങൾക്കുമായി ടെക്സ്റ്റ് ClearTerms സെർവറിലേക്കും അവിടെ നിന്ന് പേര് പറഞ്ഞിട്ടുള്ള AI സേവനത്തിലേക്കും അയയ്ക്കുന്നു; ClearTerms നിങ്ങളുടെ ടെക്സ്റ്റ് സൂക്ഷിക്കുന്നില്ല. അതേ കരാർ ഉടൻ വീണ്ടും പരിശോധിക്കാൻ കഴിയുന്നതിനായി, പരിശോധന 30 ദിവസം സൂക്ഷിക്കും, കരാറിലെ ടെക്സ്റ്റിൽ നിന്ന് ഉണ്ടാക്കിയ ഒരു കീ ഉപയോഗിച്ച് ലോക്ക് ചെയ്ത്: അതേ ടെക്സ്റ്റ് അയയ്ക്കുന്നവർക്ക് മാത്രമേ അത് തുറക്കാൻ കഴിയൂ. നിങ്ങൾ ഒരു ലിങ്ക് പേസ്റ്റ് ചെയ്താൽ, ഞങ്ങളുടെ സെർവർ ആ പേജ് നിങ്ങൾക്കായി ഡൗൺലോഡ് ചെയ്യും. നിങ്ങൾ സൈൻ ഇൻ ചെയ്തിട്ടുണ്ടെങ്കിൽ സേവ് ചെയ്ത കരാറുകൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് പോകും, അല്ലെങ്കിൽ അവ ഈ ബ്രൗസറിൽ തന്നെ നിൽക്കും.",
  "Every quote is checked against your text, and points whose quotes can’t be found are left out. It can still miss things, so use it as a guide, not a guarantee.": "ഓരോ ഉദ്ധരണിയും നിങ്ങളുടെ ടെക്സ്റ്റുമായി ഒത്തുനോക്കുന്നു, ഉദ്ധരണി കണ്ടെത്താൻ കഴിയാത്ത കാര്യങ്ങൾ ഒഴിവാക്കുന്നു. എന്നിട്ടും ചിലത് വിട്ടുപോയേക്കാം, അതിനാൽ ഇതൊരു ഉറപ്പായിട്ടല്ല, ഒരു വഴികാട്ടിയായി ഉപയോഗിക്കുക.",
  "No. Sign in with Google only if you want your library saved across devices.": "വേണ്ട. ഉപകരണങ്ങളിലുടനീളം നിങ്ങളുടെ ലൈബ്രറി സേവ് ചെയ്യണമെങ്കിൽ മാത്രം Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.",
  "Free. No account needed.": "സൗജന്യം. അക്കൗണ്ട് വേണ്ട.",
@@ -881,5 +881,6 @@
  "The quick check still works. Your allowance starts again on {date}.": "വേഗത്തിലുള്ള സ്കാൻ ഇപ്പോഴും പ്രവർത്തിക്കും. നിങ്ങളുടെ പരിധി {date} ന് വീണ്ടും തുടങ്ങും.",
  "The quick check still works. A higher plan allows longer documents.": "വേഗത്തിലുള്ള സ്കാൻ ഇപ്പോഴും പ്രവർത്തിക്കും. ഉയർന്ന പ്ലാനിൽ ദൈർഘ്യമേറിയ ഡോക്യുമെന്റുകൾ ഉപയോഗിക്കാം.",
  "See plans": "പ്ലാനുകൾ കാണുക",
- "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "നിങ്ങളുടെ പ്ലാനിൽ {n} കരാറുകൾ വരെ സേവ് ചെയ്യാം. ഒരെണ്ണം ഡിലീറ്റ് ചെയ്യുക, അല്ലെങ്കിൽ കൂടുതലിനായി പ്ലാനുകൾ കാണുക."
+ "Your plan keeps up to {n} saved agreements. Delete one, or see the plans for more.": "നിങ്ങളുടെ പ്ലാനിൽ {n} കരാറുകൾ വരെ സേവ് ചെയ്യാം. ഒരെണ്ണം ഡിലീറ്റ് ചെയ്യുക, അല്ലെങ്കിൽ കൂടുതലിനായി പ്ലാനുകൾ കാണുക.",
+ "This review was reused from an earlier review of exactly the same text, so it was instant.": "ഇതേ ടെക്സ്റ്റിന്റെ മുമ്പത്തെ പരിശോധനയിൽ നിന്ന് ഈ പരിശോധന വീണ്ടും ഉപയോഗിച്ചു, അതിനാൽ ഇത് ഉടൻ ലഭിച്ചു."
 }
