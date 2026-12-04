@@ -27,7 +27,7 @@ async function withFakeAI(run, { fail = false } = {}) {
 
 const service = (url, extra = {}, options = {}) => createAIService({
   AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_LIMIT_TOTAL: 'off', PLANS_ENABLED: 'true', REVIEW_CACHE: 'off', ...extra
-}, options);
+}, { parallelMaxChars: 0, ...options });
 const ask = (ai, kind, user, agreement = AGREEMENT) => ai.handle(kind, { headers: {}, body: { agreement, question: 'Does it renew?' }, clientId: 'ip', user });
 const quiet = async fn => { const e = console.error; console.error = () => {}; try { return await fn(); } finally { console.error = e; } };
 

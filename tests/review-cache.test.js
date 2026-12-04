@@ -34,7 +34,7 @@ function fakeStore() {
 }
 const service = (url, extra = {}, store = fakeStore()) => createAIService({
   AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_LIMIT_TOTAL: 'off', QUOTA_SALT: 'test-secret', ...extra
-}, { quotaStore: { ...store, take: async () => true, takeTotal: async () => true } });
+}, { parallelMaxChars: 0, quotaStore: { ...store, take: async () => true, takeTotal: async () => true } });
 const review = (ai, body = {}, user = null, onEvent = null) => ai.handle('analyze', { headers: {}, body: { agreement: AGREEMENT, ...body }, clientId: 'ip', user, onEvent });
 
 test('the same review again comes from the cache, without the AI', () => withFakeAI(async (url, calls) => {

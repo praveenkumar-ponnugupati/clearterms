@@ -28,7 +28,7 @@ async function withFakeAI(run) {
 const service = (url, budget, extra = {}) => createAIService({
   AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_MONTHLY_BUDGET_USD: String(budget),
   AI_PRICE_INPUT_PER_M: '0.75', AI_PRICE_OUTPUT_PER_M: '3.75', AI_LIMIT_TOTAL: 'off', ANALYZE_LIMIT_PER_CLIENT: '1000', REVIEW_CACHE: 'off', ...extra
-});
+}, { parallelMaxChars: 0 });
 const review = (ai, id = 'a') => ai.handle('analyze', { headers: {}, body: { agreement: AGREEMENT }, clientId: id });
 
 test('the AI pauses before the monthly budget would be passed, and never goes over it', () => withFakeAI(async (url, calls) => {
@@ -59,7 +59,7 @@ test('requests at the same moment cannot pass the budget together', () => withFa
 }));
 
 test('with "off" there is no daily total, and without a budget nothing is metered', () => withFakeAI(async url => {
-  const ai = createAIService({ AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_LIMIT_TOTAL: 'off', ANALYZE_LIMIT_PER_CLIENT: '1000' });
+  const ai = createAIService({ AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_LIMIT_TOTAL: 'off', ANALYZE_LIMIT_PER_CLIENT: '1000' }, { parallelMaxChars: 0 });
   for (let i = 0; i < 30; i++) assert.equal((await review(ai)).status, 200);
 }));
 
