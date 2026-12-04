@@ -939,5 +939,6 @@
  "Send to {to}?": "{to} க்கு அனுப்பவா?",
  "Your ClearTerms review: {name}": "உங்கள் ClearTerms மதிப்பாய்வு: {name}",
  "Saved in your Library →": "உங்கள் நூலகத்தில் சேமிக்கப்பட்டது →",
- "View full agreement": "முழு ஒப்பந்தத்தையும் பாருங்கள்"
+ "View full agreement": "முழு ஒப்பந்தத்தையும் பாருங்கள்",
+ "Terms received from {site}. Reviewing now.": "{site} இலிருந்து விதிமுறைகள் பெறப்பட்டன. இப்போது மதிப்பாய்வு செய்யப்படுகிறது."
 }

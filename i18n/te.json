@@ -939,5 +939,6 @@
  "Send to {to}?": "{to} కు పంపాలా?",
  "Your ClearTerms review: {name}": "మీ ClearTerms సమీక్ష: {name}",
  "Saved in your Library →": "మీ లైబ్రరీలో సేవ్ అయింది →",
- "View full agreement": "పూర్తి ఒప్పందాన్ని చూడండి"
+ "View full agreement": "పూర్తి ఒప్పందాన్ని చూడండి",
+ "Terms received from {site}. Reviewing now.": "{site} నుంచి నిబంధనలు అందాయి. ఇప్పుడు సమీక్షిస్తోంది."
 }

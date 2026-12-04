@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ClearTerms: terms and conditions in plain English",
+  "short_name": "ClearTerms",
+  "version": "0.1.0",
+  "description": "Spots terms and conditions while you sign up or apply, and reviews them with ClearTerms in one click.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "ClearTerms",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": ["https://clearterms-brown.vercel.app/*"],
+      "js": ["detect-core.js", "content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://clearterms-brown.vercel.app/*"],
+      "js": ["handoff.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

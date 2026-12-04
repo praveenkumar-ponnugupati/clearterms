@@ -939,5 +939,6 @@
  "Send to {to}?": "{to} को भेजें?",
  "Your ClearTerms review: {name}": "आपका ClearTerms रिव्यू: {name}",
  "Saved in your Library →": "आपकी लाइब्रेरी में सेव है →",
- "View full agreement": "पूरा एग्रीमेंट देखें"
+ "View full agreement": "पूरा एग्रीमेंट देखें",
+ "Terms received from {site}. Reviewing now.": "{site} से शर्तें मिल गईं। अभी रिव्यू हो रहा है।"
 }
