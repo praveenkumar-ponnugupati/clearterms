@@ -1,4 +1,4 @@
-// Parallel review (agreements up to about 15 pages): 7 topic requests and an overview request at the same time,
+// Parallel review (agreements up to about 15 pages): 7 topic requests plus a verdict part and a details part at the same time,
 // merged into one review. Checks that all 8 go out together with the same opening (so the AI service can reuse
 // what it read), that the merge keeps each point once, that a failed part falls back to one full review, and
 // that long agreements and readers' own keys keep the single review. Uses a stand-in AI server; nothing is billed.
@@ -37,7 +37,8 @@ async function withFakeAI(run, { failTopic = null } = {}) {
       await new Promise(r => setTimeout(r, topic === 'cancel' ? 40 : 10));
       inFlight--;
       if (topic && topic === failTopic) { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content: 'not json' } }], usage: { prompt_tokens: 1, completion_tokens: 1 } })); return; }
-      const content = name === 'agreement_overview' ? JSON.stringify(OVERVIEW) : topic ? JSON.stringify(TOPICS[topic]) : name === 'agreement_glance' ? JSON.stringify({ verdict: OVERVIEW.verdict, topics: [], in_your_favor: [] }) : SINGLE;
+      const { agreement_type, summary, verdict, in_your_favor, ...details } = OVERVIEW;
+      const content = name === 'agreement_verdict' ? JSON.stringify({ agreement_type, summary, verdict, in_your_favor }) : name === 'agreement_details' ? JSON.stringify(details) : topic ? JSON.stringify(TOPICS[topic]) : name === 'agreement_glance' ? JSON.stringify({ verdict: OVERVIEW.verdict, topics: [], in_your_favor: [] }) : SINGLE;
       if (p.stream) {
         res.writeHead(200, { 'Content-Type': 'text/event-stream' });
         res.write(`data: ${JSON.stringify({ choices: [{ delta: { content } }], usage: { prompt_tokens: 100, completion_tokens: 50 } })}\n\ndata: [DONE]\n\n`);
@@ -57,15 +58,15 @@ const service = (url, extra = {}) => createAIService({ AI_PROVIDER: 'gemini', AI
 const quiet = async fn => { const l = console.log, e = console.error; console.log = () => {}; console.error = () => {}; try { return await fn(); } finally { console.log = l; console.error = e; } };
 const review = (ai, onEvent, extra = {}) => quiet(() => ai.handle('analyze', { headers: {}, body: { agreement: AGREEMENT }, clientId: 'ip', onEvent, ...extra }));
 
-test('all 8 parts go out at once, with the same opening', () => withFakeAI(async (url, seen, maxInFlight) => {
+test('all 9 parts go out at once, with the same opening', () => withFakeAI(async (url, seen, maxInFlight) => {
   const r = await review(service(url));
   assert.equal(r.status, 200);
-  assert.equal(seen.length, 8);
-  assert.equal(maxInFlight(), 8, 'all 8 were waiting at the same time');
+  assert.equal(seen.length, 9);
+  assert.equal(maxInFlight(), 9, 'all 9 were waiting at the same time');
   assert.deepEqual(seen.filter(x => x.topic).map(x => x.topic).sort(), Object.keys(TOPIC_TASKS).sort());
   assert.equal(new Set(seen.map(x => x.opening)).size, 1, 'instructions and agreement are the same in every part');
-  assert.equal(seen.find(x => x.name === 'agreement_overview').reasoning, 'medium');
-  assert.ok(seen.filter(x => x.topic).every(x => x.reasoning === 'low'));
+  assert.ok(seen.every(x => x.reasoning === 'low'), 'every part thinks at low');
+  assert.deepEqual(seen.filter(x => !x.topic).map(x => x.name).sort(), ['agreement_details', 'agreement_verdict']);
   assert.equal(r.body.meta.mode, 'parallel');
 }));
 
@@ -77,7 +78,9 @@ test('the parts are merged into one review, each point once and checked', () => 
   assert.ok(!titles.includes('Invented duty'), 'a point whose quote is not in the agreement is left out');
   assert.equal(r.body.clauses[0].risk, 'high', 'most serious first');
   assert.equal(r.body.clauses.find(c => c.title === 'Renews every year').category, 'renewal');
-  assert.deepEqual(r.body.verdict, OVERVIEW.verdict);
+  assert.deepEqual(r.body.verdict, OVERVIEW.verdict, 'the verdict comes from the verdict part');
+  assert.equal(r.body.summary, OVERVIEW.summary);
+  assert.ok(r.body.costs && Array.isArray(r.body.costs.items) && Array.isArray(r.body.scenarios), 'costs and scenarios come from the details part');
   assert.equal(r.body.topics.find(t => t.topic === 'data').status, 'not_mentioned');
   // Streamed: each topic as it finishes, its points without repeats, and the summary.
   assert.equal(events.filter(e => e.type === 'topic').length, 7);
@@ -99,9 +102,9 @@ test('if a part fails, one full review is done instead and the page is told to s
 test('every part counts toward the cost', () => withFakeAI(async url => {
   metrics.length = 0;
   await review(service(url, { AI_MONTHLY_BUDGET_USD: '10', AI_PRICE_INPUT_PER_M: '1', AI_PRICE_OUTPUT_PER_M: '10' }));
-  assert.equal(metrics[0].costUsd.toFixed(6), (8 * (100 * 1 + 50 * 10) / 1e6).toFixed(6));
-  assert.equal(metrics[0].inputTokens, 800);
-  assert.equal(Object.keys(metrics[0].partsMs).length, 8);
+  assert.equal(metrics[0].costUsd.toFixed(6), (9 * (100 * 1 + 50 * 10) / 1e6).toFixed(6));
+  assert.equal(metrics[0].inputTokens, 900);
+  assert.equal(Object.keys(metrics[0].partsMs).length, 9);
 }));
 
 test('a long agreement keeps the single review with the quick look', () => withFakeAI(async (url, seen) => {
