@@ -389,7 +389,6 @@
  "Saved to your account": "మీ ఖాతాలో సేవ్ అయింది",
  "Saved to your account and to this browser, with their reviews and questions.": "మీ ఖాతాలో మరియు ఈ బ్రౌజర్‌లో సేవ్ అయినవి, వాటి సమీక్షలు, ప్రశ్నలతో.",
  "Saved to your account.": "మీ ఖాతాలో సేవ్ అయింది.",
- "Saved with agreement": "ఒప్పందంతో పాటు సేవ్ అయింది",
  "Saved. AI review will use {0}.": "సేవ్ అయింది. AI సమీక్ష {0} ను ఉపయోగిస్తుంది.",
  "Search saved agreements": "సేవ్ చేసిన ఒప్పందాల్లో వెతకండి",
  "Security video is kept for a limited time": "భద్రతా వీడియో పరిమిత కాలం మాత్రమే ఉంచుతారు",
@@ -938,5 +937,6 @@
  "Sent ✓": "పంపబడింది ✓",
  "Sent from your Gmail to {to}.": "మీ Gmail నుంచి {to} కు పంపబడింది.",
  "Send to {to}?": "{to} కు పంపాలా?",
- "Your ClearTerms review: {name}": "మీ ClearTerms సమీక్ష: {name}"
+ "Your ClearTerms review: {name}": "మీ ClearTerms సమీక్ష: {name}",
+ "Saved in your Library →": "మీ లైబ్రరీలో సేవ్ అయింది →"
 }

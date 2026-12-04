@@ -936,6 +936,13 @@ textarea:focus,.name-input:focus,.search input:focus{border-color:var(--brand);b
 .gcal-links{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
 .gcal-links a{font-size:14px;font-weight:650;color:var(--blue);text-decoration:none}
 .gcal-links a:hover{text-decoration:underline}
+
+.chat-message.rich{white-space:normal}
+.chat-message.rich p{margin:0 0 8px}
+.chat-message.rich p:last-child,.chat-message.rich ul:last-child{margin-bottom:0}
+.chat-message.rich ul{margin:0 0 8px;padding-inline-start:20px;display:grid;gap:4px}
+.saved-link{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;font-weight:inherit}
+.saved-link:hover{text-decoration:underline}
 </style>
 </head>
 <body data-view="home">
@@ -1080,7 +1087,7 @@ textarea:focus,.name-input:focus,.search input:focus{border-color:var(--brand);b
 <div class="findings" id="findings"></div>
 </div>
 <div class="tabpanel" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
-<section class="card agent" id="chatPanel"><div class="agent-head"><div><h2>Ask about this agreement</h2><p>Answers come only from the text you shared.</p></div><span class="saved-chip" id="chatSaved" hidden>Saved with agreement</span></div><div class="chat-log" id="chatLog" translate="no"><div class="chat-welcome">Try: “How do I cancel?” or “What happens if I pay late?”</div></div><div class="agent-status" id="chatStatus"></div><form class="chat-form" id="chatForm"><textarea id="chatInput" dir="auto" maxlength="1500" aria-label="Your question" placeholder="Ask a question about this agreement"></textarea><button class="btn primary" id="chatSend" type="submit">Ask</button></form><div class="agent-foot" id="chatFoot">The AI can be wrong. Check its answer against the agreement.</div></section>
+<section class="card agent" id="chatPanel"><div class="agent-head"><div><h2>Ask about this agreement</h2><p>Answers come only from the text you shared.</p></div><span class="saved-chip" id="chatSaved" hidden><button type="button" class="saved-link" data-go="library">Saved in your Library →</button></span></div><div class="chat-log" id="chatLog" translate="no"><div class="chat-welcome">Try: “How do I cancel?” or “What happens if I pay late?”</div></div><div class="agent-status" id="chatStatus"></div><form class="chat-form" id="chatForm"><textarea id="chatInput" dir="auto" maxlength="1500" aria-label="Your question" placeholder="Ask a question about this agreement"></textarea><button class="btn primary" id="chatSend" type="submit">Ask</button></form><div class="agent-foot" id="chatFoot">The AI can be wrong. Check its answer against the agreement.</div></section>
 </div>
 <div class="tabpanel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden><div class="card doc"><pre id="docText" tabindex="0"></pre></div></div>
 <p class="disclaimer">ClearTerms can miss or misread terms and is not legal advice. Check the full agreement before you sign.</p>
@@ -1457,11 +1464,16 @@ const notes=[`Reviewed by AI (${aiName()}, ${data.meta.model}). Every quote belo
 showResults(items,data.summary||'The AI found the points below.',notes.map(tr).join(' '),`${items.length} points found by AI`,'ai',data.costs,{verdict:data.verdict||null,inYourFavor:data.inYourFavor||[],scenarios:data.scenarios||[],topics:data.topics||[],howToCancel:data.howToCancel||null});refreshUsage()}
 catch(err){if(box.value.trim()!==text)return;if(err.code==='signin_invalid')await signOut(true);runBasicReview(text,'The AI review isn’t available right now, so this is a basic check done on this device. ');showAiAction(err,$('shortVersion'));toast('AI review unavailable. Showing a basic check.')}
 finally{btn.disabled=false}}
-function addChat(cls,text){const el=document.createElement('div');el.className='chat-message '+cls;el.textContent=text;$('chatLog').append(el);$('chatLog').scrollTop=$('chatLog').scrollHeight;return el}
+// Answers are shown as short paragraphs and "- " lists; everything is escaped first, so the AI's text never becomes markup.
+function answerHtml(text){const blocks=[],lines=String(text||'').replace(/\*\*(.+?)\*\*/g,'$1').split('\n');let list=null,para=[];const flush=()=>{if(para.length){blocks.push(`<p>${esc(para.join(' '))}</p>`);para=[]}};for(const raw of lines){const l=raw.trim(),m=/^(?:[-*•]|\d+[.)])\s+(.*)$/.exec(l);if(m){flush();(list||(list=[])).push(`<li>${esc(m[1])}</li>`);continue}if(list){blocks.push(`<ul>${list.join('')}</ul>`);list=null}if(!l){flush();continue}para.push(l)}flush();if(list)blocks.push(`<ul>${list.join('')}</ul>`);return blocks.join('')}
+function setAnswer(el,text){el.classList.add('rich');el.innerHTML=answerHtml(text)}
+function addChat(cls,text){const el=document.createElement('div');el.className='chat-message '+cls;if(cls==='assistant')setAnswer(el,text);else el.textContent=text;$('chatLog').append(el);$('chatLog').scrollTop=$('chatLog').scrollHeight;return el}
+// A short summary of the review, sent with each question so the answer can point to what matters most.
+function chatContext(){const r=lib.result;if(!r)return '';const v=r.extra&&r.extra.verdict,top=(lib.shown||[]).filter(x=>x.level!=='info').slice(0,4);return [v?`Verdict: ${VERDICT_LABELS[v.level]}${v.headline?'. '+v.headline:''}`:'',...top.map(x=>`- ${x.title}: ${firstSentence(x.desc)}${x.typical===false?' (unusual)':''}`)].filter(Boolean).join('\n')}
 function resetChat(){aiState.history=[];updatePrivacy();$('chatLog').innerHTML=`<div class="chat-welcome">${esc(t('Try: “How do I cancel?” or “What happens if I pay late?”'))}</div>`;$('chatStatus').textContent='';$('chatStatus').className='agent-status'}
 async function askAi(e){e.preventDefault();const q=$('chatInput').value.trim(),text=box.value.trim();if(!q)return;if(!text){toast('Paste an agreement first.');box.focus();return}if(!aiEnabled()){toast('Questions need the AI review, which isn’t available right now.');return}
 addChat('user',q);$('chatInput').value='';const pending=addChat('assistant pending','Reading the agreement…');$('chatSend').disabled=true;$('chatStatus').textContent='';$('chatStatus').className='agent-status';hideAiAction();
-try{const d=await postAi('/api/chat',{agreement:text,question:q,history:aiState.history,language:lang},'The AI could not answer.');pending.className='chat-message assistant';pending.textContent=d.answer;aiState.history.push({role:'user',content:q},{role:'assistant',content:d.answer});autosave();refreshUsage()}
+try{const d=await postAi('/api/chat',{agreement:text,question:q,history:aiState.history,language:lang,context:chatContext()},'The AI could not answer.');pending.className='chat-message assistant';setAnswer(pending,d.answer);aiState.history.push({role:'user',content:q},{role:'assistant',content:d.answer});autosave();refreshUsage()}
 catch(err){pending.remove();if(err.code==='signin_invalid')await signOut(true);$('chatStatus').textContent=aiError(err);$('chatStatus').className='agent-status error';showAiAction(err,$('chatStatus'))}
 finally{$('chatSend').disabled=false}}
 // Choosing AI review without a key available opens AI settings instead.

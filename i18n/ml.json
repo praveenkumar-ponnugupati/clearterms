@@ -389,7 +389,6 @@
  "Saved to your account": "നിങ്ങളുടെ അക്കൗണ്ടിൽ സേവ് ചെയ്തു",
  "Saved to your account and to this browser, with their reviews and questions.": "നിങ്ങളുടെ അക്കൗണ്ടിലും ഈ ബ്രൗസറിലും സേവ് ചെയ്തവ, അവയുടെ പരിശോധനകളും ചോദ്യങ്ങളും സഹിതം.",
  "Saved to your account.": "നിങ്ങളുടെ അക്കൗണ്ടിൽ സേവ് ചെയ്തു.",
- "Saved with agreement": "കരാറിനൊപ്പം സേവ് ചെയ്തു",
  "Saved. AI review will use {0}.": "സേവ് ചെയ്തു. AI പരിശോധന {0} ഉപയോഗിക്കും.",
  "Search saved agreements": "സേവ് ചെയ്ത കരാറുകൾ തിരയുക",
  "Security video is kept for a limited time": "സുരക്ഷാ വീഡിയോ പരിമിതമായ സമയത്തേക്ക് സൂക്ഷിക്കുന്നു",
@@ -938,5 +937,6 @@
  "Sent ✓": "അയച്ചു ✓",
  "Sent from your Gmail to {to}.": "നിങ്ങളുടെ Gmail ൽ നിന്ന് {to} ലേക്ക് അയച്ചു.",
  "Send to {to}?": "{to} ലേക്ക് അയയ്ക്കണോ?",
- "Your ClearTerms review: {name}": "നിങ്ങളുടെ ClearTerms പരിശോധന: {name}"
+ "Your ClearTerms review: {name}": "നിങ്ങളുടെ ClearTerms പരിശോധന: {name}",
+ "Saved in your Library →": "നിങ്ങളുടെ ലൈബ്രറിയിൽ സേവ് ചെയ്തു →"
 }

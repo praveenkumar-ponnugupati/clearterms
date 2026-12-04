@@ -389,7 +389,6 @@
  "Saved to your account": "આપના એકાઉન્ટમાં સાચવ્યું",
  "Saved to your account and to this browser, with their reviews and questions.": "આપના એકાઉન્ટમાં અને આ બ્રાઉઝરમાં સાચવ્યા, તેમની તપાસ અને પ્રશ્નો સાથે.",
  "Saved to your account.": "આપના એકાઉન્ટમાં સાચવ્યું.",
- "Saved with agreement": "કરાર સાથે સાચવ્યું",
  "Saved. AI review will use {0}.": "સાચવ્યું. AI તપાસ {0} વાપરશે.",
  "Search saved agreements": "સાચવેલા કરારો શોધો",
  "Security video is kept for a limited time": "સુરક્ષા વીડિયો મર્યાદિત સમય માટે રાખવામાં આવે છે",
@@ -938,5 +937,6 @@
  "Sent ✓": "મોકલ્યું ✓",
  "Sent from your Gmail to {to}.": "આપના Gmail માંથી {to} પર મોકલ્યું.",
  "Send to {to}?": "{to} પર મોકલીએ?",
- "Your ClearTerms review: {name}": "આપની ClearTerms તપાસ: {name}"
+ "Your ClearTerms review: {name}": "આપની ClearTerms તપાસ: {name}",
+ "Saved in your Library →": "આપની લાઇબ્રેરીમાં સાચવ્યું →"
 }

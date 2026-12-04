@@ -389,7 +389,6 @@
  "Saved to your account": "Sove nan kont ou",
  "Saved to your account and to this browser, with their reviews and questions.": "Sove nan kont ou ak nan navigatè sa a, ak revizyon yo ak kesyon yo.",
  "Saved to your account.": "Sove nan kont ou.",
- "Saved with agreement": "Sove ak akò a",
  "Saved. AI review will use {0}.": "Sove. Revizyon AI a pral sèvi ak {0}.",
  "Search saved agreements": "Chèche nan akò ki sove yo",
  "Security video is kept for a limited time": "Yo kenbe videyo sekirite a pou yon tan limite",
@@ -938,5 +937,6 @@
  "Sent ✓": "Voye ✓",
  "Sent from your Gmail to {to}.": "Voye ak Gmail ou bay {to}.",
  "Send to {to}?": "Voye bay {to}?",
- "Your ClearTerms review: {name}": "Revizyon ClearTerms ou: {name}"
+ "Your ClearTerms review: {name}": "Revizyon ClearTerms ou: {name}",
+ "Saved in your Library →": "Sove nan Bibliyotèk ou →"
 }
