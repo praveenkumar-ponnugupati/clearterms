@@ -142,12 +142,25 @@
     }
   }
 
+  // How much the model thinks before answering ("low", "medium", "high"; reasoningEffort option). Sent as
+  // reasoning_effort, which OpenAI-compatible APIs map to their own setting (Gemini: thinking level). A service
+  // that rejects the field (HTTP 400) is asked once more without it, so the setting can never break a request.
+  async function tolerant(payload, send) {
+    try { return await send(); }
+    catch (err) {
+      if (!payload.reasoning_effort || !(err instanceof LLMError) || err.kind !== 'bad_request') throw err;
+      delete payload.reasoning_effort;
+      return send();
+    }
+  }
+
   // Send a chat completion. Returns { text, usage, model, finishReason }.
   // schema: optional { name, schema } for JSON output.
   async function chatCompletion(options) {
     const { messages, schema, maxTokens = 8000, timeoutMs = 120000, fetchImpl, retries = 2, retryDelayMs = 1000 } = options;
     const config = resolveConfig(options);
     const payload = { model: config.model, messages, max_tokens: maxTokens };
+    if (options.reasoningEffort) payload.reasoning_effort = options.reasoningEffort;
     const format = responseFormat(config.jsonMode, schema);
     if (format) payload.response_format = format;
     // Backup models apply only to the preset's default model (or when the caller lists them),
@@ -159,7 +172,7 @@
     for (let i = 0; i < models.length; i++) {
       payload.model = models[i];
       try {
-        body = await withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl), i === 0 ? retries : Math.min(retries, 1), retryDelayMs);
+        body = await tolerant(payload, () => withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl), i === 0 ? retries : Math.min(retries, 1), retryDelayMs));
         break;
       } catch (err) {
         // Move on when this model is overloaded, missing, or out of quota (each model has its own free quota).
@@ -214,6 +227,7 @@
     const { messages, schema, maxTokens = 8000, timeoutMs = 120000, fetchImpl, retries = 2, retryDelayMs = 1000 } = options;
     const config = resolveConfig(options);
     const payload = { model: config.model, messages, max_tokens: maxTokens, stream: true };
+    if (options.reasoningEffort) payload.reasoning_effort = options.reasoningEffort;
     const format = responseFormat(config.jsonMode, schema);
     if (format) payload.response_format = format;
     const preset = PRESETS[config.provider] || {};
@@ -223,7 +237,7 @@
     for (let i = 0; i < models.length; i++) {
       payload.model = models[i];
       try {
-        res = await withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl, true), i === 0 ? retries : Math.min(retries, 1), retryDelayMs);
+        res = await tolerant(payload, () => withRetries(() => request(config, '/chat/completions', { method: 'POST', body: JSON.stringify(payload) }, timeoutMs, fetchImpl, true), i === 0 ? retries : Math.min(retries, 1), retryDelayMs));
         break;
       } catch (err) {
         const unavailable = err instanceof LLMError && (err.kind === 'provider' || err.status === 404 || err.quotaExhausted);
