@@ -53,7 +53,7 @@ async function withFakeAI(run, { rejectReasoning = false } = {}) {
 }
 const metrics = [];
 const service = (url, extra = {}) => createAIService({ AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_LIMIT_TOTAL: 'off', REVIEW_CACHE: 'off', ...extra },
-  { quotaStore: { take: async () => true, takeTotal: async () => true, recordMetric: async m => { metrics.push(m); } } });
+  { parallelMaxChars: 0, quotaStore: { take: async () => true, takeTotal: async () => true, recordMetric: async m => { metrics.push(m); } } });
 const quiet = async fn => { const l = console.log, e = console.error; console.log = () => {}; console.error = () => {}; try { return await fn(); } finally { console.log = l; console.error = e; } };
 
 test('the quick look arrives first, and only with checked quotes', () => withFakeAI(async (url, seen) => {

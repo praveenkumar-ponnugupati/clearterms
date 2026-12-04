@@ -32,7 +32,7 @@ async function readJson(req) {
 }
 
 // options.port: the local port, so the page's own address is allowed to call the API.
-function createApp(env = process.env, { port } = {}) {
+function createApp(env = process.env, { port, parallelMaxChars } = {}) {
   const onVercel = Boolean(env.VERCEL);
   const allowedOrigins = new Set([
     ...(port ? [`http://127.0.0.1:${port}`, `http://localhost:${port}`] : []),
@@ -41,7 +41,7 @@ function createApp(env = process.env, { port } = {}) {
   ]);
   const auth = createAuth(env);
   const localLaw = createLocalLaw();
-  const ai = createAIService(env, { quotaStore: auth.quotaStore, localLaw });
+  const ai = createAIService(env, { quotaStore: auth.quotaStore, localLaw, ...(parallelMaxChars != null ? { parallelMaxChars } : {}) });
 
   // Behind Vercel the visitor's address comes from Vercel's own header; locally, from the connection.
   // Other forwarding headers are ignored because visitors can set them.

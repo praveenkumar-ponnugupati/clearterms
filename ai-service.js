@@ -5,7 +5,7 @@
 // HTTP plumbing (origins, body parsing) stays in the caller; these functions take plain values and
 // return { status, body }.
 const { PRESETS, LLMError, chatCompletion, streamCompletion, resolveConfig } = require('./llm-adapter');
-const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, GLANCE_SCHEMA, buildGlanceMessages, parseGlance, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
+const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, GLANCE_SCHEMA, buildGlanceMessages, parseGlance, TOPIC_TASKS, TOPIC_SCHEMA, OVERVIEW_SCHEMA, buildTopicMessages, buildOverviewMessages, parseTopic, parseOverview, mergeReview, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
 const { createLocalLaw } = require('./local-law');
 const { createGoogleToken, vertexBaseURL } = require('./google-token');
 const { createReviewCache, cacheMaterial } = require('./review-cache');
@@ -44,7 +44,8 @@ const fail = (status, error, code) => Object.assign(new Error(error), { status, 
 // options.quotaStore: optional shared counter (Firestore, see auth.js):
 //   { take({ uid } | { guest }, kind, source, limit) -> Promise<boolean>, takeTotal(limit) -> Promise<boolean> }
 // options.googleToken: returns a Google Cloud access token (for AI_PROVIDER=vertex); replaceable in tests.
-function createAIService(env = process.env, { quotaStore = null, localLaw = createLocalLaw(), googleToken = null } = {}) {
+// options.parallelMaxChars: the longest agreement reviewed as 8 parallel parts (tests set 0 to check the single review).
+function createAIService(env = process.env, { quotaStore = null, localLaw = createLocalLaw(), googleToken = null, parallelMaxChars = 45_000 } = {}) {
   const serverProvider = env.AI_PROVIDER || 'gemini';
   // Vertex AI: the site's paid Gemini on Google Cloud. Signs in with Google Cloud credentials, not an API key.
   const onVertex = serverProvider === 'vertex';
@@ -67,6 +68,10 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
   // at "low". The quick look is always sent alongside a streamed review.
   const reasoningEffort = 'medium';
   const quickLook = true;
+  // Agreements up to about 15 pages are reviewed as 8 requests at the same time (7 topics and an overview),
+  // so the review is ready when the slowest part is. Longer ones use one request plus the quick look, because
+  // every part reads the whole agreement and that cost grows with its length. Only the site's AI does this.
+  const isParallel = (source, body) => source === 'server' && typeof body.agreement === 'string' && body.agreement.trim().length <= parallelMaxChars;
   // Timings and token counts of each request, for finding what makes reviews slow. Never the agreement text
   // or who asked. Kept in Firestore (reviewMetrics, deleted after 90 days) and written to the log.
   async function recordMetric(m) {
@@ -177,6 +182,10 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     const chars = (typeof body.agreement === 'string' ? body.agreement.length : 0) + (kind === 'chat' ? 20_000 : 0);
     const input = chars + 4_000;
     if (kind === 'chat') return (input * prices.input + 2_000 * prices.output) / 1e6;
+    // Parallel: 8 parts (each reads the agreement plus the shared instructions), then, if a part fails, one full
+    // review as a fallback; so its most possible cost includes both.
+    const single = ((input * 2 + 20_000) * prices.input + 32_000 * prices.output) / 1e6;
+    if (isParallel('server', body)) return (8 * (chars + 6_000) * prices.input + (7 * 3_000 + 6_000) * prices.output) / 1e6 + single + (input * prices.input + 2_500 * prices.output) / 1e6;
     const look = quickLook ? (input * prices.input + 2_500 * prices.output) / 1e6 : 0;
     return ((input * 2 + 20_000) * prices.input + 32_000 * prices.output) / 1e6 + look;
   }
@@ -333,6 +342,55 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     return { ...analysis, meta: { provider: config.provider, model: result.model, ms: Date.now() - started, usage: result.usage, timing } };
   }
 
+  // The parallel review: 7 topic requests and an overview request at once. Each topic's points go to the page
+  // as soon as that topic is done. If any part fails, the caller falls back to one full review.
+  async function analyzeParallel(config, agreement, language = 'en', onEvent = null, spend = null) {
+    const started = Date.now(), since = () => Date.now() - started, timing = { parts: {} };
+    const total = { prompt_tokens: 0, completion_tokens: 0, completion_tokens_details: { reasoning_tokens: 0 } };
+    let usageKnown = true;
+    const call = async (name, messages, schema, maxTokens, effort, parse) => {
+      const r = await chatCompletion({ ...config, messages, schema, maxTokens, timeoutMs: 90_000, retries: 1, reasoningEffort: effort });
+      if (spend) spend.add(r.usage);
+      if (r.usage) {
+        total.prompt_tokens += Number(r.usage.prompt_tokens) || 0;
+        total.completion_tokens += Number(r.usage.completion_tokens) || 0;
+        total.completion_tokens_details.reasoning_tokens += Number((r.usage.completion_tokens_details || {}).reasoning_tokens) || 0;
+      } else usageKnown = false;
+      timing.parts[name] = since();
+      return { parsed: parse(r.text), model: r.model };
+    };
+    const sent = [];
+    const sendPoints = clauses => {
+      for (const c of clauses) {
+        const q = normalize(c.quote);
+        if (sent.some(o => o.includes(q) || q.includes(o))) continue;
+        sent.push(q);
+        timing.firstPointMs ??= since();
+        onEvent({ type: 'point', clause: c });
+      }
+    };
+    let failed = false;
+    const live = fn => value => { if (onEvent && !failed) fn(value); return value; };
+    const overview = call('overview', buildOverviewMessages(agreement, language), OVERVIEW_SCHEMA, 6000, 'medium', text => parseOverview(text, agreement))
+      .then(live(({ parsed }) => {
+        timing.summaryMs = since();
+        onEvent({ type: 'summary', summary: parsed.summary, agreementType: parsed.agreementType });
+        onEvent({ type: 'glance', verdict: parsed.verdict, topics: [], inYourFavor: parsed.inYourFavor });
+      }));
+    const topics = Object.keys(TOPIC_TASKS).map(topic => call(topic, buildTopicMessages(agreement, language, topic), TOPIC_SCHEMA, 3000, 'low', text => parseTopic(text, agreement, topic))
+      .then(live(({ parsed }) => {
+        onEvent({ type: 'topic', topic, status: parsed.status, answer: parsed.answer });
+        sendPoints(parsed.clauses);
+      })));
+    const settled = await Promise.allSettled([overview, ...topics]);
+    const bad = settled.find(r => r.status === 'rejected');
+    if (bad) { failed = true; throw bad.reason; }
+    const [first, ...rest] = settled.map(r => r.value);
+    timing.reviewMs = since();
+    const review = mergeReview(first.parsed, rest.map(r => r.parsed));
+    return { ...review, meta: { provider: config.provider, model: first.model, ms: since(), usage: usageKnown ? total : null, timing, mode: 'parallel' } };
+  }
+
   async function chat(config, body, spend = null) {
     const agreement = readAgreement(body);
     const question = typeof body.question === 'string' ? body.question.trim() : '';
@@ -377,7 +435,10 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
       const agreement = typeof body.agreement === 'string' ? body.agreement.trim() : '';
       if (agreement && agreement.length <= MAX_AGREEMENT_CHARS) {
         const language = readLanguage(body), started = Date.now();
-        cacheKey = cacheMaterial(ai.config.model, buildAnalyzeMessages(agreement, language), ANALYSIS_SCHEMA);
+        // The way of reviewing is part of the key, so a change to it is never answered with an older review.
+        cacheKey = isParallel(ai.source, body)
+          ? cacheMaterial(ai.config.model, ['parallel', buildTopicMessages(agreement, language, 'costs'), buildOverviewMessages(agreement, language)], [TOPIC_SCHEMA, OVERVIEW_SCHEMA, TOPIC_TASKS])
+          : cacheMaterial(ai.config.model, buildAnalyzeMessages(agreement, language), ANALYSIS_SCHEMA);
         const hit = await reviewCache.get(cacheKey);
         if (hit && Array.isArray(hit.clauses)) {
           if (onEvent) {
@@ -441,7 +502,8 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
           inputTokens: usage ? usage.prompt_tokens ?? null : null, outputTokens: usage ? usage.completion_tokens ?? null : null, thinkingTokens: details.reasoning_tokens ?? null,
           quickLookOutputTokens: t.quickLookUsage ? t.quickLookUsage.completion_tokens ?? null : null,
           points: result && result.body && Array.isArray(result.body.clauses) ? result.body.clauses.length : null,
-          costUsd: spend ? spend.cost() : null, reasoningEffort: kind === 'analyze' ? reasoningEffort : null
+          costUsd: spend ? spend.cost() : null, reasoningEffort: kind === 'analyze' ? reasoningEffort : null,
+          mode: (meta && meta.mode) || null, partsMs: t.parts || null
         });
       }
       // A review or answer that failed does not use up the reader's allowance.
@@ -458,7 +520,21 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     try {
       if (kind === 'analyze') {
         const agreement = readAgreement(body), language = readLanguage(body);
-        const review = await analyze(ai.config, agreement, language, onEvent, spend);
+        let review;
+        if (isParallel(ai.source, body)) {
+          try { review = await analyzeParallel(ai.config, agreement, language, onEvent, spend); }
+          catch (err) {
+            // A part failed: one full review instead. The page is told to clear what it showed so far.
+            if (err instanceof LLMError && err.kind === 'auth') throw err;
+            console.error(`Parallel review failed, using one request instead: ${err.message}`);
+            if (onEvent) onEvent({ type: 'restart' });
+            review = await analyze(ai.config, agreement, language, onEvent, spend);
+            review.meta.mode = 'single-fallback';
+          }
+        } else {
+          review = await analyze(ai.config, agreement, language, onEvent, spend);
+          review.meta.mode = 'single';
+        }
         if (cacheKey) await reviewCache.set(cacheKey, review);
         // Notes about consumer law where the reader lives (body.region, e.g. "US-CA"), when the page sends one.
         review.localLaw = body.region ? localLaw.notesFor({ region: body.region, clauses: review.clauses, agreement, language }) : null;
