@@ -939,5 +939,6 @@
  "Send to {to}?": "{to} वर पाठवायचे?",
  "Your ClearTerms review: {name}": "आपला ClearTerms रिव्ह्यू: {name}",
  "Saved in your Library →": "आपल्या लायब्ररीत जतन झाले →",
- "View full agreement": "संपूर्ण करार पाहा"
+ "View full agreement": "संपूर्ण करार पाहा",
+ "Terms received from {site}. Reviewing now.": "{site} कडून अटी मिळाल्या. आता रिव्ह्यू सुरू आहे."
 }

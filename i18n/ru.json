@@ -939,5 +939,6 @@
  "Send to {to}?": "Отправить на {to}?",
  "Your ClearTerms review: {name}": "Ваша проверка ClearTerms: {name}",
  "Saved in your Library →": "Сохранено в вашей Библиотеке →",
- "View full agreement": "Открыть весь договор"
+ "View full agreement": "Открыть весь договор",
+ "Terms received from {site}. Reviewing now.": "Условия получены с {site}. Идёт проверка."
 }

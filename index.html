@@ -1768,5 +1768,16 @@ if(lib.result&&lib.result.source==='basic'&&hasReviewed&&text){lib.restoring=tru
 function resetChatWelcome(){const w=$('chatLog').querySelector('.chat-welcome');if(w)w.textContent=t('Try: “How do I cancel?” or “What happens if I pay late?”')}
 $('langSelect').addEventListener('change',e=>setLang(e.target.value));
 setLang(initialLang(),false);loadPlaces();route();updateSaveState();renderLibrary();
-checkAi().then(initAuth);
+const appReady=checkAi().then(initAuth).then(()=>authState.ready).catch(()=>{});
+// Terms sent by the ClearTerms Chrome extension (extension/handoff.js). The extension says hello; once the AI
+// settings and sign-in have loaded, the page answers "ready" and receives the terms once, then reviews them.
+// Only messages from this same page are accepted.
+let extReceived=false;
+window.addEventListener('message',e=>{if(e.source!==window||e.origin!==location.origin)return;const d=e.data;if(!d||d.source!=='clearterms-extension')return;
+if(d.type==='hello'){appReady.then(()=>window.postMessage({source:'clearterms-page',type:'ready'},location.origin));return}
+if(d.type!=='review'||extReceived)return;extReceived=true;receiveFromExtension(d)});
+async function receiveFromExtension(d){go('app');detachSaved();resetChat();hideExtras();hasReviewed=false;setStage('input');const from=(()=>{try{return new URL(d.from).hostname.replace(/^www\./,'')}catch{return ''}})();
+if(from)toast(t('Terms received from {site}. Reviewing now.',{site:from}));
+if(d.kind==='link'&&d.url){box.value='';await fetchLink(d.url);if(!box.value.trim())return}else if(typeof d.text==='string'&&d.text.trim()){box.value=d.text.slice(0,2000000);updateCount();$('agreementName').value=String(d.name||from||'').slice(0,100)}else return;
+runReview()}
 </script></body></html>
