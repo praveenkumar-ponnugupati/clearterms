@@ -61,7 +61,7 @@ function createApp(env = process.env, { port, parallelMaxChars } = {}) {
     return true;
   }
 
-  const routes = { 'POST /api/regions/locate': 'locate', 'POST /api/local-law': 'local-law', 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'POST /api/fetch-url': 'fetch-url', 'GET /api/me': 'me', 'GET /api/plan': 'plan', 'DELETE /api/account': 'delete-account' };
+  const routes = { 'POST /api/regions/locate': 'locate', 'POST /api/local-law': 'local-law', 'POST /api/analyze': 'analyze', 'POST /api/chat': 'chat', 'POST /api/draft': 'draft', 'POST /api/fetch-url': 'fetch-url', 'GET /api/me': 'me', 'GET /api/plan': 'plan', 'DELETE /api/account': 'delete-account' };
 
   // Returns true when it answered the request, false when the path is not one of these routes.
   async function handle(req, res) {
@@ -135,6 +135,12 @@ function createApp(env = process.env, { port, parallelMaxChars } = {}) {
       if (!started && result.status !== 200) { send(res, result.status, result.body); return true; }
       write(result.status === 200 ? { type: 'done', review: result.body } : { type: 'error', status: result.status, ...result.body });
       res.end();
+      return true;
+    }
+    // A ready-to-send message is counted and limited like a question (body.draft says which kind).
+    if (kind === 'draft') {
+      const result = await ai.handle('chat', { headers: req.headers, body: { ...body, draft: typeof (body && body.draft) === 'string' ? body.draft : 'unknown' }, clientId: clientId(req), user });
+      send(res, result.status, result.body);
       return true;
     }
     const result = await ai.handle(kind, { headers: req.headers, body, clientId: clientId(req), user });

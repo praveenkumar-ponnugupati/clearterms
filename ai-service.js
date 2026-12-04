@@ -5,7 +5,7 @@
 // HTTP plumbing (origins, body parsing) stays in the caller; these functions take plain values and
 // return { status, body }.
 const { PRESETS, LLMError, chatCompletion, streamCompletion, resolveConfig } = require('./llm-adapter');
-const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, GLANCE_SCHEMA, buildGlanceMessages, parseGlance, TOPIC_TASKS, TOPIC_SCHEMA, OVERVIEW_SCHEMA, buildTopicMessages, buildOverviewMessages, parseTopic, parseOverview, mergeReview, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
+const { MAX_AGREEMENT_CHARS, ADDRESS, languageName, resolveLanguage, ANALYSIS_SCHEMA, buildAnalyzeMessages, parseAnalysis, GLANCE_SCHEMA, buildGlanceMessages, parseGlance, DRAFT_TYPES, DRAFT_SCHEMA, buildDraftMessages, parseDraft, TOPIC_TASKS, TOPIC_SCHEMA, OVERVIEW_SCHEMA, buildTopicMessages, buildOverviewMessages, parseTopic, parseOverview, mergeReview, readPartial, checkClause, normalize, cleanDashes } = require('./contract-analysis');
 const { createLocalLaw } = require('./local-law');
 const { createGoogleToken, vertexBaseURL } = require('./google-token');
 const { createReviewCache, cacheMaterial } = require('./review-cache');
@@ -181,6 +181,8 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     const prices = pricesFor(env);
     const chars = (typeof body.agreement === 'string' ? body.agreement.length : 0) + (kind === 'chat' ? 20_000 : 0);
     const input = chars + 4_000;
+    // A ready-to-send message can ask twice (if the first answer can't be read), each up to 1,500 tokens.
+    if (kind === 'chat' && body.draft) return (input * 2 * prices.input + 3_000 * prices.output) / 1e6;
     if (kind === 'chat') return (input * prices.input + 2_000 * prices.output) / 1e6;
     // Parallel: 8 parts (each reads the agreement plus the shared instructions), then, if a part fails, one full
     // review as a fallback; so its most possible cost includes both.
@@ -391,6 +393,26 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
     return { ...review, meta: { provider: config.provider, model: first.model, ms: since(), usage: usageKnown ? total : null, timing, mode: 'parallel' } };
   }
 
+  // A ready-to-send message (POST /api/draft). Counted like a question to the AI.
+  async function draft(config, body, spend = null) {
+    const agreement = readAgreement(body);
+    const type = DRAFT_TYPES[body.draft] ? body.draft : null;
+    if (!type) throw fail(400, 'Unknown kind of message.');
+    const p = body.point && typeof body.point === 'object' ? body.point : null;
+    const point = p ? { title: String(p.title || '').slice(0, 200), change: String(p.change || '').slice(0, 400), quote: String(p.quote || '').slice(0, 600) } : null;
+    if (type === 'change_request' && !(point && point.title)) throw fail(400, 'Choose the term to ask about.');
+    const options = { ...config, messages: buildDraftMessages(agreement, readLanguage(body), type, point), schema: DRAFT_SCHEMA, maxTokens: 1500, timeoutMs: 60_000, reasoningEffort: 'low' };
+    let result = await chatCompletion(options);
+    if (spend) spend.add(result.usage);
+    try { return parseDraft(result.text, agreement); }
+    catch {
+      result = await chatCompletion(options);
+      if (spend) spend.add(result.usage);
+      try { return parseDraft(result.text, agreement); }
+      catch (err) { throw new LLMError('The message could not be written.', { kind: 'provider', detail: err.message }); }
+    }
+  }
+
   async function chat(config, body, spend = null) {
     const agreement = readAgreement(body);
     const question = typeof body.question === 'string' ? body.question.trim() : '';
@@ -540,6 +562,7 @@ function createAIService(env = process.env, { quotaStore = null, localLaw = crea
         review.localLaw = body.region ? localLaw.notesFor({ region: body.region, clauses: review.clauses, agreement, language }) : null;
         return { status: 200, body: review };
       }
+      if (body.draft) return { status: 200, body: await draft(ai.config, body, spend) };
       return { status: 200, body: await chat(ai.config, body, spend) };
     } catch (err) {
       return errorResult(err, ai.source, ai.config.provider);

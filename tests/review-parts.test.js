@@ -60,3 +60,15 @@ test('at most 4 benefits and 3 scenarios, and no dashes in the AI\'s wording', (
   assert.equal(r.scenarios.length, 3);
   assert.doesNotMatch(r.inYourFavor[0].text, /—/);
 });
+
+test('how to cancel and "ask them to change it" come through, only with words from the agreement', () => {
+  const clause = { ...base.clauses[0], typical: false, change_request: 'Ask them to lower the fee. If not, ask for one free late payment a year.' };
+  const r = parse({ clauses: [clause], how_to_cancel: { steps: ['Pay the balance', 'Call to close the account', '', 'x', 'y', 'z'], quote: 'Late Payment Penalty Fee: Up to $40.' } });
+  assert.equal(r.clauses[0].change, 'Ask them to lower the fee. If not, ask for one free late payment a year.');
+  assert.deepEqual(r.howToCancel.steps, ['Pay the balance', 'Call to close the account', 'x', 'y'], 'at most 4 steps, empty ones left out');
+  assert.equal(parse({ how_to_cancel: { steps: ['Email us'], quote: 'Cancel anytime by email to support.' } }).howToCancel, null, 'steps whose quote is not in the agreement are not shown');
+  assert.equal(parse({ how_to_cancel: { steps: [], quote: '' } }).howToCancel, null);
+  assert.equal(parse({}).clauses[0].change, null);
+  const req = ANALYSIS_SCHEMA.schema;
+  assert.ok(req.required.includes('how_to_cancel') && req.properties.clauses.items.required.includes('change_request'));
+});
