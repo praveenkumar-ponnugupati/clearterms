@@ -18,6 +18,8 @@
     rights: 'Watch out for'
   };
   const RISKS = ['high', 'review', 'info'];
+  // How much attention the agreement needs as a whole. Never a judgment of safety, fairness or legality.
+  const VERDICTS = ['standard', 'watch', 'careful'];
   // Languages reviews and answers can be written in (codes as browsers report them).
   // Agreements themselves can be in any language; this is only the language of the explanation.
   const LANGUAGES = {
@@ -64,22 +66,60 @@
     schema: {
       type: 'object',
       additionalProperties: false,
-      required: ['agreement_type', 'summary', 'clauses', 'not_addressed', 'costs'],
+      required: ['agreement_type', 'summary', 'verdict', 'clauses', 'in_your_favor', 'scenarios', 'not_addressed', 'costs'],
       properties: {
         agreement_type: { type: 'string', description: 'Plain name for the kind of agreement, e.g. "Gym membership" or "Car financing contract".' },
         summary: { type: 'string', description: 'One or two plain sentences: the most important things this person is agreeing to.' },
+        verdict: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['level', 'headline'],
+          properties: {
+            level: { type: 'string', enum: VERDICTS, description: '"standard" = typical for this kind of agreement, nothing unusual; "watch" = some terms could cost money or limit rights, but they are common or avoidable; "careful" = unusual, one sided, or hard to undo terms.' },
+            headline: { type: 'string', description: 'One calm sentence, max 25 words: when this agreement works well for the reader and when it gets costly or risky. Not advice to sign or not.' }
+          }
+        },
+        in_your_favor: {
+          type: 'array',
+          description: 'Up to 4 terms that benefit the reader, e.g. no annual fee, a refund right, cancel any time.',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['text', 'quote'],
+            properties: {
+              text: { type: 'string', description: 'Short plain phrase, max 12 words.' },
+              quote: { type: 'string', description: 'Exact words from the agreement, under 300 characters.' }
+            }
+          }
+        },
+        scenarios: {
+          type: 'array',
+          description: 'Up to 3 everyday situations that change what the reader pays or risks, most common first.',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['situation', 'outcome', 'quote'],
+            properties: {
+              situation: { type: 'string', description: 'Starts with "If you", max 12 words, e.g. "If you pay the full balance each month".' },
+              outcome: { type: 'string', description: 'What happens, max 15 words. Amounts only as written in the quote; never calculate.' },
+              quote: { type: 'string', description: 'Exact words from the agreement that support the outcome, under 300 characters.' }
+            }
+          }
+        },
         clauses: {
           type: 'array',
           items: {
             type: 'object',
             additionalProperties: false,
-            required: ['category', 'risk', 'title', 'plain_english', 'why_it_matters', 'quote', 'section', 'page', 'question_to_ask'],
+            required: ['category', 'risk', 'typical', 'title', 'plain_english', 'why_it_matters', 'how_to_avoid', 'quote', 'section', 'page', 'question_to_ask'],
             properties: {
               category: { type: 'string', enum: Object.keys(CATEGORIES) },
               risk: { type: 'string', enum: RISKS },
+              typical: { type: 'boolean', description: 'true if this term is common in this kind of agreement; false if it is unusual or stricter than usual.' },
               title: { type: 'string', description: 'Short headline in plain words, max 12 words.' },
               plain_english: { type: 'string', description: 'What the clause says, in simple words.' },
               why_it_matters: { type: 'string', description: 'What could happen in practice for the consumer.' },
+              how_to_avoid: { type: ['string', 'null'], description: 'One practical step, max 15 words, that avoids or reduces this cost or risk, e.g. "Pay the full balance by the due date." null if nothing can be done.' },
               quote: { type: 'string', description: 'Exact words copied from the agreement, one continuous passage, under 300 characters.' },
               section: { type: ['string', 'null'], description: 'Nearest heading above the quote, or null.' },
               page: { type: ['integer', 'null'], description: 'Page number from the nearest "--- PAGE n ---" marker before the quote, or null.' },
@@ -139,6 +179,12 @@ Rules:
 - Do not use dashes as punctuation (no em dash, en dash, or "--") in anything you write; use commas, colons, or separate sentences. Quotes stay exactly as written.
 - Do not say whether a term is legal, enforceable, fair, or safe, and do not tell the person whether to sign.
 - List the most important clauses first. Return at most 25 clauses; merge near-duplicates.
+- verdict.level describes how much attention the agreement needs, not whether it is good: "standard" when the terms are typical for this kind of agreement; "watch" when some terms could cost money or limit rights but are common or avoidable; "careful" when there are unusual, one sided, or hard to undo terms (for example giving up injury claims, paying the company's legal costs, a personal guarantee, large non refundable amounts). Do not overstate: common terms of this kind of agreement are not a reason for "careful".
+- verdict.headline: one calm sentence saying when this agreement works well for the reader and when it gets costly or risky, e.g. "Low cost if you pay in full each month; expensive if you carry a balance or take cash out." No advice to sign or not, and no words like safe, fair, or legal.
+- typical: compare each clause with what is common in this kind of agreement. Mark ordinary terms true, so readers are not alarmed by normal terms.
+- how_to_avoid: a concrete step the reader can take, based on the agreement, or null.
+- in_your_favor: terms that benefit the reader, each with an exact quote. Leave the list empty if there are none; never invent benefits.
+- scenarios: everyday situations that change the outcome for the reader, each with an exact quote. Use amounts only as written; never add, multiply, or estimate.
 - In not_addressed, list common topics for this kind of agreement that the text does not cover.
 - In costs, list every amount of money the consumer could pay: regular charges, one time fees, deposits, and charges that apply only in some cases (late fees, early cancellation fees, fees for equipment not returned). Copy each amount exactly as written; do not add, multiply, convert, or estimate. Leave out percentages (interest rates), amounts the company pays, coverage or credit limits, and examples. When a price changes over time, list each price with starts_month and ends_month. Write label and condition in the reader's language.
 
@@ -221,9 +267,20 @@ Return only JSON that matches the required format.`;
       const clause = checkClause(c, doc);
       if (clause) (clause.quoteVerified ? verified : unverified).push(clause);
     }
+    const verdict = data.verdict && typeof data.verdict === 'object' && VERDICTS.includes(data.verdict.level)
+      ? { level: data.verdict.level, headline: str(data.verdict.headline, 300) } : null;
+    // Benefits and scenarios are shown only when their quote is in the agreement, like every point.
+    const quoted = (list, fields, max) => (Array.isArray(list) ? list : []).filter(x => x && typeof x === 'object').map(x => {
+      const out = { quote: raw(x.quote, 600) };
+      for (const [k, key, len] of fields) out[k] = str(x[key], len);
+      return out;
+    }).filter(x => fields.every(([k]) => x[k]) && x.quote && findQuote(doc, x.quote) >= 0).slice(0, max);
     return {
       agreementType: str(data.agreement_type, 80) || 'Agreement',
       summary: str(data.summary, 600),
+      verdict,
+      inYourFavor: quoted(data.in_your_favor, [['text', 'text', 120]], 4),
+      scenarios: quoted(data.scenarios, [['situation', 'situation', 120], ['outcome', 'outcome', 160]], 3),
       clauses: verified,
       unverifiedClauses: unverified,
       notAddressed: Array.isArray(data.not_addressed) ? data.not_addressed.map(x => str(x, 120)).filter(Boolean).slice(0, 15) : [],
@@ -244,7 +301,9 @@ Return only JSON that matches the required format.`;
       quote: raw(c.quote, 600),
       section: raw(c.section, 120) || null,
       page: Number.isInteger(c.page) ? c.page : null,
-      question: str(c.question_to_ask, 300)
+      question: str(c.question_to_ask, 300),
+      typical: typeof c.typical === 'boolean' ? c.typical : null,
+      avoid: str(c.how_to_avoid, 200) || null
     };
     if (!clause.title || !clause.quote) return null;
     // Allow a leading/trailing ellipsis the model may add, but the words themselves must match.
@@ -316,5 +375,5 @@ Return only JSON that matches the required format.`;
     return out;
   }
 
-  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, parseCosts, checkClause, readPartial, normalize, cleanDashes };
+  return { MAX_AGREEMENT_CHARS, LANGUAGES, ADDRESS, languageName, resolveLanguage, CATEGORIES, RISKS, VERDICTS, ANALYSIS_SCHEMA, SYSTEM_PROMPT, buildAnalyzeMessages, parseAnalysis, parseCosts, checkClause, readPartial, normalize, cleanDashes };
 });
