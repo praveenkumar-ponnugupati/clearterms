@@ -14,7 +14,14 @@ async function withFakeAI(run) {
     let body = '';
     req.on('data', c => { body += c; });
     req.on('end', () => {
-      seen.push(JSON.parse(body));
+      const p = JSON.parse(body);
+      seen.push(p);
+      if (p.stream) {
+        res.writeHead(200, { 'Content-Type': 'text/event-stream' });
+        for (let i = 0; i < reply.length; i += 12) res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: reply.slice(i, i + 12) } }] })}\n\n`);
+        res.end(`data: ${JSON.stringify({ model: 'fake', usage: { prompt_tokens: 10, completion_tokens: 10 }, choices: [{ delta: {}, finish_reason: 'stop' }] })}\n\ndata: [DONE]\n\n`);
+        return;
+      }
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ model: 'fake', usage: { prompt_tokens: 10, completion_tokens: 10 }, choices: [{ message: { content: reply }, finish_reason: 'stop' }] }));
     });
@@ -46,4 +53,17 @@ test('the review notes go with the question, and the instructions ask for a dire
   assert.match(msgs[0].content, /first sentence/);
   assert.match(msgs[0].content, /can’t decide that for them, then list the 2 or 3 points/);
   assert.match(msgs[0].content, /No headings, no bold/);
+}));
+
+test('a streamed answer arrives in pieces, thinks little, and records how long it took', () => withFakeAI(async (url, seen) => {
+  reply = 'Section 3 says rent is "$1,200 a month". A "late fee of $75" applies after the 5th.';
+  const pieces = [];
+  const r = await createAIService({ AI_PROVIDER: 'gemini', AI_API_KEY: 'test', AI_BASE_URL: url, AI_LIMIT_TOTAL: 'off' })
+    .handle('chat', { headers: {}, body: { agreement: AGREEMENT, question: 'What is the rent?' }, clientId: 'ip', onEvent: e => pieces.push(e) });
+  assert.ok(pieces.length > 1 && pieces.every(e => e.type === 'answer'));
+  assert.equal(pieces.map(e => e.text).join(''), reply);
+  assert.equal(r.body.answer, reply);
+  assert.equal(typeof r.body.meta.timing.firstTextMs, 'number');
+  assert.equal(seen[0].reasoning_effort, 'low');
+  assert.match(seen[0].messages[0].content, /experienced contract reviewer/);
 }));
