@@ -8,11 +8,13 @@ what happens to your data and which rights you give up. Every point is backed by
 
 Live site: **https://clearterms-brown.vercel.app**
 
-## Watch the 3 minute introduction
+## See it in action
+
+![ClearTerms in action: a sample credit card agreement reviewed, a topic opened with the exact words, a question answered, and a letter drafted](docs/media/ClearTerms_preview.gif)
+
+Watch the full 3 minute introduction with sound: [`docs/media/ClearTerms_Ad_3min.mp4`](docs/media/ClearTerms_Ad_3min.mp4)
 
 [![ClearTerms introduction video (3 minutes)](docs/media/ClearTerms_Ad_poster.jpg)](docs/media/ClearTerms_Ad_3min.mp4)
-
-Click the picture to play the video ([`docs/media/ClearTerms_Ad_3min.mp4`](docs/media/ClearTerms_Ad_3min.mp4)).
 
 ## Who it is for
 
