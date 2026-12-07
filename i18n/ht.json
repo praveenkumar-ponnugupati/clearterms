@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "Revizyon ClearTerms ou: {name}",
  "Saved in your Library →": "Sove nan Bibliyotèk ou →",
  "View full agreement": "Wè tout akò a",
- "Terms received from {site}. Reviewing now.": "Nou resevwa kondisyon yo nan {site}. N ap revize yo kounye a."
+ "Terms received from {site}. Reviewing now.": "Nou resevwa kondisyon yo nan {site}. N ap revize yo kounye a.",
+ "Choose a sample agreement": "Chwazi yon akò egzanp",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "Egzanp yo se akò envante ki soti nan konpayi ki pa egziste, pou eseye ClearTerms.",
+ "{name} (sample)": "{name} (egzanp)",
+ "This sample could not be loaded. Check your connection and try again.": "Nou pa t kapab chaje egzanp sa a. Tcheke koneksyon ou epi eseye ankò.",
+ "Credit card application": "Demann kat kredi",
+ "Interest rates, fees and a sign-up bonus": "To enterè, frè ak yon bonis pou enskripsyon",
+ "Renters insurance": "Asirans pou lokatè",
+ "Coverage limits, exclusions and cancelling": "Limit kouvèti, esklizyon ak anilasyon",
+ "Streaming subscription": "Abònman streaming",
+ "Free trial, auto-renewal and price changes": "Esè gratis, renouvèlman otomatik ak chanjman pri",
+ "Home loan (EMI)": "Prè lakay (EMI)",
+ "Floating rate, EMI, charges and default": "To ki ka chanje, EMI, frè ak defo peman",
+ "Pet insurance": "Asirans pou bèt",
+ "Waiting periods, pre-existing conditions, limits": "Peryòd datant, maladi ki te la deja, limit",
+ "Mortgage documents": "Dokiman ipotèk",
+ "Escrow, PMI, late charges and foreclosure": "Kont escrow, PMI, frè reta ak sezi kay la"
 }

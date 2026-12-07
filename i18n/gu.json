@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "આપની ClearTerms તપાસ: {name}",
  "Saved in your Library →": "આપની લાઇબ્રેરીમાં સાચવ્યું →",
  "View full agreement": "આખો કરાર જુઓ",
- "Terms received from {site}. Reviewing now.": "{site} પરથી શરતો મળી. હવે તપાસ ચાલી રહી છે."
+ "Terms received from {site}. Reviewing now.": "{site} પરથી શરતો મળી. હવે તપાસ ચાલી રહી છે.",
+ "Choose a sample agreement": "એક નમૂના કરાર પસંદ કરો",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "નમૂના કાલ્પનિક કંપનીઓના બનાવટી કરારો છે, ClearTerms અજમાવવા માટે.",
+ "{name} (sample)": "{name} (નમૂનો)",
+ "This sample could not be loaded. Check your connection and try again.": "આ નમૂનો લોડ થઈ શક્યો નહીં. આપનું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
+ "Credit card application": "ક્રેડિટ કાર્ડ અરજી",
+ "Interest rates, fees and a sign-up bonus": "વ્યાજ દર, ફી અને સાઇન અપ બોનસ",
+ "Renters insurance": "ભાડૂત વીમો",
+ "Coverage limits, exclusions and cancelling": "કવરેજ મર્યાદા, બાકાત બાબતો અને રદ કરવું",
+ "Streaming subscription": "સ્ટ્રીમિંગ સબ્સ્ક્રિપ્શન",
+ "Free trial, auto-renewal and price changes": "મફત ટ્રાયલ, ઓટો રિન્યૂઅલ અને ભાવમાં ફેરફાર",
+ "Home loan (EMI)": "હોમ લોન (ઈએમઆઈ)",
+ "Floating rate, EMI, charges and default": "ફ્લોટિંગ રેટ, ઈએમઆઈ, ચાર્જ અને ડિફૉલ્ટ",
+ "Pet insurance": "પાલતુ પ્રાણી વીમો",
+ "Waiting periods, pre-existing conditions, limits": "રાહ જોવાનો સમયગાળો, પહેલેથી હોય તેવી બીમારીઓ, મર્યાદા",
+ "Mortgage documents": "મોર્ગેજ દસ્તાવેજો",
+ "Escrow, PMI, late charges and foreclosure": "એસ્ક્રો, PMI, મોડી ચુકવણીના ચાર્જ અને ફોરક્લોઝર"
 }

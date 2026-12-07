@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "Votre analyse ClearTerms : {name}",
  "Saved in your Library →": "Enregistré dans votre Bibliothèque →",
  "View full agreement": "Voir le contrat complet",
- "Terms received from {site}. Reviewing now.": "Conditions reçues de {site}. Analyse en cours."
+ "Terms received from {site}. Reviewing now.": "Conditions reçues de {site}. Analyse en cours.",
+ "Choose a sample agreement": "Choisissez un contrat d’exemple",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "Les exemples sont des contrats inventés d’entreprises fictives, pour essayer ClearTerms.",
+ "{name} (sample)": "{name} (exemple)",
+ "This sample could not be loaded. Check your connection and try again.": "Impossible de charger cet exemple. Vérifiez votre connexion et réessayez.",
+ "Credit card application": "Demande de carte de crédit",
+ "Interest rates, fees and a sign-up bonus": "Taux d’intérêt, frais et prime de bienvenue",
+ "Renters insurance": "Assurance habitation pour locataires",
+ "Coverage limits, exclusions and cancelling": "Plafonds de garantie, exclusions et résiliation",
+ "Streaming subscription": "Abonnement de streaming",
+ "Free trial, auto-renewal and price changes": "Essai gratuit, renouvellement automatique et changements de prix",
+ "Home loan (EMI)": "Prêt immobilier (EMI)",
+ "Floating rate, EMI, charges and default": "Taux variable, EMI, frais et défaut de paiement",
+ "Pet insurance": "Assurance pour animaux",
+ "Waiting periods, pre-existing conditions, limits": "Délais de carence, maladies préexistantes, plafonds",
+ "Mortgage documents": "Documents de prêt hypothécaire",
+ "Escrow, PMI, late charges and foreclosure": "Compte séquestre (escrow), PMI, pénalités de retard et saisie"
 }

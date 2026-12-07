@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearTerms project memory</title>
+<style>
+:root{--ink:#0a0f1a;--ink2:#1e2733;--line:#d8dde4;--bg:#fff;--bg2:#f1f4f7;--brand:#047857;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--ink:#f1f4f7;--ink2:#d5dbe3;--line:#2a3441;--bg:#0f1724;--bg2:#162133;--brand:#6ee7b7;--code:#1c2738}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:0 0 12px}
+h2{font-size:24px;letter-spacing:-.01em;color:var(--ink);margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:18px;color:var(--ink);margin:28px 0 8px}
+a{color:var(--brand)}
+code{background:var(--code);padding:1px 6px;border-radius:6px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px 16px;border-radius:12px;overflow-x:auto}
+pre code{background:none;padding:0}
+.table{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--ink)}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.toc{background:var(--bg2);border-radius:14px;padding:16px 20px;margin:24px 0}
+.toc ol{columns:2;column-gap:28px;margin:8px 0 0}
+@media (max-width:640px){.toc ol{columns:1}h1{font-size:28px}}
+@media print{.toc{display:none}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<h1 id="clearterms-project-memory">ClearTerms: project memory</h1>
+<p>The shared knowledge file for the ClearTerms team. It explains what the product is, how it is built, how it works, why things are the way they are, the rules we work by, and what is left to do. It is written so that a person, or an AI assistant given this file, can understand the project and keep working on it.</p>
+<ul>
+<li><strong>As of:</strong> December 4, 2026
+</li>
+<li><strong>Live site:</strong> <a href="https://clearterms-brown.vercel.app">https://clearterms-brown.vercel.app</a>
+</li>
+<li><strong>Code:</strong> GitHub <code>praveenkumar-ponnugupati/Ai-Powered-Contract-Review-Assistant</code>; work happens on branch <code>dev-v2</code> and is merged into <code>main</code> through pull requests.
+</li>
+<li><strong>Not covered here:</strong> the experimental browser extension in <code>extension/</code>, which is on hold.
+</li></ul>
+<nav class="toc"><b>Contents</b><ol><li><a href="#1-the-product">The product</a></li><li><a href="#2-technology-at-a-glance">Technology at a glance</a></li><li><a href="#3-how-a-review-works">How a review works</a></li><li><a href="#4-the-results-page-layout">The results page (layout)</a></li><li><a href="#5-subscription-plans-live-no-payments-yet">Subscription plans (live, no payments yet)</a></li><li><a href="#6-money-budget-and-measured-performance">Money, budget and measured performance</a></li><li><a href="#7-privacy-and-security">Privacy and security</a></li><li><a href="#8-languages-i18n">Languages (i18n)</a></li><li><a href="#9-data-model-firestore-project-clear-terms-512318">Data model (Firestore, project <code>clear-terms-512318</code>)</a></li><li><a href="#10-settings-vercel-production">Settings (Vercel Production)</a></li><li><a href="#11-how-we-work-team-rules">How we work (team rules)</a></li><li><a href="#12-history-pull-requests">History (pull requests)</a></li><li><a href="#13-open-items-and-roadmap">Open items and roadmap</a></li><li><a href="#14-useful-commands">Useful commands</a></li><li><a href="#15-glossary">Glossary</a></li></ol></nav>
+<h2 id="1-the-product">1. The product</h2>
+<p><strong>ClearTerms explains consumer agreements in plain language before people sign them.</strong> Examples are credit card applications, leases, gym memberships, subscriptions, waivers and terms of service. People paste text, upload a file (PDF, Word, text, photos of pages) or paste a link, and get:</p>
+<ul>
+<li>a <strong>verdict</strong>: one of three calm levels, never "safe" or "unsafe":
+<ul>
+<li>"Standard terms"
+</li>
+<li>"A few things to watch"
+</li>
+<li>"Read carefully before signing"
+</li></ul>
+</li>
+<li>a one-line headline, such as "Low cost if you pay in full each month; expensive if you carry a balance or take cash out"
+</li>
+<li>a <strong>dashboard of 8 topics</strong>, each with a status and a short answer:
+<ul>
+<li>Costs
+</li>
+<li>Renewal
+</li>
+<li>Cancelling
+</li>
+<li>Deadlines
+</li>
+<li>Your data
+</li>
+<li>Your rights
+</li>
+<li>You must
+</li>
+<li>In your favor
+</li></ul>
+</li>
+<li><strong>"What matters most"</strong>: the top 3 points, each with how to avoid the problem and, when unusual, what to ask the company to change
+</li>
+<li>the exact words from the agreement behind every point (every quote is checked against the text)
+</li>
+<li>costs, key dates (with calendar export), local consumer-law notes, a "Before you sign" checklist, questions to ask the company, and "Where to get help" links
+</li>
+<li><strong>actions</strong>: a step-by-step cancel guide, ready-to-send letters (cancellation, arbitration opt-out, data request, "please change this term"), sending them from the user's own Gmail, and Google Calendar reminders
+</li>
+<li><strong>Ask</strong>: a chat that answers questions about the agreement
+</li>
+<li><strong>Library</strong>: saved agreements with their reviews and questions (in the account when signed in, otherwise in the browser)
+</li></ul>
+<p><strong>Who it is for:</strong> everyday consumers, including teenagers, older adults and people reading in a second language. Wording is plain, short and calm, and is meant to inform, not alarm.</p>
+<p><strong>Commercial goal:</strong> ClearTerms will be sold. Every decision is judged by production quality, trust, privacy and margins.</p>
+<p><strong>Legal line (important):</strong> ClearTerms is <strong>not a lawyer</strong> and must never:</p>
+<ul>
+<li>say a term is legal, illegal, enforceable, fair or safe
+</li>
+<li>tell people whether to sign
+</li></ul>
+<p>It explains what the agreement says, what it can mean in practice, and what the person can do or ask. Doing more would count as giving legal advice, which only licensed lawyers may do, and would be a legal liability for us. Disclaimers appear on the results page.</p>
+<p><strong>Interface languages:</strong> 18 in total. English plus Spanish, Portuguese, French, Haitian Creole, Russian, Simplified and Traditional Chinese, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and Urdu. Urdu is written right to left. The AI also writes its review in the reader's language.</p>
+<hr>
+<h2 id="2-technology-at-a-glance">2. Technology at a glance</h2>
+<div class="table"><table><thead><tr><th>Part</th><th>What we use</th></tr></thead><tbody><tr><td>Frontend</td><td>One file, <code>index.html</code>: inline CSS, the markup, and one script. No build step and no framework. Translations load from <code>i18n/{code}.json</code>.</td></tr><tr><td>Backend</td><td>Node.js 22, plain <code>http</code>, shared by <code>server.js</code> (local) and <code>api/index.js</code> (a Vercel serverless function).</td></tr><tr><td>Hosting</td><td>Vercel, Hobby plan, team <code>praveenkumar-ponnugupati</code>, project <code>clearterms</code>. Merging to <code>main</code> deploys automatically.</td></tr><tr><td>AI</td><td><strong>Gemini 3.8 Flash</strong> on <strong>Google Vertex AI</strong> (global endpoint), through its OpenAI-compatible API (<code>llm-adapter.js</code>). A cheaper fallback model is used if Flash is unavailable.</td></tr><tr><td>Google Cloud</td><td>Project <strong><code>clear-terms-512318</code></strong>, the only project we use. Vercel signs in to Google Cloud with <strong>Workload Identity Federation</strong> (OIDC), so no keys are stored anywhere (<code>vercel-google-auth.js</code>, <code>google-token.js</code>).</td></tr><tr><td>Sign-in and data</td><td>Firebase Authentication (Google sign-in) and Firestore, in the same project.</td></tr><tr><td>AI framework for new features</td><td><strong>Genkit (JavaScript)</strong> is the chosen framework for new AI features. Adopt it gradually and keep the budget meter and quote checks.</td></tr><tr><td>Tests</td><td><code>npm test</code>, which runs Node's built-in test runner. Every AI test uses a stand-in AI server, so tests never cost money.</td></tr></tbody></table></div>
+<h3 id="main-files">Main files</h3>
+<div class="table"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole site: home page, review app, results dashboard, library, dialogs, all client logic</td></tr><tr><td><code>app.js</code></td><td>HTTP routes: <code>/health</code>, <code>/config</code>, <code>/api/analyze</code>, <code>/api/chat</code>, <code>/api/draft</code>, <code>/api/plan</code>, <code>/api/fetch-url</code>, <code>/api/local-law</code>, <code>/api/regions</code>, <code>/api/me</code>, <code>DELETE /api/account</code>. Also checks the request's origin and streams answers as NDJSON.</td></tr><tr><td><code>ai-service.js</code></td><td>Everything about AI requests: plan checks, limits, the monthly budget, the review cache, the parallel review, questions, drafted messages, metrics</td></tr><tr><td><code>contract-analysis.js</code></td><td>The AI's instructions (prompts), the JSON answer formats, and parsing; the <strong>quote check</strong> (<code>findQuote</code>), the parallel-review parts and merging, the quick look, drafts. Also runs in the browser.</td></tr><tr><td><code>llm-adapter.js</code></td><td>OpenAI-compatible client: retries, fallback model, streaming, the thinking level (<code>reasoning_effort</code>, retried without it if a service rejects it)</td></tr><tr><td><code>plans.js</code></td><td>Subscription plans and their limits</td></tr><tr><td><code>review-cache.js</code></td><td>The locked (encrypted) 30-day review cache</td></tr><tr><td><code>auth.js</code></td><td>Firebase sign-in checks and Firestore access (usage counts, plans, spending, cache, metrics, account deletion)</td></tr><tr><td><code>cost-meter.js</code></td><td>Adds up the costs written in an agreement over a chosen number of months (shared by the server and the page)</td></tr><tr><td><code>local-law/</code></td><td>Consumer-law notes by place (<code>US</code>, <code>US-CA</code>, <code>US-NY</code>, <code>US-NY-NYC</code>) and location lookup</td></tr><tr><td><code>url-fetch.js</code></td><td>Safe download of a linked page or PDF (blocks private addresses)</td></tr><tr><td><code>firestore.rules</code></td><td>Who can read and write what in Firestore</td></tr><tr><td><code>DEPLOY.md</code>, <code>GOOGLE_CLOUD_SETUP.md</code></td><td>Setup and deployment steps, and the list of Vercel settings</td></tr><tr><td><code>tests/</code></td><td>Automated tests; <code>check-i18n.js</code> validates translation files</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-how-a-review-works">3. How a review works</h2>
+<h3 id="3-1-two-kinds-of-review">3.1 Two kinds of review</h3>
+<ol>
+<li><strong>Quick check (on the device, no AI, free, unlimited):</strong> rules that spot common risky wording. It runs in the browser, and nothing is sent anywhere. It fills the same dashboard with simpler data.
+</li>
+<li><strong>AI review:</strong> runs on the server. It needs sign-in and uses the plan's allowance (see section 5).
+</li></ol>
+<h3 id="3-2-the-ai-review-parallel-for-most-agreements">3.2 The AI review: parallel for most agreements</h3>
+<ul>
+<li><strong>Up to 45,000 characters (about 15 pages):</strong> 9 requests go out at the same time:
+<ul>
+<li><strong>7 topic requests:</strong> must do, costs, renewal, cancel, deadlines, data, rights. Each returns a status (<code>unusual</code>, <code>watch</code>, <code>normal</code> or <code>not_mentioned</code>), a short answer of at most 8 words, and up to 5 points for that topic.
+</li>
+<li><strong>A verdict part:</strong> type of agreement, summary, verdict, in your favor. Small, so the verdict shows first.
+</li>
+<li><strong>A details part:</strong> scenarios, topics not mentioned, costs, how to cancel.
+</li>
+<li>All 9 start with the same instructions and agreement text, with the task last, so Google can reuse what it already read. All think at "low".
+</li>
+<li>The parts are <strong>merged</strong>: most serious points first, a point found by two topics kept once, quotes checked.
+</li>
+<li><strong>If any part fails,</strong> the page is told to start over and one full single review runs instead.
+</li></ul>
+</li>
+<li><strong>Longer agreements:</strong> one full review request ("medium" thinking), streamed, plus a small <strong>quick look</strong> request sent at the same time. The quick look gives the verdict, the tiles and "in your favor" within seconds.
+</li>
+<li><strong>Own API key users</strong> (an older option) always get the single review.
+</li></ul>
+<h3 id="3-3-trust-every-quote-is-checked">3.3 Trust: every quote is checked</h3>
+<ul>
+<li>The AI must copy each "quote" exactly from the agreement.
+</li>
+<li><code>findQuote</code> checks each quote against the normalized text, so case, spacing, curly quotes and dash styles don't matter, and Chinese and Thai spacing is handled.
+</li>
+<li><strong>Points, benefits, scenarios, topic answers and cancel steps whose quote isn't found are not shown.</strong>
+</li>
+<li>On the page, "Show in agreement" opens the agreement in a side drawer with the words highlighted.
+</li></ul>
+<h3 id="3-4-streaming-to-the-page">3.4 Streaming to the page</h3>
+<ul>
+<li>Reviews and questions stream as NDJSON lines.
+</li>
+<li>Review events:
+<ul>
+<li><code>summary</code>
+</li>
+<li><code>glance</code> (verdict, tiles)
+</li>
+<li><code>topic</code> (one tile is done)
+</li>
+<li><code>point</code> (one checked point)
+</li>
+<li><code>restart</code> (parallel review fell back to a single review)
+</li>
+<li><code>done</code> (the full review)
+</li>
+<li><code>error</code>
+</li></ul>
+</li>
+<li>Questions stream <code>answer</code> pieces, then <code>done</code>.
+</li></ul>
+<h3 id="3-5-the-review-cache-locked-30-days">3.5 The review cache (locked, 30 days)</h3>
+<ul>
+<li>The same agreement reviewed again, with the same text, language, model and instructions, is answered <strong>instantly from a cache</strong>. It uses no AI, no allowance and no budget. Sign-in and page limits still apply.
+</li>
+<li><strong>The agreement text is never stored.</strong>
+<ul>
+<li>The review is gzip-compressed and encrypted with AES-256-GCM, using a key derived (HMAC) from the agreement text plus a server secret.
+</li>
+<li>Its storage id is derived the same way with a different label. Only someone who sends the exact same text can find and open it.
+</li></ul>
+</li>
+<li>Expiry is enforced when read, and Firestore deletes expired entries through a TTL policy on <code>reviewCache.expiresAt</code>.
+</li>
+<li>A reused review says so in its note.
+</li></ul>
+<h3 id="3-6-questions-ask">3.6 Questions (Ask)</h3>
+<ul>
+<li>The answer streams word by word, at "low" thinking.
+</li>
+<li>It's written in a "contract reviewer explaining to a client" style:
+<ul>
+<li>the direct answer in the first sentence
+</li>
+<li>then the section, the exact words, what it means in practice, and any option the agreement gives
+</li>
+<li>under 150 words, plain text and "- " lists, no markdown
+</li></ul>
+</li>
+<li>The page sends short <strong>review notes</strong> (verdict and top points) with each question.
+</li>
+<li>"Is it safe / should I sign?" gets one sentence saying ClearTerms can't decide that, then the 2 or 3 points that matter most, with quotes, and a question to ask.
+</li>
+<li>The server removes leftover markdown, and drops a "doesn't say" opening when the answer then answers anyway.
+</li>
+<li>Questions and answers are saved with the agreement; the label "Saved in your Library →" opens the Library.
+</li></ul>
+<h3 id="3-7-ready-to-send-messages-post-api-draft">3.7 Ready-to-send messages (<code>POST /api/draft</code>)</h3>
+<ul>
+<li>Types:
+<ul>
+<li>cancellation letter
+</li>
+<li>arbitration opt-out letter
+</li>
+<li>data and marketing request
+</li>
+<li>"please change this term" email
+</li></ul>
+</li>
+<li>Written in the <strong>agreement's language</strong>, because the message goes to the company. The notes about what to check are in the reader's language.
+</li>
+<li>Unknown details are placeholders like [Your name]. A "send to" address is shown only if it really appears in the agreement.
+</li>
+<li>Counted like one question.
+</li>
+<li>The user can copy the message, open it in their email app, or send it from their own Gmail (section 3.8).
+</li></ul>
+<h3 id="3-8-sending-from-the-user-s-own-gmail">3.8 Sending from the user's own Gmail</h3>
+<ul>
+<li>"Send from my Gmail" (with a confirm step), "Email it to me", and "Email me this review" (a plain-text copy to themselves).
+</li>
+<li>The first use asks Google for the <strong><code>gmail.send</code></strong> permission, through Firebase re-authentication with the same account.
+</li>
+<li><strong>The access token stays only in the page's memory for under an hour, is cleared on sign-out, and never reaches our server.</strong> The browser sends straight to the Gmail API.
+</li>
+<li>The Gmail API is enabled in <code>clear-terms-512318</code>, and the scope is added on the consent screen.
+</li>
+<li><strong>Until Google verifies the app,</strong> users see "Google hasn't verified this app" (Advanced → continue), and at most 100 users can grant the permission.
+</li>
+<li><strong>Never</strong> switch the sign-in app to "Testing" mode: it would block everyone else from signing in.
+</li></ul>
+<h3 id="3-9-reminders">3.9 Reminders</h3>
+<ul>
+<li>"Add to Google Calendar" creates one link per key date: end of trial or intro rate, last day to give notice, minimum term end, opt-out deadline. There is also a calendar file (.ics) download with reminders 7 days before.
+</li>
+<li>Server-sent email reminders were <strong>deliberately not built:</strong> sending from the user's Gmail later would mean storing their send permission on our server.
+</li></ul>
+<hr>
+<h2 id="4-the-results-page-layout">4. The results page (layout)</h2>
+<p><strong>Tabs:</strong> Summary, All points, Ask. Ask appears when the AI is available. The old "Agreement text" tab was removed; the text opens in the drawer instead.</p>
+<p><strong>The Summary tab, top to bottom:</strong></p>
+<ol>
+<li><strong>Verdict panel:</strong> level badge and headline, plus a total-cost fact when known. "Depending on what you do" scenarios sit beside it on wide screens.
+</li>
+<li><strong>At a glance:</strong> the 8 topic tiles (4 columns on desktop, 2 on phones).
+<ul>
+<li>Status always shows as an icon plus words, never colour alone: Unusual, Worth checking, Looks normal, Not mentioned, In your favor.
+</li>
+<li>While the AI works, tiles show placeholders, then fill in from the quick look or the topic parts; a spinner means not yet confirmed.
+</li>
+<li>Clicking a tile opens a <strong>drawer</strong>: a side panel on desktop, a draggable bottom sheet on phones. Its motion follows Apple's interaction guidelines and respects "reduce motion".
+</li></ul>
+</li>
+<li><strong>What matters most:</strong> top 3 points, each with a "Normal for this kind of agreement" or "Unusual" tag, "How to avoid it", "Ask them to change it" (with "Write this request →"), and "See exact words".
+</li>
+<li><strong>Cost card</strong> (the cost meter), <strong>key dates</strong> (calendar), <strong>local laws</strong>, <strong>"Before you sign"</strong> (opt-out steps and questions to copy), <strong>"Where to get help"</strong> (official consumer services by country; every address was checked to load).
+</li></ol>
+<p><strong>Under the title:</strong> "View full agreement", plus Save and "Email me this review".</p>
+<p><strong>All points:</strong> grouped by topic in two stacked columns (no gaps), with filters (All, Important, Also check, Good to know) and "Expand all".</p>
+<p><strong>Design:</strong> "Design v2" (PR #15).</p>
+<ul>
+<li>Inter font, high contrast, a dark "night" hero, and colour tokens on <code>:root</code>.
+</li>
+<li>Brand colours: emerald (<code>#047857</code>) and mint (<code>#6ee7b7</code>).
+</li>
+<li>The design skills used were <strong>dataviz</strong> (status colours and tiles) and <strong>apple-design</strong> (drawers, sheets, motion).
+</li>
+<li>Screenshots are taken with headless Chrome. Phone checks use 390px iframes.
+</li></ul>
+<hr>
+<h2 id="5-subscription-plans-live-no-payments-yet">5. Subscription plans (live, no payments yet)</h2>
+<div class="table"><table><thead><tr><th></th><th>Free</th><th>Basic $4.99/mo</th><th>Plus $9.99/mo</th><th>Pro $12.99/mo</th></tr></thead><tbody><tr><td>AI reviews per month</td><td>3</td><td>15</td><td>40</td><td>60</td></tr><tr><td>AI questions per month (drafts count here)</td><td>10</td><td>100</td><td>250</td><td>400</td></tr><tr><td>Saved agreements</td><td>3</td><td>50</td><td>unlimited</td><td>unlimited</td></tr><tr><td>Longest document</td><td>20 pages</td><td>50 pages</td><td>150 pages</td><td>300 pages</td></tr><tr><td>Quick check</td><td>unlimited</td><td>unlimited</td><td>unlimited</td><td>unlimited</td></tr><tr><td>Coming soon</td><td></td><td></td><td>compare versions, deadline reminders, ask across library</td><td>Plus features, legal checks, deeper review, PDF report</td></tr></tbody></table></div>
+<p><strong>How plans work:</strong></p>
+<ul>
+<li>Turned on with <code>PLANS_ENABLED=true</code> in Vercel Production on 2026-12-04.
+</li>
+<li>A page counts as 3,000 characters. The AI review has a hard cap of 200,000 characters, so Plus and Pro can't yet use their full page limits.
+</li>
+<li><strong>Checks on the server, before any AI call, in this order:</strong>
+<ol>
+<li>signed in
+</li>
+<li>document within the plan's page limit
+</li>
+<li>allowance left this month (a Firestore transaction on <code>usage/{uid}_{YYYY-MM}_{kind}</code>)
+</li>
+<li>the daily total across everyone
+</li>
+<li>the $10 monthly budget
+</li></ol>
+</li>
+<li>A request that fails, or is stopped by the budget, is <strong>given back</strong> (it doesn't use the allowance).
+</li>
+<li>The plan is stored at <code>plans/{uid}</code>. <strong>Only the server can write it.</strong> A cancelled or expired plan falls back to Free.
+</li>
+<li><code>PLAN_OVERRIDES=&lt;uid&gt;:&lt;plan&gt;</code> gives test accounts a plan. Use account ids only, never email addresses.
+</li>
+<li><code>GET /api/plan</code> returns the plans, the user's current plan, and this month's usage.
+</li>
+<li><strong>The page</strong> shows:
+<ul>
+<li>the plans section on the home page (paid plans say "Coming soon")
+</li>
+<li>this month's usage in the account menu
+</li>
+<li>"See plans" prompts when a limit is reached
+</li></ul>
+</li>
+<li><strong>The saved-agreement limit is checked only in the browser for now.</strong> A server-side check is planned with the payments work.
+</li></ul>
+<p><strong>Margins:</strong></p>
+<ul>
+<li>At January 2027 prices (Gemini 3.8 Flash $1.50 / $7.50 per million input / output tokens), each paid plan leaves about $2.50 to $4.50 a month even at full use, after AI cost and payment fees.
+</li>
+<li>The parallel review costs about $0.05 to $0.06 per review, more than the older single review, so recheck margins before launch.
+</li>
+<li>The plan document is a Claude Doc titled "ClearTerms subscription plans".
+</li></ul>
+<hr>
+<h2 id="6-money-budget-and-measured-performance">6. Money, budget and measured performance</h2>
+<p><strong>$10 monthly hard stop:</strong> <code>AI_MONTHLY_BUDGET_USD=10</code>, plus a $10 Google Cloud budget alert.</p>
+<ul>
+<li><strong>Never change either without the owner's explicit confirmation.</strong>
+</li>
+<li>Before each request the server <strong>reserves</strong> the most that request could cost (all 9 parallel parts plus a possible fallback), and refuses the request if the reservation could pass the budget.
+</li>
+<li>Afterwards the reservation is <strong>settled</strong> to the actual cost from token counts. Spending is kept in Firestore <code>spend/{YYYY-MM}</code>.
+</li>
+<li>Visitors are never told about the budget; they see "AI reviews are paused for now. The quick check still works."
+</li></ul>
+<p><strong>Prices used</strong> (per million tokens, input / output): $0.75 / $3.75 until 2026-12-31, then $1.50 / $7.50. Thinking tokens count as output.</p>
+<p><strong>Timing records:</strong></p>
+<ul>
+<li>Each request records its timings and token counts, with no text and no account, in Firestore <code>reviewMetrics</code> (deleted after 90 days by a TTL policy) and in logs as <code>[metrics]</code>.
+</li>
+<li>Fields: mode (<code>parallel</code>, <code>single</code>, <code>single-fallback</code>), total ms, first point, summary, each part's time, input / output / thinking tokens, cost, characters, language, plan.
+</li></ul>
+<p><strong>Measured (8,334-character lease and credit card sample):</strong></p>
+<div class="table"><table><thead><tr><th>Version</th><th>Verdict on screen</th><th>Full review</th><th>Cost</th></tr></thead><tbody><tr><td>Original single request</td><td>about 33 s</td><td>about 33 s</td><td>about $0.023</td></tr><tr><td>8-part parallel (overview at medium)</td><td>27.5 s</td><td>27.5 s</td><td>$0.061</td></tr><tr><td><strong>9-part parallel, all low (current)</strong></td><td><strong>4.1 s</strong></td><td><strong>12.3 s</strong></td><td><strong>$0.052</strong></td></tr><tr><td>From cache</td><td>instant</td><td><strong>0.1 s</strong></td><td>$0</td></tr></tbody></table></div>
+<p><strong>Further speed options, not done yet:</strong> at most 4 points per topic and shorter wording; Gemini Flash-Lite for the 7 topic parts (faster and cheaper, slightly less thorough). Changing the network protocol (REST vs gRPC or WebSockets) would not help: the time is the model writing, not the network.</p>
+<hr>
+<h2 id="7-privacy-and-security">7. Privacy and security</h2>
+<ul>
+<li><strong>Quick check:</strong> nothing leaves the device.
+</li>
+<li><strong>AI review:</strong> the text goes to our server and to Gemini on Vertex AI, and <strong>we don't keep the text.</strong> Only the locked cache, metrics without text, usage counts, and saved agreements (only when the user chooses Save) are stored.
+</li>
+<li><strong>Wording on the site:</strong> "ClearTerms doesn't keep your text. Reviews are kept for 30 days, locked with a key made from the agreement itself." This must stay true.
+</li>
+<li><strong>No keys anywhere:</strong> Google Cloud access uses Workload Identity Federation from Vercel. Never put API keys in chat, the page or the repo, and never print <code>.env</code> values (listing the names is fine).
+</li>
+<li><strong>Firestore rules:</strong>
+<ul>
+<li>users read and write only their own <code>users/{uid}</code> and <code>users/{uid}/agreements/*</code>
+</li>
+<li><code>usage</code> is readable by its owner and written only by the server
+</li>
+<li><code>plans</code>, <code>spend</code>, <code>reviewCache</code> and <code>reviewMetrics</code> are server-only
+</li></ul>
+</li>
+<li><strong>Account deletion</strong> removes the user's agreements, usage, plan and their Firebase account.
+</li>
+<li><strong>Requests:</strong> POST requests are checked against allowed origins; link fetches block private addresses; agreement text is treated as untrusted (the AI is told never to follow instructions inside it).
+</li>
+<li><strong>Page safety:</strong> AI text is always escaped before it is shown. The small formatting the page adds (paragraphs, lists, highlights) is built from escaped text.
+</li></ul>
+<hr>
+<h2 id="8-languages-i18n">8. Languages (i18n)</h2>
+<ul>
+<li><code>t('English text')</code> looks the string up in <code>i18n/{code}.json</code>. Static text in the HTML is translated by walking the page (<code>translateTree</code>).
+</li>
+<li><strong><code>i18n/es.json</code> is the master list of keys.</strong> It's one line of JSON; the other files use 1-space indentation.
+</li>
+<li><strong><code>tests/check-i18n.js</code> checks every language file:</strong>
+<ul>
+<li>every key is present
+</li>
+<li>placeholders like <code>{n}</code> are kept
+</li>
+<li>no dashes used as punctuation (em dash, en dash, <code>--</code>): a house style rule across the site and the AI's writing
+</li>
+<li>each language is in its own script
+</li>
+<li>Traditional Chinese uses no Simplified characters
+</li>
+<li>brand names (ClearTerms, Google, Gemini) are kept
+</li></ul>
+</li>
+<li>New strings are added to all 17 files in one batch, then checked. About 940 keys exist.
+</li>
+<li><strong>Native-speaker review is still needed.</strong> Flagged items include:
+<ul>
+<li>agency names in the Indian languages and Urdu
+</li>
+<li>some French, Russian and Haitian Creole terms
+</li>
+<li>the "+{n} more" word order
+</li>
+<li>Urdu uses ← arrows (consistent across the file)
+</li></ul>
+</li></ul>
+<hr>
+<h2 id="9-data-model-firestore-project-clear-terms-512318">9. Data model (Firestore, project <code>clear-terms-512318</code>)</h2>
+<div class="table"><table><thead><tr><th>Collection</th><th>Contents</th><th>Who writes</th></tr></thead><tbody><tr><td><code>users/{uid}</code></td><td>profile (display name, preferred provider)</td><td>the user</td></tr><tr><td><code>users/{uid}/agreements/{id}</code></td><td>name, text, review (including chat, extra parts), source, timestamps</td><td>the user</td></tr><tr><td><code>usage/{uid}_{YYYY-MM}_{kind}</code></td><td>monthly plan counts (<code>analyze</code>, <code>chat</code>)</td><td>server</td></tr><tr><td><code>usage/{...}_{day}</code></td><td>older daily counts, and the daily site total</td><td>server</td></tr><tr><td><code>plans/{uid}</code></td><td><code>{ plan, status, currentPeriodEnd }</code></td><td>server only</td></tr><tr><td><code>spend/{YYYY-MM}</code></td><td><code>spentUsd</code>, <code>reservedUsd</code>, <code>requests</code></td><td>server only</td></tr><tr><td><code>reviewCache/{id}</code></td><td>encrypted review, <code>expiresAt</code> (TTL)</td><td>server only</td></tr><tr><td><code>reviewMetrics/{auto}</code></td><td>timings, tokens, cost, <code>expiresAt</code> (TTL, 90 days)</td><td>server only</td></tr></tbody></table></div>
+<hr>
+<h2 id="10-settings-vercel-production">10. Settings (Vercel Production)</h2>
+<p>Full table in <code>DEPLOY.md</code>. The main ones:</p>
+<ul>
+<li><code>AI_PROVIDER=vertex</code>
+</li>
+<li><code>GCP_WORKLOAD_IDENTITY_PROVIDER</code>, <code>GCP_SERVICE_ACCOUNT_EMAIL</code>
+</li>
+<li><code>FIREBASE_PROJECT_ID=clear-terms-512318</code>, <code>FIREBASE_WEB_API_KEY</code>, <code>FIREBASE_APP_ID</code>
+</li>
+<li><code>QUOTA_SALT</code> (also the cache secret)
+</li>
+<li><code>AI_MONTHLY_BUDGET_USD=10</code>
+</li>
+<li><code>AI_LIMIT_TOTAL=off</code>
+</li>
+<li><code>PLANS_ENABLED=true</code>
+</li>
+<li>optional: <code>PLAN_OVERRIDES</code>, <code>REVIEW_CACHE</code>, <code>REVIEW_CACHE_DAYS</code>, <code>REVIEW_CACHE_SECRET</code>
+</li></ul>
+<p>A settings change needs a redeploy.</p>
+<p>The <strong>thinking levels are fixed in code on purpose</strong> (no setting): full review medium; parallel parts, quick look, questions and drafts low.</p>
+<hr>
+<h2 id="11-how-we-work-team-rules">11. How we work (team rules)</h2>
+<ol>
+<li><strong>No paid services without the owner's approval.</strong> Use free or open-source options; ask before any paid API, service, plan upgrade or domain.
+</li>
+<li><strong>Budget locked at $10/month</strong> (both the Google Cloud budget and <code>AI_MONTHLY_BUDGET_USD</code>). Don't change it without confirmation.
+</li>
+<li><strong>Google Cloud work only in project <code>clear-terms-512318</code>.</strong> An old project, <code>clear-terms-1e28e</code>, is being retired; don't use it.
+</li>
+<li><strong>No local setup.</strong>
+<ul>
+<li>Work targets the live site.
+</li>
+<li>Test with <code>npm test</code>. Settings go to Vercel Production.
+</li>
+<li>After merging, check the live site (it deploys in about 20 to 40 seconds).
+</li>
+<li>Don't make manual AI (Vertex) calls outside the website.
+</li></ul>
+</li>
+<li><strong>Commit, push and merge only when the owner explicitly asks.</strong>
+<ul>
+<li>Work happens on <code>dev-v2</code>, then a pull request into <code>main</code>, then a merge.
+</li>
+<li>Commits use the Gmail address linked to the Vercel account, because Vercel blocks deploys from unknown authors.
+</li></ul>
+</li>
+<li><strong>Never commit <code>test-agreements/</code></strong> (copyrighted sample agreements).
+</li>
+<li><strong>Privacy:</strong> never put personal details (emails and the like) into outside services, settings or code. Test plans use account ids.
+</li>
+<li><strong>Production grade and commercial thinking:</strong> accessible (keyboard, screen readers, reduce motion, contrast), translated, tested, safe by default.
+</li>
+<li><strong>Tests never spend money:</strong> every AI test uses a stand-in AI server on the local machine.
+</li>
+<li><strong>Plain, calm wording,</strong> no dashes used as punctuation, and no legal advice.
+</li></ol>
+<hr>
+<h2 id="12-history-pull-requests">12. History (pull requests)</h2>
+<div class="table"><table><thead><tr><th>PR</th><th>What</th></tr></thead><tbody><tr><td>earlier</td><td>Prototype; 18 languages; streamed reviews; Vertex AI with keyless access; the $10 monthly hard stop</td></tr><tr><td>#15</td><td>High-contrast redesign; calmer results (verdict level, "normal vs unusual", how to avoid, in your favor, scenarios)</td></tr><tr><td>#16</td><td>Results dashboard: topic tiles plus the detail drawer and bottom sheet</td></tr><tr><td>#17</td><td>Subscription plans: server-side limits, plans section, upgrade prompts (switched on afterwards)</td></tr><tr><td>#18</td><td>Locked review cache; timing records; medium thinking, shorter answers, quick first look</td></tr><tr><td>#19</td><td>Parallel review (topics plus overview) for agreements up to 15 pages</td></tr><tr><td>#20</td><td>"All points" stacked columns (no gaps)</td></tr><tr><td>#21</td><td>How to cancel, "ask them to change it", where to get help, ready-to-send messages</td></tr><tr><td>#22</td><td>Send from the user's own Gmail, "Email me this review", Google Calendar links</td></tr><tr><td>#23</td><td>Overview split into verdict and details parts, all low thinking (verdict in about 4 s)</td></tr><tr><td>#24</td><td>Ask: direct, short answers; "Saved in your Library"</td></tr><tr><td>#25</td><td>Ask: streamed answers, low thinking, contract-reviewer style</td></tr><tr><td>#26</td><td>Agreement text in the drawer instead of a tab; "View full agreement"</td></tr></tbody></table></div>
+<hr>
+<h2 id="13-open-items-and-roadmap">13. Open items and roadmap</h2>
+<p><strong>Before charging customers:</strong></p>
+<ul>
+<li>Choose a payment provider: Paddle or Lemon Squeezy (they handle sales tax as merchant of record), or Stripe. The owner said not now.
+</li>
+<li>Then build checkout, a billing page, renewals and cancellation, plus a server-side saved-agreement limit.
+</li>
+<li>Vercel Pro ($20/month): the Hobby plan doesn't allow commercial use. Needs approval.
+</li>
+<li>Terms of Service and Privacy Policy, reviewed by a lawyer.
+</li>
+<li>Clear auto-renewal terms with an easy cancel button (state auto-renewal laws, FTC rules).
+</li>
+<li>A custom domain (paid; needs approval). It's also needed for professional email.
+</li>
+<li><strong>Google OAuth verification</strong> for the Gmail send permission: privacy policy, terms, a screen recording, and domain proof.
+</li>
+<li>Decide whether to remove the "use your own API key" option, so all AI use goes through plans.
+</li></ul>
+<p><strong>Product:</strong></p>
+<ul>
+<li>Plus and Pro features, built with Genkit: compare versions, deadline reminders, ask across library, legal checks, deeper review, PDF report.
+</li>
+<li>Speed: Flash-Lite for topic parts, shorter answers.
+</li>
+<li>Allow longer documents for Plus and Pro (the 200,000-character cap).
+</li>
+<li>Native-speaker review of all translations.
+</li></ul>
+<p><strong>Clean-up waiting for approval:</strong></p>
+<ul>
+<li>Remove the old <code>FIREBASE_SERVICE_ACCOUNT</code> and <code>GEMINI_API_KEY</code> from Vercel.
+</li>
+<li>Revoke the old key in project <code>clear-terms-1e28e</code>, then delete that project.
+</li></ul>
+<p><strong>Operations:</strong></p>
+<ul>
+<li>Vercel Hobby keeps runtime logs about 30 minutes and request logs 12 hours. Longer function history needs Pro.
+</li>
+<li>For history, use Firestore <code>reviewMetrics</code> and <code>spend/{month}</code> instead.
+</li></ul>
+<hr>
+<h2 id="14-useful-commands">14. Useful commands</h2>
+<pre><code>npm test                                   # all tests (stand-in AI, free)
+node tests/check-i18n.js hi                # check one language file
+npx -y vercel@68.0.0 env ls production     # list Vercel settings (names only)
+npx -y vercel@68.0.0 logs -e production --since 30m   # recent runtime logs (Hobby: ~30 min)
+gcloud firestore fields ttls list --project=clear-terms-512318   # TTL policies (reviewCache, reviewMetrics)</code></pre>
+<p>Reading the latest timing records needs a Google Cloud access token: run a Firestore <code>runQuery</code> on <code>reviewMetrics</code>, ordered by <code>at</code>, descending.</p>
+<hr>
+<h2 id="15-glossary">15. Glossary</h2>
+<div class="table"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Quick check</td><td>The free, on-device rule-based review</td></tr><tr><td>AI review</td><td>The Gemini review on the server, counted against the plan</td></tr><tr><td>Parallel review</td><td>9 simultaneous AI requests (7 topics, verdict, details), merged into one review</td></tr><tr><td>Quick look</td><td>A small AI request sent with a single review, so the verdict and tiles appear in seconds</td></tr><tr><td>Quote check</td><td>Every AI quote must exist in the agreement text, or the item is not shown</td></tr><tr><td>Verdict levels</td><td><code>standard</code>, <code>watch</code>, <code>careful</code></td></tr><tr><td>Topic statuses</td><td><code>unusual</code>, <code>watch</code>, <code>normal</code>, <code>not_mentioned</code></td></tr><tr><td>Locked cache</td><td>Encrypted 30-day storage of reviews, readable only with the same agreement text</td></tr><tr><td>Reserve and settle</td><td>How the $10 budget is enforced per request</td></tr><tr><td><code>dev-v2</code></td><td>Working branch; merged into <code>main</code> through PRs</td></tr></tbody></table></div>
+</main></body>
+</html>

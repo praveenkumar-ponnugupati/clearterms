@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "आपला ClearTerms रिव्ह्यू: {name}",
  "Saved in your Library →": "आपल्या लायब्ररीत जतन झाले →",
  "View full agreement": "संपूर्ण करार पाहा",
- "Terms received from {site}. Reviewing now.": "{site} कडून अटी मिळाल्या. आता रिव्ह्यू सुरू आहे."
+ "Terms received from {site}. Reviewing now.": "{site} कडून अटी मिळाल्या. आता रिव्ह्यू सुरू आहे.",
+ "Choose a sample agreement": "एक नमुना करार निवडा",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "नमुने हे काल्पनिक कंपन्यांचे बनावट करार आहेत, ClearTerms वापरून पाहण्यासाठी.",
+ "{name} (sample)": "{name} (नमुना)",
+ "This sample could not be loaded. Check your connection and try again.": "हा नमुना लोड होऊ शकला नाही. आपले कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+ "Credit card application": "क्रेडिट कार्ड अर्ज",
+ "Interest rates, fees and a sign-up bonus": "व्याजदर, शुल्क आणि साइन-अप बोनस",
+ "Renters insurance": "भाडेकरू विमा",
+ "Coverage limits, exclusions and cancelling": "कव्हरेज मर्यादा, अपवाद आणि रद्द करणे",
+ "Streaming subscription": "स्ट्रीमिंग सबस्क्रिप्शन",
+ "Free trial, auto-renewal and price changes": "मोफत ट्रायल, ऑटो-रिन्यूअल आणि किमतीतील बदल",
+ "Home loan (EMI)": "गृहकर्ज (ईएमआय)",
+ "Floating rate, EMI, charges and default": "फ्लोटिंग दर, ईएमआय, शुल्क आणि थकबाकी",
+ "Pet insurance": "पाळीव प्राणी विमा",
+ "Waiting periods, pre-existing conditions, limits": "प्रतीक्षा कालावधी, आधीपासूनचे आजार, मर्यादा",
+ "Mortgage documents": "गृहकर्जाची कागदपत्रे",
+ "Escrow, PMI, late charges and foreclosure": "एस्क्रो, PMI, विलंब शुल्क आणि जप्ती"
 }

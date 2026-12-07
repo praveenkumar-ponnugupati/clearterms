@@ -1,54 +1,129 @@
-# ClearTerms local prototype
+# ClearTerms
 
-ClearTerms checks agreement text in your browser using phrase matching. It does not use an AI service, API key, or server, and it does not send text anywhere. Saved agreements are kept in this browser on this computer.
+**Know what you're agreeing to, before you sign.**
 
-## Use on Windows
+ClearTerms reads a consumer agreement (a credit card agreement, a lease, an insurance policy, a subscription, a loan)
+and explains it in plain language: what you must do, what it costs, whether it renews, how to cancel, the deadlines,
+what happens to your data and which rights you give up. Every point is backed by the exact words from the agreement.
 
-Open `index.html` in a browser. Paste agreement text or load files (PDF, DOCX, TXT, RTF, saved web pages as HTML, or photos as JPG, PNG, WEBP or HEIC), then select **Analyze agreement**. Files are read on this computer; scanned pages and photos are read with OCR, so check the extracted text against the original. Older `.doc` files must be saved as DOCX or PDF first. Use **Save agreement** to store a copy in this browser. The review is a quick aid and can miss important terms; compare the results with the full agreement.
-## AI review
+Live site: **https://clearterms-brown.vercel.app**
 
-When the page is opened from the ClearTerms server (http://localhost:3210) and an API key is set, a **Use AI review** checkbox appears. It is off until the user ticks it. With it ticked, **Analyze agreement** sends the text to the AI service for a plain-English review, and an **Ask about this agreement** box answers questions from the text. If the AI is not set up, the daily limit is reached, or the AI fails, the page falls back to the basic phrase scan and says so. Opening `index.html` directly as a file always uses the basic scan.
+## Watch the 3 minute introduction
 
-- `llm-adapter.js`: one adapter for any AI service that uses the OpenAI Chat Completions format (Gemini, OpenAI, Ollama, OpenRouter). Each service is a preset: address, model and key.
-- `contract-analysis.js`: the instructions, the JSON format for each clause, and a check that every quoted clause really appears in the agreement (made-up quotes are dropped).
-- `ai-service.js`: the request handling shared by the server (and later hosted functions): which key to use, daily limits, retries and error messages.
-- `url-fetch.js`: `/api/fetch-url` for the page's **From a link** tab. It downloads a public web page, PDF or Word file (up to 4 MB) and blocks private and internal addresses.
-- `app.js`: the API (`/api/analyze`, `/api/chat`, `/api/fetch-url`, `/api/me`, `/api/account`, `/health`, `/config`), shared by both ways of running it. `/api/analyze` and `/api/chat` accept an optional `language` (`en` or `es`); the review and answers are written in it, while quotes stay exactly as in the agreement:
-  - `server.js`: local server, `npm start`
-  - `api/index.js` + `vercel.json`: the public site on Vercel (see [DEPLOY.md](DEPLOY.md))
+[![ClearTerms introduction video (3 minutes)](docs/media/ClearTerms_Ad_poster.jpg)](docs/media/ClearTerms_Ad_3min.mp4)
 
-### Using your own API key (multiple users)
+Click the picture to play the video ([`docs/media/ClearTerms_Ad_3min.mp4`](docs/media/ClearTerms_Ad_3min.mp4)).
 
-Each request can bring its own key, so every user can use their own AI account:
+## Who it is for
 
-| Header | Meaning |
+Students, busy parents, older adults and people reading in a second language: anyone who has said "I agree"
+without really reading. The review is written in the reader's language (18 languages), while quotes stay exactly as
+written in the agreement.
+
+ClearTerms explains agreements. It does not give legal advice, and it never says whether a term is legal or fair or
+whether to sign.
+
+## What people can do
+
+| Feature | What it does |
 |---|---|
-| `X-AI-Provider` | `gemini`, `openai` or `openrouter` (`ollama` only when `ALLOW_LOCAL_MODELS=true` on your own computer) |
-| `X-AI-Key` | The user's API key. Used for that one request, never stored, and removed from any logged error text. |
-| `X-AI-Model` | Optional model name; defaults to the provider's preset |
+| **Add an agreement** | Paste text, open a link, or upload a PDF, Word file, web page or photo (photos and scans are read with OCR in the browser) |
+| **Try a sample** | Six made-up agreements: credit card, renters insurance, streaming subscription, home loan (EMI), pet insurance, mortgage |
+| **Results dashboard** | A verdict (standard, watch or careful) with one calm headline, then seven topic tiles: must do, costs, renewal, cancel, deadlines, data, rights |
+| **Topic drawer** | Each point in plain language, why it matters, a question to ask, how to avoid the cost, and whether the term is typical |
+| **Exact quotes** | Every point shows the agreement's own words; "View full agreement" opens the text with the quote highlighted |
+| **Costs** | Every amount the reader could pay: regular, one time, conditional (late or early cancellation fees) and deposits |
+| **How to cancel** | The cancellation steps as the agreement states them |
+| **Ask** | Questions answered from the agreement, short and direct, streamed word by word |
+| **Letter drafts** | A polite request to change a term, cancel, or ask a question, written from the agreement's own facts |
+| **Send from your own Gmail** | Drafts and review summaries are sent from the reader's own Gmail account (nothing is stored on our server) |
+| **Calendar reminders** | Key dates and deadlines added to Google Calendar in one click |
+| **Help by country** | Links to official consumer help for the reader's country |
+| **Library** | Signed-in readers save reviews and questions to their account |
+| **Plans** | Free, Basic, Plus and Pro, with monthly limits on reviews, questions, saved items and pages |
 
-In the page, **AI settings** (top right) lets a user pick the service and paste their key. The key stays in their browser (only for this session unless they tick "Remember my key") and is sent with these headers. If the free AI review is used up, needs sign-in, or a key is rejected, the page says so and offers the next step (sign in, add a key, or check the key).
+## How it works
 
-Without these headers the server uses the site's own key from `.env` (if set), with strict daily limits. Requests with a user's key only have a generous anti-abuse limit, since users pay their own provider. The service address always comes from the built-in preset, so the server cannot be used to send requests to other hosts. `GET /health` lists the providers the server accepts.
+```
+Browser (index.html)                         Vercel Function (api/index.js → app.js)                Google Cloud
+─────────────────────                        ───────────────────────────────────────                 ────────────
+add agreement  ──POST /api/analyze──▶  sign-in check, plan limit, budget reserve
+                                       locked cache lookup ───────────────────────────────▶  Firestore
+                                       9 requests at the same time ───────────────────────▶  Vertex AI
+                                         verdict · details · 7 topics                         (Gemini 3.8 Flash)
+                                       check every quote against the agreement
+show results as they arrive ◀─stream─  merge, save to cache, record timing and cost ─────▶  Firestore
+```
 
-### Accounts and sign-in (Google Cloud / Firebase)
+- **Parallel review.** Agreements up to about 15 pages are reviewed by 9 requests at the same time (a verdict part,
+  a details part and one per topic). The verdict appears in about 4 seconds and the full review in about 12 seconds.
+  Longer agreements, or a failed part, use a single full review instead.
+- **No made-up quotes.** Every quote is checked against the agreement text; a point whose quote is not really in the
+  agreement is dropped before anyone sees it.
+- **Locked review cache.** The same agreement reviewed again comes back in about 0.1 seconds. Reviews are compressed
+  and encrypted (AES-256-GCM) with a key made from the agreement itself, so the stored data reveals nothing; the
+  agreement text is never stored. Reviews expire after 30 days.
+- **Guarded instructions.** The agreement is treated as quoted material, never as instructions, so hidden text in an
+  agreement cannot change the review.
+- **Spending limits.** A budget meter reserves the most a request could cost before calling the AI and settles the
+  real cost afterwards, so the monthly AI budget is never exceeded.
 
-Optional Google sign-in through Firebase Authentication, with saved data in Firestore (both free on the Spark plan, no billing account). Follow [GOOGLE_CLOUD_SETUP.md](GOOGLE_CLOUD_SETUP.md), then run `npm install` and `npm start`.
+## Technology
 
-- The page shows **Sign in with Google** when sign-in is set up. The account menu shows today's free AI use, **Sign out** and **Delete account**. Sign-in uses a Google pop-up (or a redirect if pop-ups are blocked; the agreement being worked on is kept). The Firebase browser library (12.19.0, compat build) loads from Google's CDN, so it also works when the page is hosted as static files on Vercel.
-- `auth.js` checks the user's Firebase ID token on every API request. Guests can still use the app.
-- `firestore.rules` lets each user reach only their own profile (`users/{uid}`) and saved agreements (`users/{uid}/agreements`); daily AI counts (`usage`) are written only by the server.
-- Signed-in users get daily AI limits per account (stored in Firestore) instead of per network address.
-- `GET /config` gives the page the public Firebase web config, `GET /api/me` returns the signed-in user, and `DELETE /api/account` deletes the account and all its data.
-- Set `REQUIRE_SIGNIN_FOR_SITE_AI=true` to let only signed-in users use the site's own AI key.
+| Part | Built with |
+|---|---|
+| Frontend | One page (`index.html`): plain HTML, CSS and JavaScript, no framework and no build step |
+| Translations | `i18n/*.json`, 18 languages |
+| In-browser file reading | pdf.js, mammoth (Word), Tesseract.js (OCR), heic2any (iPhone photos) |
+| Backend | Node.js 22+, no web framework; one Vercel Function |
+| AI | Gemini 3.8 Flash on Vertex AI (backup: Gemini 3.5 Flash), through Vertex's OpenAI-compatible endpoint |
+| Google Cloud access | Keyless: Vercel's identity is exchanged for short-lived Google Cloud tokens (Workload Identity Federation) |
+| Sign-in | Firebase Authentication (Google) |
+| Database | Cloud Firestore: usage, plans, review cache, metrics, Library |
+| Hosting | Vercel |
 
-Note: a ChatGPT, Claude or Gemini app subscription is not an API key. API keys come from each provider's developer site.
+## Project layout
 
-Setup (needs Node.js 22 or newer):
+| Path | What it is |
+|---|---|
+| `index.html` | The whole web page |
+| `api/index.js` | The Vercel Function that serves every API route |
+| `app.js` | Routes: `/api/analyze`, `/api/chat`, `/api/draft`, `/api/plan`, `/api/fetch-url`, `/api/me`, `/api/account`, `/health`, `/config` |
+| `ai-service.js` | Reviews, Ask, drafts, the parallel review, cache, budget and metrics |
+| `contract-analysis.js` | The AI instructions, answer formats, quote checks and merging the parts of a review |
+| `llm-adapter.js` | Calls to the AI service, retries and backup model |
+| `auth.js` | Firebase sign-in checks and Firestore storage |
+| `plans.js` | Plan limits |
+| `review-cache.js` | Encryption for the locked review cache |
+| `cost-meter.js` | Cost estimates shared by the page and the server |
+| `url-fetch.js` | Fetching agreements from links (public addresses only) |
+| `local-law/` | Consumer help links by country |
+| `samples/` | Made-up sample agreements |
+| `i18n/` | Translations |
+| `tests/` | Automated tests (`npm test`) |
+| `docs/` | Project memory for the team, and the introduction video |
+| `extension/` | Chrome extension prototype (paused) |
 
-1. Get a free Gemini key at https://aistudio.google.com/apikey (no billing needed).
-2. Copy `.env.example` to `.env` and put the key after `GEMINI_API_KEY=`. `.env` is ignored by git.
-3. Check the connection: `node --env-file=.env try-ai.js --models`
-4. Start the server: `node --env-file-if-exists=.env server.js`, then open http://localhost:3210
+## Running the tests
 
-On Gemini's free tier, Google may use the text you send to improve its models, so only send public or made-up agreements while testing.
+```
+npm install
+npm test
+```
+
+## Deploying
+
+Merging to `main` deploys the live site on Vercel. Settings, keyless Google Cloud access and the checks to run after a
+deploy are in [DEPLOY.md](DEPLOY.md); Google Cloud and Firebase setup is in [GOOGLE_CLOUD_SETUP.md](GOOGLE_CLOUD_SETUP.md).
+
+Secrets (keys, service accounts, `.env`) are never committed; settings live in Vercel.
+
+## For the team
+
+[`docs/ClearTerms-project-memory.html`](docs/ClearTerms-project-memory.html) (also as
+[`.txt`](docs/ClearTerms-project-memory.txt) and [`.md`](docs/CLEARTERMS-PROJECT-MEMORY.md)) explains the product,
+the decisions behind it and how each part works, in a form that can be read or given to an AI assistant.
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE).

@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "您的 ClearTerms 审查：{name}",
  "Saved in your Library →": "已保存到您的资料库 →",
  "View full agreement": "查看完整协议",
- "Terms received from {site}. Reviewing now.": "已从 {site} 收到条款。正在审查。"
+ "Terms received from {site}. Reviewing now.": "已从 {site} 收到条款。正在审查。",
+ "Choose a sample agreement": "选择一份示例协议",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "示例是虚构公司的虚构协议，用于试用 ClearTerms。",
+ "{name} (sample)": "{name}（示例）",
+ "This sample could not be loaded. Check your connection and try again.": "无法加载此示例。请检查网络连接后重试。",
+ "Credit card application": "信用卡申请",
+ "Interest rates, fees and a sign-up bonus": "利率、费用和开卡奖励",
+ "Renters insurance": "租客保险",
+ "Coverage limits, exclusions and cancelling": "保障限额、除外责任和取消",
+ "Streaming subscription": "视频流媒体订阅",
+ "Free trial, auto-renewal and price changes": "免费试用、自动续订和价格变动",
+ "Home loan (EMI)": "住房贷款（EMI）",
+ "Floating rate, EMI, charges and default": "浮动利率、EMI、费用和违约",
+ "Pet insurance": "宠物保险",
+ "Waiting periods, pre-existing conditions, limits": "等待期、既往病症、限额",
+ "Mortgage documents": "房贷文件",
+ "Escrow, PMI, late charges and foreclosure": "托管账户（escrow）、PMI、滞纳金和止赎"
 }

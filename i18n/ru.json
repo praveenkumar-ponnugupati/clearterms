@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "Ваша проверка ClearTerms: {name}",
  "Saved in your Library →": "Сохранено в вашей Библиотеке →",
  "View full agreement": "Открыть весь договор",
- "Terms received from {site}. Reviewing now.": "Условия получены с {site}. Идёт проверка."
+ "Terms received from {site}. Reviewing now.": "Условия получены с {site}. Идёт проверка.",
+ "Choose a sample agreement": "Выберите пример договора",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "Примеры представляют собой выдуманные договоры несуществующих компаний для знакомства с ClearTerms.",
+ "{name} (sample)": "{name} (пример)",
+ "This sample could not be loaded. Check your connection and try again.": "Не удалось загрузить пример. Проверьте подключение и попробуйте снова.",
+ "Credit card application": "Заявка на кредитную карту",
+ "Interest rates, fees and a sign-up bonus": "Процентные ставки, комиссии и бонус за оформление",
+ "Renters insurance": "Страхование для арендаторов",
+ "Coverage limits, exclusions and cancelling": "Лимиты покрытия, исключения и расторжение",
+ "Streaming subscription": "Подписка на стриминговый сервис",
+ "Free trial, auto-renewal and price changes": "Бесплатный пробный период, автопродление и изменения цены",
+ "Home loan (EMI)": "Ипотечный кредит (EMI)",
+ "Floating rate, EMI, charges and default": "Плавающая ставка, EMI, комиссии и просрочка",
+ "Pet insurance": "Страхование питомцев",
+ "Waiting periods, pre-existing conditions, limits": "Периоды ожидания, ранее существовавшие болезни, лимиты",
+ "Mortgage documents": "Ипотечные документы",
+ "Escrow, PMI, late charges and foreclosure": "Эскроу, PMI, пени за просрочку и изъятие жилья"
 }

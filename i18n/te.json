@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "మీ ClearTerms సమీక్ష: {name}",
  "Saved in your Library →": "మీ లైబ్రరీలో సేవ్ అయింది →",
  "View full agreement": "పూర్తి ఒప్పందాన్ని చూడండి",
- "Terms received from {site}. Reviewing now.": "{site} నుంచి నిబంధనలు అందాయి. ఇప్పుడు సమీక్షిస్తోంది."
+ "Terms received from {site}. Reviewing now.": "{site} నుంచి నిబంధనలు అందాయి. ఇప్పుడు సమీక్షిస్తోంది.",
+ "Choose a sample agreement": "ఒక నమూనా ఒప్పందాన్ని ఎంచుకోండి",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "నమూనాలు కల్పిత కంపెనీల కల్పిత ఒప్పందాలు, ClearTerms ను ప్రయత్నించి చూడటానికి.",
+ "{name} (sample)": "{name} (నమూనా)",
+ "This sample could not be loaded. Check your connection and try again.": "ఈ నమూనాను లోడ్ చేయలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+ "Credit card application": "క్రెడిట్ కార్డ్ దరఖాస్తు",
+ "Interest rates, fees and a sign-up bonus": "వడ్డీ రేట్లు, ఫీజులు, సైన్ అప్ బోనస్",
+ "Renters insurance": "అద్దెదారుల బీమా",
+ "Coverage limits, exclusions and cancelling": "కవరేజ్ పరిమితులు, మినహాయింపులు, రద్దు",
+ "Streaming subscription": "స్ట్రీమింగ్ సబ్‌స్క్రిప్షన్",
+ "Free trial, auto-renewal and price changes": "ఉచిత ట్రయల్, ఆటో రెన్యూవల్, ధర మార్పులు",
+ "Home loan (EMI)": "గృహ రుణం (ఈఎంఐ)",
+ "Floating rate, EMI, charges and default": "ఫ్లోటింగ్ రేటు, ఈఎంఐ, ఛార్జీలు, డిఫాల్ట్",
+ "Pet insurance": "పెంపుడు జంతువుల బీమా",
+ "Waiting periods, pre-existing conditions, limits": "వెయిటింగ్ పీరియడ్లు, ముందే ఉన్న వ్యాధులు, పరిమితులు",
+ "Mortgage documents": "తనఖా పత్రాలు",
+ "Escrow, PMI, late charges and foreclosure": "ఎస్క్రో, PMI, ఆలస్య రుసుములు, జప్తు"
 }

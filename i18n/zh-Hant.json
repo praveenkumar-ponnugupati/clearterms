@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "您的 ClearTerms 審查：{name}",
  "Saved in your Library →": "已儲存到您的資料庫 →",
  "View full agreement": "查看完整合約",
- "Terms received from {site}. Reviewing now.": "已從 {site} 收到條款。正在審查。"
+ "Terms received from {site}. Reviewing now.": "已從 {site} 收到條款。正在審查。",
+ "Choose a sample agreement": "選擇一份範例合約",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "範例是虛構公司的虛構合約，用於試用 ClearTerms。",
+ "{name} (sample)": "{name}（範例）",
+ "This sample could not be loaded. Check your connection and try again.": "無法載入此範例。請檢查網路連線後再試一次。",
+ "Credit card application": "信用卡申請",
+ "Interest rates, fees and a sign-up bonus": "利率、費用和開卡獎勵",
+ "Renters insurance": "租客保險",
+ "Coverage limits, exclusions and cancelling": "保障限額、除外責任和取消",
+ "Streaming subscription": "影音串流訂閱",
+ "Free trial, auto-renewal and price changes": "免費試用、自動續訂和價格變動",
+ "Home loan (EMI)": "房屋貸款（EMI）",
+ "Floating rate, EMI, charges and default": "浮動利率、EMI、費用和違約",
+ "Pet insurance": "寵物保險",
+ "Waiting periods, pre-existing conditions, limits": "等待期、既往症、限額",
+ "Mortgage documents": "房貸文件",
+ "Escrow, PMI, late charges and foreclosure": "託管帳戶（escrow）、PMI、滯納金和法拍"
 }

@@ -940,5 +940,21 @@
  "Your ClearTerms review: {name}": "আপনার ClearTerms পর্যালোচনা: {name}",
  "Saved in your Library →": "আপনার লাইব্রেরিতে সেভ হয়েছে →",
  "View full agreement": "পুরো চুক্তিটি দেখুন",
- "Terms received from {site}. Reviewing now.": "{site} থেকে শর্তগুলো পাওয়া গেছে। এখন পর্যালোচনা চলছে।"
+ "Terms received from {site}. Reviewing now.": "{site} থেকে শর্তগুলো পাওয়া গেছে। এখন পর্যালোচনা চলছে।",
+ "Choose a sample agreement": "একটি নমুনা চুক্তি বেছে নিন",
+ "Samples are made-up agreements from fictional companies, for trying ClearTerms.": "নমুনাগুলো কাল্পনিক কোম্পানির বানানো চুক্তি, ClearTerms চেষ্টা করে দেখার জন্য।",
+ "{name} (sample)": "{name} (নমুনা)",
+ "This sample could not be loaded. Check your connection and try again.": "এই নমুনাটি লোড করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।",
+ "Credit card application": "ক্রেডিট কার্ডের আবেদন",
+ "Interest rates, fees and a sign-up bonus": "সুদের হার, ফি এবং সাইন আপ বোনাস",
+ "Renters insurance": "ভাড়াটিয়া বীমা",
+ "Coverage limits, exclusions and cancelling": "কভারেজের সীমা, বাদ পড়া বিষয় এবং বাতিল",
+ "Streaming subscription": "স্ট্রিমিং সাবস্ক্রিপশন",
+ "Free trial, auto-renewal and price changes": "ফ্রি ট্রায়াল, স্বয়ংক্রিয় নবায়ন এবং দাম বদল",
+ "Home loan (EMI)": "গৃহঋণ (ইএমআই)",
+ "Floating rate, EMI, charges and default": "ফ্লোটিং রেট, ইএমআই, চার্জ এবং খেলাপ",
+ "Pet insurance": "পোষা প্রাণীর বীমা",
+ "Waiting periods, pre-existing conditions, limits": "অপেক্ষার সময়, আগে থেকে থাকা রোগ, সীমা",
+ "Mortgage documents": "মর্টগেজের নথি",
+ "Escrow, PMI, late charges and foreclosure": "এসক্রো, PMI, দেরির চার্জ এবং ফোরক্লোজার"
 }
