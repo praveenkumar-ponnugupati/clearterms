@@ -4,7 +4,7 @@ The shared knowledge file for the ClearTerms team. It explains what the product 
 
 - **As of:** December 4, 2026
 - **Live site:** https://clearterms-brown.vercel.app
-- **Code:** GitHub `praveenkumar-ponnugupati/Ai-Powered-Contract-Review-Assistant`; work happens on branch `dev-v2` and is merged into `main` through pull requests.
+- **Code:** GitHub `praveenkumar-ponnugupati/clearterms`; work happens on branch `dev-v2` and is merged into `main` through pull requests.
 - **Not covered here:** the experimental browser extension in `extension/`, which is on hold.
 
 ---
