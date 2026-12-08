@@ -61,8 +61,8 @@ more questions.
 **Run it on your own computer** (Node.js 22 or newer):
 
 ```
-git clone https://github.com/praveenkumar-ponnugupati/Ai-Powered-Contract-Review-Assistant.git
-cd Ai-Powered-Contract-Review-Assistant
+git clone https://github.com/praveenkumar-ponnugupati/clearterms.git
+cd clearterms
 npm install
 cp .env.example .env          # then put a free Gemini key after GEMINI_API_KEY=
 npm start                     # open http://localhost:3210
